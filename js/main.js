@@ -1,12 +1,21 @@
 const $ = (selector) => document.querySelector(selector);
 
 const app = $("#app");
+const themeColorMeta = $("#themeColorMeta");
 const progress = $("#progress");
-const progressFill = $("#progressFill");
+const progressSegments = $("#progressSegments");
 const progressLabel = $("#progressLabel");
+const progressStep = $("#progressStep");
 const callPill = $("#callPill");
 const pillTimer = $("#pillTimer");
+const tabbar = $("#tabbar");
 const toast = $("#toast");
+const introScreen = $("#screen-intro");
+
+const intakeForm = $("#intakeForm");
+const preName = $("#preName");
+const prePhone = $("#prePhone");
+const preLocation = $("#preLocation");
 
 const permLocation = $("#permLocation");
 const permCamera = $("#permCamera");
@@ -19,7 +28,7 @@ const callTimer = $("#callTimer");
 const callWave = $("#callWave");
 const selfVideo = $("#selfVideo");
 const selfOff = $("#selfOff");
-const callLoc = $("#callLoc");
+const callLocText = $("#callLocText");
 const chat = $("#chat");
 const replies = $("#replies");
 const micBtn = $("#micBtn");
@@ -27,11 +36,10 @@ const camBtn = $("#camBtn");
 const endCallBtn = $("#endCallBtn");
 const backFromCallBtn = $("#backFromCallBtn");
 
-const radar = $("#radar");
+const scanLine = $("#scanLine");
 const searchTitle = $("#searchTitle");
 const searchLead = $("#searchLead");
 const unitList = $("#unitList");
-const foundCard = $("#foundCard");
 const trackBtn = $("#trackBtn");
 
 const routeDone = $("#routeDone");
@@ -43,7 +51,6 @@ const etaMin = $("#etaMin");
 const etaUnit = $("#etaUnit");
 const trackFill = $("#trackFill");
 const trackDist = $("#trackDist");
-const trackStage = $("#trackStage");
 const trackTip = $("#trackTip");
 const pickedUpBtn = $("#pickedUpBtn");
 
@@ -52,26 +59,59 @@ const ratingForm = $("#ratingForm");
 const starLabel = $("#starLabel");
 const ratingError = $("#ratingError");
 
+const historyList = $("#historyList");
+const historyEmpty = $("#historyEmpty");
+const clearHistoryBtn = $("#clearHistoryBtn");
+
+const accountAuthView = $("#accountAuthView");
+const accountProfileView = $("#accountProfileView");
+const accountLead = $("#accountLead");
+const loginForm = $("#loginForm");
+const registerForm = $("#registerForm");
+const loginPhone = $("#loginPhone");
+const loginPassword = $("#loginPassword");
+const loginFormError = $("#loginFormError");
+const regName = $("#regName");
+const regPhone = $("#regPhone");
+const regAddress = $("#regAddress");
+const regPassword = $("#regPassword");
+const regFormError = $("#regFormError");
+
 const confirmDialog = $("#confirmDialog");
 
-const SCREENS = ["home", "permission", "call", "search", "track", "form", "rating", "done"];
-const TOTAL_STEPS = 6;
+const SCREENS = [
+  "intro",
+  "home",
+  "guide",
+  "history",
+  "account",
+  "intake",
+  "permission",
+  "call",
+  "search",
+  "track",
+  "form",
+  "rating",
+  "done"
+];
+const TAB_SCREENS = ["home", "guide", "history", "account"];
+const TOTAL_STEPS = 7;
 const STEP_INFO = {
-  permission: [1, "Izin akses"],
-  call: [2, "Video call operator"],
-  search: [3, "Mencari ambulans"],
-  track: [4, "Pelacakan ambulans"],
-  form: [5, "Data pasien"],
-  rating: [6, "Penilaian layanan"]
+  intake: [1, "Data darurat"],
+  permission: [2, "Izin akses"],
+  call: [3, "Video call operator"],
+  search: [4, "Mencari ambulans"],
+  track: [5, "Pelacakan ambulans"],
+  form: [6, "Data pasien"],
+  rating: [7, "Penilaian layanan"]
 };
 
 const UNITS = [
-  { id: "AMB-07", base: "Puskesmas Melati", dist: 3.4, eta: 12, free: false, blip: ".b1" },
-  { id: "AMB-02", base: "RS Medika Utama", dist: 2.1, eta: 8, free: true, blip: ".b2" },
-  { id: "AMB-04", base: "RSUD Kota Harapan", dist: 1.2, eta: 5, free: true, blip: ".b3", plate: "B 1190 KX", crew: "Andi (pengemudi) · Ns. Dewi (perawat)" }
+  { id: "AMB-07", base: "Puskesmas Melati", dist: 3.4, eta: 12, free: false },
+  { id: "AMB-02", base: "RS Medika Utama", dist: 2.1, eta: 8, free: true },
+  { id: "AMB-04", base: "RSUD Kota Harapan", dist: 1.2, eta: 5, free: true, plate: "B 1190 KX", crew: "Andi (pengemudi) · Ns. Dewi (perawat)" }
 ];
 
-const CONDITIONS = ["Sesak napas", "Pingsan / tidak sadar", "Nyeri dada", "Kecelakaan / luka", "Lainnya"];
 const CONSCIOUS = ["Sadar & bernapas", "Tidak sadar", "Tidak yakin"];
 
 const TIPS = {
@@ -84,7 +124,7 @@ const TIPS = {
 
 const STAR_TEXT = ["Ketuk bintang untuk menilai", "Sangat buruk", "Kurang baik", "Cukup", "Baik", "Sangat baik"];
 
-const TRIP_MS = 24000;
+const TRIP_MS = 16000;
 
 const state = {
   stream: null,
@@ -94,7 +134,8 @@ const state = {
   dispatched: false,
   callSeconds: 0,
   callTimerId: null,
-  returnScreen: "track",
+  returnScreen: "search",
+  intake: null,
   condition: "",
   conscious: "",
   unit: null,
@@ -140,17 +181,50 @@ function showToast(message) {
   }, 3800);
 }
 
+function updateProgress(stepIndex, label) {
+  const segments = progressSegments.querySelectorAll("span");
+  segments.forEach((seg, index) => {
+    seg.className = "";
+    if (index + 1 < stepIndex) seg.classList.add("is-done");
+    else if (index + 1 === stepIndex) seg.classList.add("is-current");
+  });
+  progressLabel.textContent = label;
+  progressStep.textContent = stepIndex + " / " + TOTAL_STEPS;
+}
+
+function updateTabbar(name) {
+  const isTab = TAB_SCREENS.includes(name);
+  tabbar.hidden = !isTab;
+  app.classList.toggle("has-tabbar", isTab);
+  if (isTab) {
+    tabbar.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.tab === name);
+    });
+  }
+}
+
 function show(name) {
   SCREENS.forEach((item) => {
     $("#screen-" + item).hidden = item !== name;
   });
   app.dataset.screen = name;
+  if (themeColorMeta) {
+    if (name === "call") themeColorMeta.setAttribute("content", "#1c1c1e");
+    else if (name === "intro") themeColorMeta.setAttribute("content", "#ffffff");
+    else themeColorMeta.setAttribute("content", "#f2f2f7");
+  }
 
   const info = STEP_INFO[name];
   progress.hidden = !info || name === "call";
   if (info) {
-    progressFill.style.width = (info[0] / TOTAL_STEPS) * 100 + "%";
-    progressLabel.textContent = "Langkah " + info[0] + " dari " + TOTAL_STEPS + " · " + info[1];
+    updateProgress(info[0], info[1]);
+  }
+
+  updateTabbar(name);
+  if (name === "history") {
+    renderHistory();
+  } else if (name === "account") {
+    renderAccount();
   }
 
   callPill.hidden = !(state.callActive && state.dispatched && (name === "search" || name === "track"));
@@ -158,6 +232,28 @@ function show(name) {
   window.scrollTo(0, 0);
   const heading = $("#screen-" + name + " h1");
   if (heading) heading.focus({ preventScroll: true });
+}
+
+function runIntro() {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const delay = reduced ? 500 : 1750;
+  let finished = false;
+
+  const finishIntro = () => {
+    if (finished || app.dataset.screen !== "intro") return;
+    finished = true;
+    if (reduced) {
+      show("home");
+      return;
+    }
+    introScreen.classList.add("is-leaving");
+    setTimeout(() => {
+      introScreen.classList.remove("is-leaving");
+      if (app.dataset.screen === "intro") show("home");
+    }, 280);
+  };
+
+  setTimeout(finishIntro, delay);
 }
 
 function askConfirm(title, text, yesLabel, onYes) {
@@ -199,9 +295,119 @@ $("#textSizeBtn").addEventListener("click", () => {
   showToast(next ? "Tulisan diperbesar" : "Ukuran tulisan normal");
 });
 
+tabbar.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    show(btn.dataset.tab);
+  });
+});
+
+$("#guideCallBtn").addEventListener("click", () => {
+  openIntake();
+});
+
+function setFieldError(input, errorEl, message) {
+  const field = input.closest(".field");
+  if (message) {
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+    if (field) field.classList.add("has-error");
+  } else {
+    errorEl.hidden = true;
+    if (field) field.classList.remove("has-error");
+  }
+}
+
+function openIntake() {
+  intakeForm.querySelectorAll(".field-error").forEach((el) => {
+    el.hidden = true;
+  });
+  intakeForm.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+  const user = getCurrentUser();
+  if (user) {
+    if (!preName.value.trim()) preName.value = user.name || "";
+    if (!prePhone.value.trim()) prePhone.value = user.phone || "";
+    if (!preLocation.value.trim()) preLocation.value = user.address || "";
+  }
+  show("intake");
+}
+
+$("#sosBtn").addEventListener("click", openIntake);
+
+$("#fillIntakeBtn").addEventListener("click", () => {
+  preName.value = "Budi Santoso";
+  prePhone.value = "081234567890";
+  preLocation.value = "Jl. Melati No. 14, pagar hijau dekat Masjid Al-Ikhlas";
+  const firstCond = intakeForm.querySelector('input[name="preCondition"]');
+  if (firstCond) firstCond.checked = true;
+  intakeForm.querySelectorAll(".field-error").forEach((el) => {
+    el.hidden = true;
+  });
+  intakeForm.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+});
+
+["#preName", "#prePhone", "#preLocation"].forEach((selector) => {
+  $(selector).addEventListener("input", () => {
+    const input = $(selector);
+    const err = $(selector + "Error");
+    if (!err.hidden) setFieldError(input, err, "");
+  });
+});
+
+intakeForm.querySelectorAll('input[name="preCondition"]').forEach((input) => {
+  input.addEventListener("change", () => {
+    $("#preConditionError").hidden = true;
+  });
+});
+
+intakeForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const nameVal = preName.value.trim();
+  const phoneVal = prePhone.value.trim();
+  const phoneDigits = phoneVal.replace(/\D/g, "");
+  const locVal = preLocation.value.trim();
+  const condInput = intakeForm.querySelector('input[name="preCondition"]:checked');
+
+  const nameMsg = nameVal ? "" : "Mohon isi nama Anda.";
+  const phoneMsg = phoneDigits.length >= 8 && phoneDigits.length <= 15 ? "" : "Masukkan nomor HP 8–15 angka.";
+  const locMsg = locVal ? "" : "Mohon tuliskan alamat atau patokan lokasi.";
+
+  setFieldError(preName, $("#preNameError"), nameMsg);
+  setFieldError(prePhone, $("#prePhoneError"), phoneMsg);
+  setFieldError(preLocation, $("#preLocationError"), locMsg);
+  $("#preConditionError").hidden = Boolean(condInput);
+
+  if (nameMsg) {
+    preName.focus();
+    return;
+  }
+  if (phoneMsg) {
+    prePhone.focus();
+    return;
+  }
+  if (locMsg) {
+    preLocation.focus();
+    return;
+  }
+  if (!condInput) {
+    $("#preConditionChips").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  state.intake = {
+    name: nameVal,
+    phone: phoneVal,
+    location: locVal,
+    condition: condInput.value
+  };
+  state.condition = condInput.value;
+
+  resetPermissionScreen();
+  show("permission");
+});
+
 function setPerm(el, value, text) {
   el.dataset.state = value;
-  el.querySelector(".perm-status").textContent = text;
+  el.querySelector(".status-badge").textContent = text;
 }
 
 function requestLocation() {
@@ -248,11 +454,6 @@ function resetPermissionScreen() {
   permAllowBtn.textContent = "Izinkan & Lanjutkan";
 }
 
-$("#sosBtn").addEventListener("click", () => {
-  resetPermissionScreen();
-  show("permission");
-});
-
 permAllowBtn.addEventListener("click", async () => {
   if (state.permDone) {
     startCall();
@@ -264,25 +465,25 @@ permAllowBtn.addEventListener("click", async () => {
 
   setPerm(permLocation, "loading", "Meminta…");
   const locOk = await requestLocation();
-  setPerm(permLocation, locOk ? "ok" : "denied", locOk ? "Diizinkan" : "Ditolak");
+  setPerm(permLocation, locOk ? "ok" : "denied", locOk ? "Diizinkan" : "Tidak aktif");
 
   setPerm(permCamera, "loading", "Meminta…");
   const camOk = await requestCamera();
-  setPerm(permCamera, camOk ? "ok" : "denied", camOk ? "Diizinkan" : "Ditolak");
+  setPerm(permCamera, camOk ? "ok" : "denied", camOk ? "Diizinkan" : "Tidak aktif");
 
   state.permDone = true;
   permAllowBtn.disabled = false;
 
   if (locOk && camOk) {
     permAllowBtn.textContent = "Menghubungkan…";
-    later(startCall, 700);
+    later(startCall, 600);
     return;
   }
 
   const notes = [];
-  if (!locOk) notes.push("Lokasi tidak didapat, operator akan menanyakan alamat Anda.");
+  if (!locOk) notes.push("GPS tidak aktif, operator memakai alamat dari formulir Anda.");
   if (!camOk) notes.push("Kamera tidak aktif, panggilan tetap berjalan.");
-  if (!window.isSecureContext) notes.push("Untuk kamera, buka aplikasi melalui https atau localhost.");
+  if (!window.isSecureContext) notes.push("Untuk akses kamera, buka halaman melalui https atau localhost.");
   permNote.textContent = notes.join(" ");
   permNote.hidden = false;
   permAllowBtn.textContent = "Lanjutkan Panggilan";
@@ -303,8 +504,8 @@ function operatorSay(text, then) {
     later(() => {
       callWave.classList.remove("is-speaking");
       if (then) then();
-    }, 900);
-  }, 700);
+    }, 800);
+  }, 650);
 }
 
 function setReplies(options, handler) {
@@ -366,37 +567,37 @@ function startCall() {
   micBtn.setAttribute("aria-pressed", "false");
   camBtn.setAttribute("aria-pressed", "false");
 
-  callLoc.textContent = state.coords
-    ? "📍 Lokasi terkirim: " + state.coords.lat.toFixed(5) + ", " + state.coords.lng.toFixed(5) + " (±" + state.coords.acc + " m)"
-    : "📍 Lokasi simulasi: Jl. Melati No. 14";
+  const formLoc = state.intake ? state.intake.location : "Jl. Melati No. 14";
+  callLocText.textContent = state.coords
+    ? state.coords.lat.toFixed(4) + ", " + state.coords.lng.toFixed(4) + " · " + formLoc
+    : formLoc;
 
   show("call");
   addBubble("Menghubungkan ke operator PSC 119…", "sys");
+
+  const caller = state.intake ? state.intake.name : "Bapak/Ibu";
+  const cond = state.condition ? state.condition.toLowerCase() : "keadaan darurat";
 
   later(() => {
     screenCall.classList.add("is-connected");
     callStatus.textContent = "Terhubung · Rina";
     addBubble("Terhubung dengan operator", "sys");
     startCallTimer();
-    operatorSay("Halo, saya Rina dari PSC 119. Lokasi Anda sudah kami terima. Apa yang terjadi?", () => {
-      setReplies(CONDITIONS, onCondition);
-    });
-  }, 2500);
-}
-
-function onCondition(label) {
-  state.condition = label;
-  operatorSay("Baik. Apakah pasien masih sadar dan bernapas?", () => {
-    setReplies(CONSCIOUS, onConscious);
-  });
+    operatorSay(
+      "Halo " + caller + ", saya Rina dari PSC 119. Laporan " + cond + " di " + formLoc + " sudah kami terima. Apakah pasien masih sadar dan bernapas?",
+      () => {
+        setReplies(CONSCIOUS, onConscious);
+      }
+    );
+  }, 2000);
 }
 
 function onConscious(label) {
   state.conscious = label;
-  operatorSay("Terima kasih. Sistem sedang mencari ambulans terdekat. Tetap tenang, panggilan tetap tersambung.", () => {
+  operatorSay("Baik, terima kasih. Sistem sedang mencari ambulans terdekat dari lokasi Anda. Tetap tenang.", () => {
     state.dispatched = true;
     state.returnScreen = "search";
-    later(startSearch, 1200);
+    later(startSearch, 1100);
   });
 }
 
@@ -475,55 +676,42 @@ function addUnit(unit) {
     '<span class="unit-badge"></span>';
   li.querySelector("strong").textContent = unit.id + " · " + unit.base;
   li.querySelector("small").textContent = formatKm(unit.dist) + " · sekitar " + unit.eta + " menit";
-  li.querySelector(".unit-badge").textContent = unit.free ? "Tersedia" : "Sedang bertugas";
+  li.querySelector(".unit-badge").textContent = unit.free ? "Siaga" : "Bertugas";
   unitList.appendChild(li);
-
-  const blip = radar.querySelector(unit.blip);
-  blip.classList.add("is-on");
-  if (unit.free) blip.classList.add("is-free");
 }
 
 function startSearch() {
   state.returnScreen = "search";
   unitList.innerHTML = "";
-  foundCard.hidden = true;
   trackBtn.hidden = true;
-  radar.classList.add("is-scanning");
-  radar.querySelectorAll(".radar-blip").forEach((b) => {
-    b.className = b.className.replace(/\s?is-(on|free|best)/g, "");
-  });
+  scanLine.classList.add("is-scanning");
   searchTitle.textContent = "Mencari ambulans terdekat…";
-  searchLead.textContent = "Sistem memeriksa ambulans yang siaga di sekitar lokasi Anda.";
+  searchLead.textContent = "Memeriksa unit siaga di sekitar lokasi Anda.";
 
   show("search");
 
   UNITS.forEach((unit, i) => {
-    later(() => addUnit(unit), 1200 + i * 1100);
+    later(() => addUnit(unit), 950 + i * 900);
   });
 
-  later(onUnitFound, 1200 + UNITS.length * 1100 + 600);
+  later(onUnitFound, 950 + UNITS.length * 900 + 450);
 }
 
 function onUnitFound() {
   const best = UNITS.filter((u) => u.free).sort((a, b) => a.dist - b.dist)[0];
   state.unit = best;
 
-  radar.classList.remove("is-scanning");
-  radar.querySelector(best.blip).classList.add("is-best");
+  scanLine.classList.remove("is-scanning");
 
   const li = unitList.querySelector('[data-id="' + best.id + '"]');
   if (li) {
     li.classList.add("is-best");
+    li.querySelector("small").textContent = formatKm(best.dist) + " · ~" + best.eta + " menit · " + best.crew;
     li.querySelector(".unit-badge").textContent = "Terdekat";
   }
 
   searchTitle.textContent = "Ambulans ditemukan";
-  searchLead.textContent = best.id + " dari " + best.base + " sudah ditugaskan ke lokasi Anda.";
-  $("#foundName").textContent = best.id + " · " + best.plate;
-  $("#foundCrew").textContent = best.crew;
-  $("#foundDist").textContent = formatKm(best.dist);
-  $("#foundEta").textContent = best.eta + " menit";
-  foundCard.hidden = false;
+  searchLead.textContent = best.id + " (" + best.plate + ") dari " + best.base + " telah ditugaskan.";
   trackBtn.hidden = false;
 
   if (state.callActive) {
@@ -555,10 +743,9 @@ function renderTrack(p) {
     trackTitle.textContent = "Ambulans sudah tiba";
     trackSub.textContent = "Petugas sedang menangani pasien";
     etaBox.classList.add("is-arrived");
-    etaMin.textContent = "✓";
-    etaUnit.textContent = "tiba";
+    etaMin.textContent = "Tiba";
+    etaUnit.textContent = "di lokasi";
     trackDist.textContent = "Di lokasi Anda";
-    trackStage.textContent = "Tiba";
     trackTip.textContent = "Ikuti arahan petugas. Siapkan kartu identitas dan obat pasien.";
     pickedUpBtn.hidden = false;
     return;
@@ -567,15 +754,12 @@ function renderTrack(p) {
   etaMin.textContent = String(Math.max(1, Math.ceil(unit.eta * left)));
   trackDist.textContent = formatKm(unit.dist * left) + " lagi";
 
-  if (p < 0.12) {
+  if (p < 0.14) {
     trackTitle.textContent = "Ambulans berangkat";
-    trackStage.textContent = "Berangkat";
   } else if (p < 0.75) {
     trackTitle.textContent = "Ambulans dalam perjalanan";
-    trackStage.textContent = "Dalam perjalanan";
   } else {
     trackTitle.textContent = "Ambulans hampir tiba";
-    trackStage.textContent = "Hampir tiba";
     trackTip.textContent = "Buka pagar dan nyalakan lampu agar ambulans mudah menemukan Anda.";
   }
 }
@@ -617,7 +801,7 @@ function startTracking() {
 }
 
 $("#callCrewBtn").addEventListener("click", () => {
-  showToast("Contoh: menelepon petugas " + (state.unit ? state.unit.id : "ambulans") + " (simulasi).");
+  showToast("Simulasi: menghubungi petugas " + (state.unit ? state.unit.id : "ambulans") + ".");
 });
 
 pickedUpBtn.addEventListener("click", () => {
@@ -625,18 +809,6 @@ pickedUpBtn.addEventListener("click", () => {
   $("#fComplaint").value = state.condition && state.condition !== "Lainnya" ? state.condition : "";
   show("form");
 });
-
-function setFieldError(input, errorEl, message) {
-  const field = input.closest(".field");
-  if (message) {
-    errorEl.textContent = message;
-    errorEl.hidden = false;
-    field.classList.add("has-error");
-  } else {
-    errorEl.hidden = true;
-    field.classList.remove("has-error");
-  }
-}
 
 patientForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -671,7 +843,6 @@ patientForm.addEventListener("submit", (event) => {
     name: name.value.trim(),
     age: ageVal,
     sex: sex ? sex.value : "",
-    relation: $("#fRelation").value,
     complaint: complaint.value.trim(),
     note: $("#fNote").value.trim()
   };
@@ -720,6 +891,73 @@ $("#skipRatingBtn").addEventListener("click", () => {
   finish();
 });
 
+function getReports() {
+  try {
+    const raw = localStorage.getItem("sa-reports");
+    if (raw) {
+      const list = JSON.parse(raw);
+      if (Array.isArray(list)) return list;
+    }
+  } catch (e) {}
+  return [];
+}
+
+function saveReport(entry) {
+  try {
+    const list = getReports();
+    list.unshift(entry);
+    localStorage.setItem("sa-reports", JSON.stringify(list.slice(0, 10)));
+  } catch (e) {}
+}
+
+function renderHistory() {
+  const reports = getReports();
+  historyList.innerHTML = "";
+  const empty = reports.length === 0;
+  historyList.hidden = empty;
+  historyEmpty.hidden = !empty;
+  clearHistoryBtn.hidden = empty;
+
+  reports.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+
+    const top = document.createElement("div");
+    top.className = "history-top";
+    const title = document.createElement("strong");
+    title.textContent = item.patientName + " · " + item.complaint;
+    const dateSpan = document.createElement("span");
+    dateSpan.textContent = item.dateText || item.id;
+    top.append(title, dateSpan);
+
+    const meta = document.createElement("div");
+    meta.className = "history-meta";
+    meta.textContent = item.hospital + " (" + item.unit + ") · Pelapor: " + item.callerName;
+
+    const foot = document.createElement("div");
+    foot.className = "history-foot";
+    const idSpan = document.createElement("span");
+    idSpan.textContent = item.id;
+    const starsSpan = document.createElement("span");
+    starsSpan.className = "history-stars";
+    starsSpan.textContent = item.rating ? "★".repeat(item.rating) + "☆".repeat(5 - item.rating) : "Tanpa nilai";
+    foot.append(idSpan, starsSpan);
+
+    li.append(top, meta, foot);
+    historyList.appendChild(li);
+  });
+}
+
+clearHistoryBtn.addEventListener("click", () => {
+  askConfirm("Hapus riwayat?", "Semua catatan laporan di perangkat ini akan dihapus.", "Hapus", () => {
+    try {
+      localStorage.removeItem("sa-reports");
+    } catch (e) {}
+    renderHistory();
+    showToast("Riwayat laporan dihapus.");
+  });
+});
+
 function finish() {
   const now = new Date();
   const id =
@@ -731,21 +969,36 @@ function finish() {
     String(Math.floor(1000 + Math.random() * 9000));
   const unit = state.unit || UNITS[2];
   const patient = state.patient || { name: "-", complaint: "-", age: "" };
+  const caller = state.intake ? state.intake.name : "-";
+  const ratingStr = state.rating ? "★".repeat(state.rating) + "☆".repeat(5 - state.rating) : "Tidak dinilai";
 
   $("#doneHospital").textContent = unit.base;
   $("#sumId").textContent = id;
+  $("#sumCaller").textContent = caller;
   $("#sumPatient").textContent = patient.name + (patient.age ? ", " + patient.age + " th" : "");
   $("#sumComplaint").textContent = patient.complaint;
   $("#sumUnit").textContent = unit.id + " · " + unit.plate;
-  $("#sumEta").textContent = unit.eta + " menit";
-  $("#sumRating").textContent = state.rating ? "★".repeat(state.rating) + "☆".repeat(5 - state.rating) : "Tidak dinilai";
+  $("#sumRating").textContent = ratingStr;
 
-  try {
-    localStorage.setItem(
-      "sa-last-report",
-      JSON.stringify({ id: id, patient: patient, unit: unit.id, rating: state.rating, time: now.toISOString() })
-    );
-  } catch (e) {}
+  const dateText =
+    String(now.getDate()).padStart(2, "0") +
+    "/" +
+    String(now.getMonth() + 1).padStart(2, "0") +
+    " " +
+    String(now.getHours()).padStart(2, "0") +
+    ":" +
+    String(now.getMinutes()).padStart(2, "0");
+
+  saveReport({
+    id: id,
+    callerName: caller,
+    patientName: patient.name,
+    complaint: patient.complaint,
+    unit: unit.id,
+    hospital: unit.base,
+    rating: state.rating,
+    dateText: dateText
+  });
 
   show("done");
 }
@@ -758,6 +1011,7 @@ function resetAll() {
   state.coords = null;
   state.dispatched = false;
   state.returnScreen = "search";
+  state.intake = null;
   state.condition = "";
   state.conscious = "";
   state.unit = null;
@@ -767,21 +1021,24 @@ function resetAll() {
   chat.innerHTML = "";
   replies.innerHTML = "";
   unitList.innerHTML = "";
+  intakeForm.reset();
   patientForm.reset();
   ratingForm.reset();
   paintStars(0);
   starLabel.textContent = STAR_TEXT[0];
   ratingError.hidden = true;
-  patientForm.querySelectorAll(".field-error").forEach((el) => {
-    el.hidden = true;
+  [intakeForm, patientForm].forEach((frm) => {
+    frm.querySelectorAll(".field-error").forEach((el) => {
+      el.hidden = true;
+    });
+    frm.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
   });
-  patientForm.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
   resetPermissionScreen();
 }
 
 document.querySelectorAll("[data-cancel]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (app.dataset.screen === "permission" && !state.stream) {
+    if ((app.dataset.screen === "intake" || app.dataset.screen === "permission") && !state.stream) {
       resetAll();
       show("home");
       return;
@@ -800,3 +1057,233 @@ $("#homeBtn").addEventListener("click", () => {
 });
 
 window.addEventListener("pagehide", stopStream);
+
+function normalizePhone(val) {
+  return String(val || "").replace(/\D/g, "");
+}
+
+function getUsers() {
+  try {
+    const raw = localStorage.getItem("sa-users");
+    if (raw) {
+      const list = JSON.parse(raw);
+      if (Array.isArray(list)) return list;
+    }
+  } catch (e) {}
+  return [];
+}
+
+function saveUsers(list) {
+  try {
+    localStorage.setItem("sa-users", JSON.stringify(list));
+  } catch (e) {}
+}
+
+function getCurrentUser() {
+  try {
+    const raw = localStorage.getItem("sa-session");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+}
+
+function setCurrentUser(user) {
+  try {
+    if (user) localStorage.setItem("sa-session", JSON.stringify(user));
+    else localStorage.removeItem("sa-session");
+  } catch (e) {}
+}
+
+function getInitials(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function switchAuthMode(mode) {
+  const isLogin = mode === "login";
+  loginForm.hidden = !isLogin;
+  registerForm.hidden = isLogin;
+  loginFormError.hidden = true;
+  regFormError.hidden = true;
+}
+
+function renderAccount() {
+  const user = getCurrentUser();
+  if (user) {
+    accountAuthView.hidden = true;
+    accountProfileView.hidden = false;
+    accountLead.textContent = "Data akun otomatis mengisi formulir darurat.";
+    $("#profileAvatar").textContent = getInitials(user.name);
+    $("#profileName").textContent = user.name || "-";
+    $("#profilePhone").textContent = user.phone || "-";
+    $("#profileAddress").textContent = user.address || "-";
+    return;
+  }
+  accountAuthView.hidden = false;
+  accountProfileView.hidden = true;
+  accountLead.textContent = "Masuk atau daftar agar data Anda otomatis terisi saat darurat.";
+}
+
+document.querySelectorAll('input[name="authMode"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    switchAuthMode(radio.value);
+  });
+});
+
+document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = $("#" + btn.dataset.togglePw);
+    if (!input) return;
+    const isPw = input.type === "password";
+    input.type = isPw ? "text" : "password";
+    btn.textContent = isPw ? "Sembunyi" : "Lihat";
+  });
+});
+
+$("#fillDemoAccountBtn").addEventListener("click", () => {
+  const demoUser = {
+    name: "Budi Santoso",
+    phone: "081234567890",
+    address: "Jl. Melati No. 14, pagar hijau dekat Masjid Al-Ikhlas",
+    password: "123456"
+  };
+  const users = getUsers();
+  if (!users.some((u) => normalizePhone(u.phone) === normalizePhone(demoUser.phone))) {
+    users.push(demoUser);
+    saveUsers(users);
+  }
+  loginPhone.value = demoUser.phone;
+  loginPassword.value = demoUser.password;
+  loginFormError.hidden = true;
+  setFieldError(loginPhone, $("#loginPhoneError"), "");
+  setFieldError(loginPassword, $("#loginPasswordError"), "");
+});
+
+["#loginPhone", "#loginPassword", "#regName", "#regPhone", "#regAddress", "#regPassword"].forEach((selector) => {
+  $(selector).addEventListener("input", () => {
+    const input = $(selector);
+    const err = $(selector + "Error");
+    if (err && !err.hidden) setFieldError(input, err, "");
+    loginFormError.hidden = true;
+    regFormError.hidden = true;
+  });
+});
+
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const phoneVal = loginPhone.value.trim();
+  const phoneDigits = normalizePhone(phoneVal);
+  const pwVal = loginPassword.value;
+
+  const phoneMsg = phoneDigits.length >= 8 && phoneDigits.length <= 15 ? "" : "Masukkan nomor HP yang valid.";
+  const pwMsg = pwVal ? "" : "Mohon isi kata sandi.";
+
+  setFieldError(loginPhone, $("#loginPhoneError"), phoneMsg);
+  setFieldError(loginPassword, $("#loginPasswordError"), pwMsg);
+
+  if (phoneMsg) {
+    loginPhone.focus();
+    return;
+  }
+  if (pwMsg) {
+    loginPassword.focus();
+    return;
+  }
+
+  const users = getUsers();
+  const matched = users.find((u) => normalizePhone(u.phone) === phoneDigits);
+  if (!matched) {
+    loginFormError.textContent = "Nomor HP belum terdaftar. Silakan pilih tab Daftar terlebih dahulu.";
+    loginFormError.hidden = false;
+    return;
+  }
+  if (matched.password !== pwVal) {
+    loginFormError.textContent = "Kata sandi tidak sesuai. Silakan periksa kembali.";
+    loginFormError.hidden = false;
+    return;
+  }
+
+  setCurrentUser({
+    name: matched.name,
+    phone: matched.phone,
+    address: matched.address
+  });
+  loginForm.reset();
+  renderAccount();
+  showToast("Berhasil masuk sebagai " + matched.name + ".");
+});
+
+registerForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const nameVal = regName.value.trim();
+  const phoneVal = regPhone.value.trim();
+  const phoneDigits = normalizePhone(phoneVal);
+  const addrVal = regAddress.value.trim();
+  const pwVal = regPassword.value;
+
+  const nameMsg = nameVal ? "" : "Mohon isi nama lengkap.";
+  const phoneMsg = phoneDigits.length >= 8 && phoneDigits.length <= 15 ? "" : "Masukkan nomor HP 8–15 angka.";
+  const addrMsg = addrVal ? "" : "Mohon isi alamat rumah.";
+  const pwMsg = pwVal.length >= 6 ? "" : "Kata sandi minimal 6 karakter.";
+
+  setFieldError(regName, $("#regNameError"), nameMsg);
+  setFieldError(regPhone, $("#regPhoneError"), phoneMsg);
+  setFieldError(regAddress, $("#regAddressError"), addrMsg);
+  setFieldError(regPassword, $("#regPasswordError"), pwMsg);
+
+  if (nameMsg) {
+    regName.focus();
+    return;
+  }
+  if (phoneMsg) {
+    regPhone.focus();
+    return;
+  }
+  if (addrMsg) {
+    regAddress.focus();
+    return;
+  }
+  if (pwMsg) {
+    regPassword.focus();
+    return;
+  }
+
+  const users = getUsers();
+  if (users.some((u) => normalizePhone(u.phone) === phoneDigits)) {
+    regFormError.textContent = "Nomor HP sudah terdaftar. Silakan masuk melalui tab Masuk.";
+    regFormError.hidden = false;
+    return;
+  }
+
+  const newUser = {
+    name: nameVal,
+    phone: phoneVal,
+    address: addrVal,
+    password: pwVal
+  };
+  users.push(newUser);
+  saveUsers(users);
+  setCurrentUser({
+    name: newUser.name,
+    phone: newUser.phone,
+    address: newUser.address
+  });
+  registerForm.reset();
+  renderAccount();
+  showToast("Pendaftaran berhasil. Selamat datang, " + newUser.name + ".");
+});
+
+$("#logoutBtn").addEventListener("click", () => {
+  askConfirm("Keluar dari akun?", "Anda tetap dapat menggunakan layanan darurat tanpa akun.", "Keluar", () => {
+    setCurrentUser(null);
+    const loginRadio = document.querySelector('input[name="authMode"][value="login"]');
+    if (loginRadio) loginRadio.checked = true;
+    switchAuthMode("login");
+    renderAccount();
+    showToast("Anda telah keluar dari akun.");
+  });
+});
+
+runIntro();
