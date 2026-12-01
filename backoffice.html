@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="Dashboard Operator Smart Ambulance untuk memantau panggilan darurat, armada ambulans, dan riwayat laporan.">
+  <title>Dashboard Operator — Smart Ambulance</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-ambulans.svg">
+  <link rel="stylesheet" href="css/backoffice.css">
+  <script src="js/backoffice.js" defer></script>
+</head>
+<body>
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi dashboard">
+      <div class="sidebar-brand">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" width="32" height="32">
+        <div>
+          <strong>Smart Ambulance</strong>
+          <span>Dashboard Operator</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Tutup menu">×</button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item is-active" type="button" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Ringkasan</span>
+        </button>
+        <button class="nav-item" type="button" data-view="calls">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <span>Panggilan Masuk</span>
+          <em class="nav-badge" id="activeCallBadge" hidden>0</em>
+        </button>
+        <button class="nav-item" type="button" data-view="fleet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.3a4 4 0 0 0-1.2-2.8l-1.9-1.9A4 4 0 0 0 16.1 8H14v9h2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          <span>Armada</span>
+        </button>
+        <button class="nav-item" type="button" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>Riwayat &amp; Rating</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="app-link" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <span>Buka Aplikasi Mobile</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka navigasi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div>
+              <h1 id="viewTitle">Ringkasan Operasional</h1>
+              <p class="topbar-sub" id="clockText">PSC 119 · Siaga 24 Jam</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-light" id="refreshBtn" type="button">Segarkan</button>
+            <button class="btn btn-danger" id="simCallBtn" type="button">+ Simulasi Panggilan</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view" id="view-overview">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Panggilan Aktif</span>
+              <strong class="stat-value text-red" id="statActive">0</strong>
+              <small class="stat-note">Sedang ditangani</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Ambulans Siaga</span>
+              <strong class="stat-value text-green" id="statReady">0</strong>
+              <small class="stat-note" id="statTotalFleet">Dari 4 unit terdaftar</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Estimasi Respon</span>
+              <strong class="stat-value text-blue" id="statEta">5 mnt</strong>
+              <small class="stat-note">Rata-rata tiba</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Penilaian Layanan</span>
+              <strong class="stat-value" id="statRating">4,8 ★</strong>
+              <small class="stat-note" id="statReportCount">Berdasarkan laporan</small>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Panggilan Darurat Terbaru</h2>
+                  <p>Pantau dan tugaskan unit ambulans terdekat</p>
+                </div>
+                <button class="link-btn" type="button" data-goto="calls">Lihat semua</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Pelapor &amp; Lokasi</th>
+                      <th>Kondisi</th>
+                      <th>Unit</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewCallsBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Peta Sebaran Unit</h2>
+                  <p>Simulasi posisi armada &amp; titik darurat</p>
+                </div>
+              </div>
+              <div class="mini-map">
+                <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta sebaran unit ambulans">
+                  <rect width="360" height="220" fill="#f2f1ec"/>
+                  <rect x="64" y="46" width="90" height="36" rx="6" fill="#e6e5df"/>
+                  <rect x="184" y="46" width="90" height="36" rx="6" fill="#e6e5df"/>
+                  <rect x="64" y="108" width="90" height="38" rx="6" fill="#d7ecd9"/>
+                  <rect x="184" y="108" width="90" height="38" rx="6" fill="#e6e5df"/>
+                  <rect x="64" y="172" width="90" height="38" rx="6" fill="#e6e5df"/>
+                  <rect x="304" y="46" width="56" height="100" rx="6" fill="#e6e5df"/>
+                  <g stroke="#ffffff" stroke-width="11" stroke-linecap="round">
+                    <path d="M0 32H360"/>
+                    <path d="M0 94H360"/>
+                    <path d="M0 158H360"/>
+                    <path d="M48 0V220"/>
+                    <path d="M168 0V220"/>
+                    <path d="M288 0V220"/>
+                  </g>
+                  <g transform="translate(48 32)">
+                    <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#34c759"/>
+                    <path d="M-3.5-4.5v9M3.5-4.5v9M-3.5 0h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                  <g id="mapPins"></g>
+                </svg>
+              </div>
+              <div class="map-legend">
+                <span><i class="dot dot-green"></i> Siaga</span>
+                <span><i class="dot dot-red"></i> Menuju Lokasi</span>
+                <span><i class="dot dot-blue"></i> Titik Darurat</span>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel fleet-overview-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Status Armada</h2>
+                <p>Kesiapan seluruh unit saat ini</p>
+              </div>
+              <button class="link-btn" type="button" data-goto="fleet">Kelola armada</button>
+            </div>
+            <ul class="compact-list" id="overviewFleetList"></ul>
+          </article>
+        </section>
+
+        <section class="view" id="view-calls" hidden>
+          <article class="panel">
+            <div class="toolbar">
+              <div class="filter-pills" role="group" aria-label="Filter status panggilan">
+                <button class="pill is-active" type="button" data-call-filter="all">Semua</button>
+                <button class="pill" type="button" data-call-filter="active">Aktif</button>
+                <button class="pill" type="button" data-call-filter="done">Selesai</button>
+              </div>
+              <input class="search-input" id="callSearch" type="search" placeholder="Cari nama, alamat, atau kondisi…">
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID &amp; Waktu</th>
+                    <th>Pelapor</th>
+                    <th>Alamat</th>
+                    <th>Kondisi</th>
+                    <th>Unit</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="allCallsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-fleet" hidden>
+          <div class="fleet-grid" id="fleetGrid"></div>
+        </section>
+
+        <section class="view" id="view-reports" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Riwayat Laporan &amp; Penilaian</h2>
+                <p>Menampilkan laporan bawaan dan data tersimpan dari aplikasi mobile</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. Laporan</th>
+                    <th>Waktu</th>
+                    <th>Pasien</th>
+                    <th>Pelapor</th>
+                    <th>Keluhan</th>
+                    <th>Unit &amp; RS</th>
+                    <th>Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="reportsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal" id="dispatchDialog" aria-labelledby="dispatchTitle">
+    <div class="modal-head">
+      <div>
+        <span class="modal-kicker" id="modalCallId">CALL-001</span>
+        <h2 id="dispatchTitle">Detail Panggilan Darurat</h2>
+      </div>
+      <button class="modal-close" id="closeDispatchBtn" type="button" aria-label="Tutup">×</button>
+    </div>
+
+    <div class="modal-body">
+      <dl class="detail-list">
+        <div><dt>Pelapor</dt><dd id="dCaller">-</dd></div>
+        <div><dt>Nomor HP</dt><dd id="dPhone">-</dd></div>
+        <div><dt>Kondisi</dt><dd id="dCondition">-</dd></div>
+        <div><dt>Alamat</dt><dd id="dAddress">-</dd></div>
+      </dl>
+
+      <div class="modal-form">
+        <label for="dUnitSelect">Pilih Unit Ambulans</label>
+        <select id="dUnitSelect"></select>
+
+        <label for="dStatusSelect">Status Penanganan</label>
+        <select id="dStatusSelect">
+          <option value="Menunggu">Menunggu Unit</option>
+          <option value="Menuju Lokasi">Menuju Lokasi</option>
+          <option value="Menuju RS">Membawa Pasien ke RS</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-light" id="cancelDispatchBtn" type="button">Batal</button>
+      <button class="btn btn-primary" id="saveDispatchBtn" type="button">Simpan Perubahan</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
