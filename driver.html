@@ -9,7 +9,7 @@
 <body>
   <div class="wadah-aplikasi">
     <header class="kepala-aplikasi">
-      <a href="#beranda" class="merek">
+      <a href="driver.html" class="merek">
         <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
         <div>
           <div class="nama-merek">Driver AMB-04</div>
@@ -19,258 +19,58 @@
     </header>
 
     <main class="isi-utama">
-      <section class="layar" id="istirahat">
-        <div class="isi-layar">
-          <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-oranye">⏸</div>
-            <h2 class="judul">Mode Istirahat</h2>
-            <p class="subjudul">Anda tidak menerima panggilan darurat sementara waktu.</p>
-            <span class="lencana lencana-oranye">Tidak Aktif</span>
+      <div class="isi-layar">
+        <div class="kartu kartu-pusat">
+          <span class="lencana lencana-hijau">● Status: Siaga</span>
+          <h1 class="judul">Siap Menerima Tugas</h1>
+          <p class="subjudul">Posko Kemanggisan · Radius 5 km</p>
+          <a href="driver-istirahat.html" class="tombol tombol-sekunder tombol-kecil">Ubah ke Istirahat</a>
+        </div>
+
+        <div class="dua-kolom">
+          <div class="kotak-info">
+            <div class="angka-besar">4</div>
+            <div class="keterangan-kecil">Tugas Hari Ini</div>
           </div>
-
-          <a href="#beranda" class="tombol tombol-hijau">Aktifkan Status Siaga</a>
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="angka-besar">4</div>
-              <div class="keterangan-kecil">Tugas Hari Ini</div>
-            </div>
-            <div class="kotak-info">
-              <div class="angka-besar">4,9 ★</div>
-              <div class="keterangan-kecil">Penilaian Driver</div>
-            </div>
+          <div class="kotak-info">
+            <div class="angka-besar">4,9 ★</div>
+            <div class="keterangan-kecil">Rating Layanan</div>
           </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu driver">
-          <a href="driver.html" class="tab tab-aktif">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="driver-riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="driver-profil.html" class="tab">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Profil</span>
-          </a>
-        </nav>
-      </section>
-
-      <section class="layar" id="tugas-masuk">
-        <div class="isi-layar">
-          <div class="kartu kartu-pusat">
-            <span class="lencana lencana-merah">Panggilan Darurat Masuk</span>
-            <h2 class="judul">Sesak Napas</h2>
-            <p class="subjudul">Jl. Melati No. 14, Kemanggisan</p>
+        <div class="kartu">
+          <div class="baris-info">
+            <span class="label-info">Kendaraan</span>
+            <span class="nilai-info">AMB-04 · B 1194 PSC</span>
           </div>
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="angka-besar">1,2 km</div>
-              <div class="keterangan-kecil">Jarak Lokasi</div>
-            </div>
-            <div class="kotak-info">
-              <div class="angka-besar">4 Menit</div>
-              <div class="keterangan-kecil">Estimasi Tiba</div>
-            </div>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Pelapor</span>
-              <span class="nilai-info">Siti Rahma</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Catatan Operator</span>
-              <span class="nilai-info">Pasien sadar, napas pendek</span>
-            </div>
-          </div>
-
-          <div class="grid-tombol">
-            <a href="#beranda" class="tombol tombol-sekunder">Tolak</a>
-            <a href="#menuju-lokasi" class="tombol tombol-hijau">Terima Tugas</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="layar" id="menuju-lokasi">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Menuju Lokasi</h2>
-              <p class="subjudul">Ikuti rute tercepat menuju pasien</p>
-            </div>
-            <span class="lencana lencana-merah">Aktif</span>
-          </div>
-
-          <img src="assets/img/peta-rute.svg" alt="Rute menuju lokasi pasien" class="gambar-peta">
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Alamat Tujuan</span>
-              <span class="nilai-info">Jl. Melati No. 14</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Pelapor</span>
-              <span class="nilai-info">Siti Rahma (0812-3456-7890)</span>
-            </div>
-          </div>
-
-          <a href="#di-lokasi" class="tombol tombol-biru">Sudah Tiba di Lokasi</a>
-        </div>
-      </section>
-
-      <section class="layar" id="di-lokasi">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Tiba di Lokasi</h2>
-              <p class="subjudul">Periksa kesiapan pasien sebelum berangkat</p>
-            </div>
-            <span class="lencana lencana-hijau">Di Lokasi</span>
-          </div>
-
-          <img src="assets/img/peta-tiba.svg" alt="Ambulans tiba di lokasi pasien" class="gambar-peta">
-
-          <div class="kartu">
-            <span class="label-input">Checklist Penjemputan</span>
-            <div class="pilihan-grup">
-              <input type="checkbox" id="cek-1" class="cek-pilihan" checked>
-              <label for="cek-1" class="pilihan">Pasien Bertemu</label>
-              <input type="checkbox" id="cek-2" class="cek-pilihan" checked>
-              <label for="cek-2" class="pilihan">Tanda Vital Cek</label>
-              <input type="checkbox" id="cek-3" class="cek-pilihan">
-              <label for="cek-3" class="pilihan">Pasang Oksigen</label>
-              <input type="checkbox" id="cek-4" class="cek-pilihan">
-              <label for="cek-4" class="pilihan">Masuk Tandu</label>
-            </div>
-          </div>
-
-          <a href="#menuju-rs" class="tombol tombol-hijau">Bawa Pasien ke RS</a>
-        </div>
-      </section>
-
-      <section class="layar" id="menuju-rs">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Menuju Rumah Sakit</h2>
-              <p class="subjudul">Mengantar pasien ke IGD RSUD Harapan Kita</p>
-            </div>
-            <span class="lencana lencana-oranye">Menuju RS</span>
-          </div>
-
-          <img src="assets/img/peta-rute.svg" alt="Rute menuju rumah sakit" class="gambar-peta">
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="angka-besar">3,4 km</div>
-              <div class="keterangan-kecil">Jarak ke IGD</div>
-            </div>
-            <div class="kotak-info">
-              <div class="angka-besar">7 Menit</div>
-              <div class="keterangan-kecil">Perkiraan Tiba</div>
-            </div>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Pasien</span>
-              <span class="nilai-info">Ahmad Hidayat (58 thn)</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">IGD Tujuan</span>
-              <span class="nilai-info">RSUD Harapan Kita</span>
-            </div>
-          </div>
-
-          <a href="#selesai" class="tombol tombol-biru">Pasien Tiba di IGD</a>
-        </div>
-      </section>
-
-      <section class="layar" id="selesai">
-        <div class="isi-layar">
-          <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-hijau">✓</div>
-            <h2 class="judul">Tugas Selesai</h2>
-            <p class="subjudul">Pasien telah diserahkan ke tim IGD RSUD Harapan Kita.</p>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">ID Tugas</span>
-              <span class="nilai-info">#SA-1042</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Waktu Respons</span>
-              <span class="nilai-info">4 Menit</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Total Jarak</span>
-              <span class="nilai-info">4,6 km</span>
-            </div>
-          </div>
-
-          <a href="#beranda" class="tombol tombol-hijau">Kembali Siaga</a>
-        </div>
-      </section>
-
-      <section class="layar layar-awal" id="beranda">
-        <div class="isi-layar">
-          <div class="kartu kartu-pusat">
-            <span class="lencana lencana-hijau">● Status: Siaga</span>
-            <h2 class="judul">Siap Menerima Tugas</h2>
-            <p class="subjudul">Posko Kemanggisan · Radius 5 km</p>
-            <a href="#istirahat" class="tombol tombol-sekunder tombol-kecil">Ubah ke Istirahat</a>
-          </div>
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="angka-besar">4</div>
-              <div class="keterangan-kecil">Tugas Hari Ini</div>
-            </div>
-            <div class="kotak-info">
-              <div class="angka-besar">4,9 ★</div>
-              <div class="keterangan-kecil">Rating Layanan</div>
-            </div>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Kendaraan</span>
-              <span class="nilai-info">AMB-04 · B 1194 PSC</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Kesiapan Alat Medis</span>
-              <span class="lencana lencana-hijau">Lengkap</span>
-            </div>
-          </div>
-
-          <a href="#tugas-masuk" class="tombol tombol-merah">Simulasi Tugas Masuk</a>
-
-          <div class="tautan-baris">
-            <a href="index.html" class="tautan-kecil">Aplikasi Pasien</a>
-            <a href="backoffice-login.html" class="tautan-kecil">Dasbor Operator</a>
+          <div class="baris-info">
+            <span class="label-info">Kesiapan Alat Medis</span>
+            <span class="lencana lencana-hijau">Lengkap</span>
           </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu driver">
-          <a href="driver.html" class="tab tab-aktif">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="driver-riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="driver-profil.html" class="tab">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Profil</span>
-          </a>
-        </nav>
-      </section>
+        <a href="driver-tugas.html" class="tombol tombol-merah">Simulasi Tugas Masuk</a>
+
+        <div class="tautan-baris">
+          <a href="index.html" class="tautan-kecil">Aplikasi Pasien</a>
+          <a href="backoffice-login.html" class="tautan-kecil">Dasbor Operator</a>
+        </div>
+      </div>
+
+      <nav class="bilah-bawah" aria-label="Menu driver">
+        <a href="driver.html" class="tab tab-aktif">
+          <span class="ikon-tab">⌂</span>
+          <span class="teks-tab">Beranda</span>
+        </a>
+        <a href="driver-riwayat.html" class="tab">
+          <span class="ikon-tab">◷</span>
+          <span class="teks-tab">Riwayat</span>
+        </a>
+        <a href="driver-profil.html" class="tab">
+          <span class="ikon-tab">☺</span>
+          <span class="teks-tab">Profil</span>
+        </a>
+      </nav>
     </main>
   </div>
 </body>

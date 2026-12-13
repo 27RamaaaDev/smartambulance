@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Data Awal Darurat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wadah-aplikasi">
+    <header class="kepala-aplikasi">
+      <a href="index.html" class="merek">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <div>
+          <div class="nama-merek">Smart Ambulance</div>
+          <div class="sub-merek">Layanan Darurat 119</div>
+        </div>
+      </a>
+    </header>
+
+    <main class="isi-utama">
+      <div class="isi-layar">
+        <div class="kepala-layar">
+          <div>
+            <h1 class="judul">Data Awal Darurat</h1>
+            <p class="subjudul">Isi singkat sebelum memanggil ambulans</p>
+          </div>
+          <a href="index.html" class="tombol-kembali">Batal</a>
+        </div>
+
+        <div class="kartu">
+          <div class="bidang">
+            <label class="label-input" for="nama-pelapor">Nama Pelapor</label>
+            <input id="nama-pelapor" class="input" type="text" value="Siti Rahma" placeholder="Contoh: Siti Rahma">
+          </div>
+          <div class="bidang">
+            <label class="label-input" for="hp-pelapor">Nomor HP Aktif</label>
+            <input id="hp-pelapor" class="input" type="tel" value="0812-3456-7890" placeholder="0812-xxxx-xxxx">
+          </div>
+          <div class="bidang">
+            <label class="label-input" for="lokasi-pelapor">Lokasi Kejadian</label>
+            <input id="lokasi-pelapor" class="input" type="text" value="Jl. Melati No. 14, Jakarta Barat" placeholder="Alamat lengkap">
+          </div>
+          <div class="bidang">
+            <span class="label-input">Kondisi Pasien</span>
+            <div class="pilihan-grup">
+              <input type="radio" id="kondisi-1" name="kondisi-awal" class="cek-pilihan" checked>
+              <label for="kondisi-1" class="pilihan">Sesak Napas</label>
+              <input type="radio" id="kondisi-2" name="kondisi-awal" class="cek-pilihan">
+              <label for="kondisi-2" class="pilihan">Kecelakaan</label>
+              <input type="radio" id="kondisi-3" name="kondisi-awal" class="cek-pilihan">
+              <label for="kondisi-3" class="pilihan">Nyeri Dada</label>
+              <input type="radio" id="kondisi-4" name="kondisi-awal" class="cek-pilihan">
+              <label for="kondisi-4" class="pilihan">Pingsan</label>
+            </div>
+          </div>
+        </div>
+
+        <a href="darurat-izin.html" class="tombol tombol-merah">Lanjut Panggil Ambulans</a>
+        <a href="index.html" class="tombol tombol-sekunder">Kembali ke Beranda</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

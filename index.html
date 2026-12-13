@@ -11,13 +11,13 @@
     <div class="pembuka" aria-hidden="true">
       <div class="kotak-pembuka">
         <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-pembuka">
-        <h1 class="judul-pembuka">Smart Ambulance</h1>
-        <p class="sub-pembuka">Layanan Darurat Medis 24 Jam</p>
+        <h1 class="judul">Smart Ambulance</h1>
+        <p class="subjudul">Layanan Darurat Medis 24 Jam</p>
       </div>
     </div>
 
     <header class="kepala-aplikasi">
-      <a href="#beranda" class="merek">
+      <a href="index.html" class="merek">
         <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
         <div>
           <div class="nama-merek">Smart Ambulance</div>
@@ -27,391 +27,59 @@
     </header>
 
     <main class="isi-utama">
-      <section class="layar" id="form-awal">
-        <div class="isi-layar">
-          <div class="kepala-layar">
+      <div class="isi-layar">
+        <div class="pusat-sos">
+          <span class="lencana lencana-hijau">● Layanan Siaga 24 Jam</span>
+          <div class="lingkar-darurat">
+            <a href="darurat-form.html" class="tombol-darurat">
+              <span class="teks-darurat">SOS</span>
+              <span class="sub-darurat">Panggil Ambulans</span>
+            </a>
+          </div>
+          <p class="subjudul">Tekan tombol merah untuk mengisi data singkat dan memanggil ambulans terdekat.</p>
+        </div>
+
+        <div class="dua-kolom">
+          <div class="kotak-info">
+            <div class="nilai-info">Jl. Melati No. 14</div>
+            <div class="keterangan-kecil">Lokasi Anda</div>
+          </div>
+          <div class="kotak-info">
+            <div class="nilai-info">± 4 Menit</div>
+            <div class="keterangan-kecil">Rata-rata Tiba</div>
+          </div>
+        </div>
+
+        <div class="kartu kartu-lembut">
+          <div class="baris-info">
             <div>
-              <h2 class="judul">Data Awal Darurat</h2>
-              <p class="subjudul">Isi singkat sebelum memanggil ambulans</p>
+              <div class="nilai-info">Nomor Darurat Nasional</div>
+              <div class="label-info">Gratis pulsa & terhubung langsung</div>
             </div>
-            <a href="#beranda" class="tombol-kembali">Batal</a>
-          </div>
-
-          <div class="kartu">
-            <div class="bidang">
-              <label class="label-input" for="nama-pelapor">Nama Pelapor</label>
-              <input id="nama-pelapor" class="input" type="text" value="Siti Rahma" placeholder="Contoh: Siti Rahma">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="hp-pelapor">Nomor HP Aktif</label>
-              <input id="hp-pelapor" class="input" type="tel" value="0812-3456-7890" placeholder="0812-xxxx-xxxx">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="lokasi-pelapor">Lokasi Kejadian</label>
-              <input id="lokasi-pelapor" class="input" type="text" value="Jl. Melati No. 14, Jakarta Barat" placeholder="Alamat lengkap">
-            </div>
-            <div class="bidang">
-              <span class="label-input">Kondisi Pasien</span>
-              <div class="pilihan-grup">
-                <input type="radio" id="kondisi-1" name="kondisi-awal" class="cek-pilihan" checked>
-                <label for="kondisi-1" class="pilihan">Sesak Napas</label>
-                <input type="radio" id="kondisi-2" name="kondisi-awal" class="cek-pilihan">
-                <label for="kondisi-2" class="pilihan">Kecelakaan</label>
-                <input type="radio" id="kondisi-3" name="kondisi-awal" class="cek-pilihan">
-                <label for="kondisi-3" class="pilihan">Nyeri Dada</label>
-                <input type="radio" id="kondisi-4" name="kondisi-awal" class="cek-pilihan">
-                <label for="kondisi-4" class="pilihan">Pingsan</label>
-              </div>
-            </div>
-          </div>
-
-          <a href="#izin" class="tombol tombol-merah">Lanjut Panggil Ambulans</a>
-          <a href="#beranda" class="tombol tombol-sekunder">Kembali ke Beranda</a>
-        </div>
-      </section>
-
-      <section class="layar" id="izin">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Izin Lokasi & Kamera</h2>
-              <p class="subjudul">Diperlukan agar tim cepat menemukan Anda</p>
-            </div>
-            <a href="#form-awal" class="tombol-kembali">Kembali</a>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <div>
-                <div class="nilai-info">Akses Lokasi GPS</div>
-                <div class="label-info">Mengirim titik koordinat akurat ke ambulans</div>
-              </div>
-              <span class="lencana lencana-biru">Diperlukan</span>
-            </div>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <div>
-                <div class="nilai-info">Kamera & Mikrofon</div>
-                <div class="label-info">Terhubung video call dengan operator medis</div>
-              </div>
-              <span class="lencana lencana-biru">Diperlukan</span>
-            </div>
-          </div>
-
-          <div class="kartu kartu-lembut">
-            <div class="label-info">Lokasi terdeteksi saat ini</div>
-            <div class="nilai-info">Jl. Melati No. 14, Kemanggisan</div>
-          </div>
-
-          <a href="#videocall" class="tombol tombol-biru">Izinkan & Mulai Video Call</a>
-          <a href="#form-awal" class="tombol tombol-sekunder">Ubah Data Awal</a>
-        </div>
-      </section>
-
-      <section class="layar" id="videocall">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Video Call Operator</h2>
-              <p class="subjudul">Terhubung dengan Operator PSC 119</p>
-            </div>
-            <a href="#izin" class="tombol-kembali">Kembali</a>
-          </div>
-
-          <img src="assets/img/videocall-operator.svg" alt="Video call bersama Operator PSC 119" class="gambar-panggilan">
-
-          <div class="kartu">
-            <div class="obrolan">
-              <div class="pesan pesan-operator">Halo Ibu Siti, saya Rina dari PSC 119. Apakah pasien masih sadar?</div>
-              <div class="pesan pesan-pengguna">Masih sadar, tetapi napasnya terlihat sesak.</div>
-              <div class="pesan pesan-operator">Baik, longgarkan pakaiannya. Kami segera kirim ambulans terdekat.</div>
-            </div>
-          </div>
-
-          <a href="#cari" class="tombol tombol-merah">Cari Ambulans Terdekat</a>
-        </div>
-      </section>
-
-      <section class="layar" id="cari">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Mencari Ambulans</h2>
-              <p class="subjudul">Menghubungkan unit terdekat dari lokasi Anda</p>
-            </div>
-            <a href="#beranda" class="tombol-kembali">Batal</a>
-          </div>
-
-          <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-merah">+</div>
-            <div class="judul">Unit AMB-04 Ditemukan</div>
-            <p class="subjudul">Berjarak 1,2 km dari Jl. Melati No. 14</p>
-            <span class="lencana lencana-hijau">Siap Berangkat</span>
-          </div>
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="angka-besar">4 Menit</div>
-              <div class="keterangan-kecil">Estimasi Tiba</div>
-            </div>
-            <div class="kotak-info">
-              <div class="angka-besar">1,2 km</div>
-              <div class="keterangan-kecil">Jarak Unit</div>
-            </div>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Pengemudi</span>
-              <span class="nilai-info">Budi Santoso</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Plat Nomor</span>
-              <span class="nilai-info">B 1194 PSC</span>
-            </div>
-          </div>
-
-          <a href="#lacak" class="tombol tombol-biru">Lihat Pelacakan Ambulans</a>
-        </div>
-      </section>
-
-      <section class="layar" id="lacak">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Lacak Ambulans</h2>
-              <p class="subjudul">Unit AMB-04 sedang menuju lokasi Anda</p>
-            </div>
-            <a href="#cari" class="tombol-kembali">Kembali</a>
-          </div>
-
-          <img src="assets/img/peta-rute.svg" alt="Peta rute ambulans menuju lokasi" class="gambar-peta">
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="angka-besar">3 Menit</div>
-              <div class="keterangan-kecil">Perkiraan Tiba</div>
-            </div>
-            <div class="kotak-info">
-              <div class="angka-besar">0,8 km</div>
-              <div class="keterangan-kecil">Sisa Jarak</div>
-            </div>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <div>
-                <div class="nilai-info">Budi Santoso · AMB-04</div>
-                <div class="label-info">B 1194 PSC · 1 Paramedis</div>
-              </div>
-              <span class="lencana lencana-merah">Dalam Perjalanan</span>
-            </div>
-          </div>
-
-          <a href="#tiba" class="tombol tombol-hijau">Simulasi Ambulans Tiba</a>
-        </div>
-      </section>
-
-      <section class="layar" id="tiba">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Ambulans Telah Tiba</h2>
-              <p class="subjudul">Tim medis sudah berada di lokasi Anda</p>
-            </div>
-          </div>
-
-          <img src="assets/img/peta-tiba.svg" alt="Ambulans telah tiba di lokasi" class="gambar-peta">
-
-          <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-hijau">✓</div>
-            <div class="nilai-info">Unit AMB-04 Sudah Tiba</div>
-            <p class="subjudul">Silakan temui petugas medis untuk penanganan awal pasien.</p>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Rumah Sakit Tujuan</span>
-              <span class="nilai-info">RSUD Harapan Kita</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Status Penanganan</span>
-              <span class="lencana lencana-hijau">Pasien Siap Dibawa</span>
-            </div>
-          </div>
-
-          <a href="#data-pasien" class="tombol tombol-biru">Isi Data Pasien</a>
-        </div>
-      </section>
-
-      <section class="layar" id="data-pasien">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Data Pasien</h2>
-              <p class="subjudul">Lengkapi data untuk pendaftaran IGD</p>
-            </div>
-            <a href="#tiba" class="tombol-kembali">Kembali</a>
-          </div>
-
-          <div class="kartu">
-            <div class="bidang">
-              <label class="label-input" for="nama-pasien">Nama Lengkap Pasien</label>
-              <input id="nama-pasien" class="input" type="text" value="Ahmad Hidayat" placeholder="Nama pasien">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="usia-pasien">Usia Pasien (Tahun)</label>
-              <input id="usia-pasien" class="input" type="number" value="58" placeholder="Usia">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="rs-tujuan">Rumah Sakit Tujuan</label>
-              <input id="rs-tujuan" class="input" type="text" value="RSUD Harapan Kita">
-            </div>
-            <div class="bidang">
-              <span class="label-input">Riwayat Medis Singkat</span>
-              <div class="pilihan-grup">
-                <input type="checkbox" id="riw-1" class="cek-pilihan" checked>
-                <label for="riw-1" class="pilihan">Asma / Paru</label>
-                <input type="checkbox" id="riw-2" class="cek-pilihan">
-                <label for="riw-2" class="pilihan">Jantung</label>
-                <input type="checkbox" id="riw-3" class="cek-pilihan">
-                <label for="riw-3" class="pilihan">Diabetes</label>
-                <input type="checkbox" id="riw-4" class="cek-pilihan">
-                <label for="riw-4" class="pilihan">Tidak Ada</label>
-              </div>
-            </div>
-          </div>
-
-          <a href="#nilai" class="tombol tombol-biru">Lanjut Beri Penilaian</a>
-        </div>
-      </section>
-
-      <section class="layar" id="nilai">
-        <div class="isi-layar">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Beri Penilaian</h2>
-              <p class="subjudul">Masukan Anda membantu kualitas layanan</p>
-            </div>
-            <a href="#data-pasien" class="tombol-kembali">Kembali</a>
-          </div>
-
-          <div class="kartu kartu-pusat">
-            <div class="nilai-info">Seberapa puas Anda dengan layanan AMB-04?</div>
-            <div class="bintang-grup">
-              <input type="radio" id="bintang-5" name="bintang" class="cek-bintang" checked>
-              <label for="bintang-5" class="bintang">★</label>
-              <input type="radio" id="bintang-4" name="bintang" class="cek-bintang">
-              <label for="bintang-4" class="bintang">★</label>
-              <input type="radio" id="bintang-3" name="bintang" class="cek-bintang">
-              <label for="bintang-3" class="bintang">★</label>
-              <input type="radio" id="bintang-2" name="bintang" class="cek-bintang">
-              <label for="bintang-2" class="bintang">★</label>
-              <input type="radio" id="bintang-1" name="bintang" class="cek-bintang">
-              <label for="bintang-1" class="bintang">★</label>
-            </div>
-            <span class="label-info">Ketuk bintang untuk memilih nilai</span>
-          </div>
-
-          <div class="kartu">
-            <div class="bidang">
-              <label class="label-input" for="ulasan">Catatan Tambahan (Opsional)</label>
-              <textarea id="ulasan" class="area-teks" placeholder="Tulis pesan untuk pengemudi dan tim medis...">Ambulans datang sangat cepat dan petugas sangat ramah.</textarea>
-            </div>
-          </div>
-
-          <a href="#selesai" class="tombol tombol-hijau">Kirim Penilaian</a>
-        </div>
-      </section>
-
-      <section class="layar" id="selesai">
-        <div class="isi-layar">
-          <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-hijau">✓</div>
-            <h2 class="judul">Terima Kasih!</h2>
-            <p class="subjudul">Data pasien dan penilaian Anda telah kami terima.</p>
-          </div>
-
-          <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Nomor Layanan</span>
-              <span class="nilai-info">#SA-1042</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Unit Bertugas</span>
-              <span class="nilai-info">AMB-04 (Budi Santoso)</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Tujuan</span>
-              <span class="nilai-info">RSUD Harapan Kita</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Status</span>
-              <span class="lencana lencana-hijau">Selesai</span>
-            </div>
-          </div>
-
-          <a href="#beranda" class="tombol tombol-biru">Kembali ke Beranda</a>
-        </div>
-      </section>
-
-      <section class="layar layar-awal" id="beranda">
-        <div class="isi-layar">
-          <div class="pusat-sos">
-            <span class="lencana lencana-hijau">● Layanan Siaga 24 Jam</span>
-            <div class="lingkar-darurat">
-              <a href="#form-awal" class="tombol-darurat">
-                <span class="teks-darurat">SOS</span>
-                <span class="sub-darurat">Panggil Ambulans</span>
-              </a>
-            </div>
-            <p class="subjudul">Tekan tombol merah untuk mengisi data singkat dan memanggil ambulans terdekat.</p>
-          </div>
-
-          <div class="grid-info">
-            <div class="kotak-info">
-              <div class="nilai-info">Jl. Melati No. 14</div>
-              <div class="keterangan-kecil">Lokasi Anda</div>
-            </div>
-            <div class="kotak-info">
-              <div class="nilai-info">± 4 Menit</div>
-              <div class="keterangan-kecil">Rata-rata Tiba</div>
-            </div>
-          </div>
-
-          <div class="kartu kartu-lembut">
-            <div class="baris-info">
-              <div>
-                <div class="nilai-info">Nomor Darurat Nasional</div>
-                <div class="label-info">Gratis pulsa & terhubung langsung</div>
-              </div>
-              <span class="lencana lencana-merah">PSC 119</span>
-            </div>
-          </div>
-
-          <div class="tautan-baris">
-            <a href="driver.html" class="tautan-kecil">Mode Driver</a>
-            <a href="backoffice-login.html" class="tautan-kecil">Dasbor Operator</a>
+            <span class="lencana lencana-merah">PSC 119</span>
           </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu utama">
-          <a href="index.html" class="tab tab-aktif">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="akun.html" class="tab">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Akun</span>
-          </a>
-        </nav>
-      </section>
+        <div class="tautan-baris">
+          <a href="driver.html" class="tautan-kecil">Mode Driver</a>
+          <a href="backoffice-login.html" class="tautan-kecil">Dasbor Operator</a>
+        </div>
+      </div>
+
+      <nav class="bilah-bawah" aria-label="Menu utama">
+        <a href="index.html" class="tab tab-aktif">
+          <span class="ikon-tab">⌂</span>
+          <span class="teks-tab">Beranda</span>
+        </a>
+        <a href="riwayat.html" class="tab">
+          <span class="ikon-tab">◷</span>
+          <span class="teks-tab">Riwayat</span>
+        </a>
+        <a href="akun.html" class="tab">
+          <span class="ikon-tab">☺</span>
+          <span class="teks-tab">Akun</span>
+        </a>
+      </nav>
     </main>
   </div>
 </body>
