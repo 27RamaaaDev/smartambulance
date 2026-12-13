@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Ambulance — Masuk Akun</title>
+  <title>Smart Ambulance — Akun</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,41 +19,133 @@
     </header>
 
     <main class="isi-utama">
-      <div class="isi-layar">
-        <div>
-          <h1 class="judul">Masuk Akun</h1>
-          <p class="subjudul">Simpan kontak darurat dan riwayat medis</p>
+      <section class="layar" id="daftar">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Daftar Akun Baru</h2>
+            <p class="subjudul">Buat akun cepat untuk panggilan darurat</p>
+          </div>
+
+          <div class="kartu">
+            <div class="bidang">
+              <label class="label-input" for="daftar-nama">Nama Lengkap</label>
+              <input id="daftar-nama" class="input" type="text" placeholder="Nama sesuai KTP">
+            </div>
+            <div class="bidang">
+              <label class="label-input" for="daftar-hp">Nomor HP</label>
+              <input id="daftar-hp" class="input" type="tel" placeholder="08xx-xxxx-xxxx">
+            </div>
+            <div class="bidang">
+              <label class="label-input" for="daftar-sandi">Buat Kata Sandi</label>
+              <input id="daftar-sandi" class="input" type="password" placeholder="Minimal 6 karakter">
+            </div>
+          </div>
+
+          <a href="#profil" class="tombol tombol-biru">Daftar Sekarang</a>
+          <a href="#masuk" class="tombol tombol-sekunder">Sudah punya akun? Masuk</a>
         </div>
 
-        <div class="kartu">
-          <div class="bidang">
-            <label class="label-input" for="login-hp">Nomor HP atau Email</label>
-            <input id="login-hp" class="input" type="text" value="0812-3456-7890">
+        <nav class="bilah-bawah" aria-label="Menu utama">
+          <a href="index.html" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="riwayat.html" class="tab">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="akun.html" class="tab tab-aktif">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Akun</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="layar" id="profil">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Profil Pengguna</h2>
+            <p class="subjudul">Informasi akun & data darurat tersimpan</p>
           </div>
-          <div class="bidang">
-            <label class="label-input" for="login-sandi">Kata Sandi</label>
-            <input id="login-sandi" class="input" type="password" value="123456">
+
+          <div class="kartu kartu-pusat">
+            <div class="ikon-bulat ikon-biru">SR</div>
+            <div class="nilai-info">Siti Rahma</div>
+            <div class="label-info">0812-3456-7890</div>
+            <span class="lencana lencana-hijau">Akun Terverifikasi</span>
           </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Golongan Darah</span>
+              <span class="nilai-info">O+</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Kontak Darurat</span>
+              <span class="nilai-info">Bpk. Andi (0813-9876-5432)</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Alamat Utama</span>
+              <span class="nilai-info">Jl. Melati No. 14</span>
+            </div>
+          </div>
+
+          <a href="#masuk" class="tombol tombol-sekunder">Keluar Akun</a>
         </div>
 
-        <a href="profil.html" class="tombol tombol-biru">Masuk</a>
-        <a href="daftar.html" class="tombol tombol-sekunder">Belum punya akun? Daftar</a>
-      </div>
+        <nav class="bilah-bawah" aria-label="Menu utama">
+          <a href="index.html" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="riwayat.html" class="tab">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="akun.html" class="tab tab-aktif">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Akun</span>
+          </a>
+        </nav>
+      </section>
 
-      <nav class="bilah-bawah" aria-label="Menu utama">
-        <a href="index.html" class="tab">
-          <span class="ikon-tab">⌂</span>
-          <span class="teks-tab">Beranda</span>
-        </a>
-        <a href="riwayat.html" class="tab">
-          <span class="ikon-tab">◷</span>
-          <span class="teks-tab">Riwayat</span>
-        </a>
-        <a href="akun.html" class="tab tab-aktif">
-          <span class="ikon-tab">☺</span>
-          <span class="teks-tab">Akun</span>
-        </a>
-      </nav>
+      <section class="layar layar-awal" id="masuk">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Masuk Akun</h2>
+            <p class="subjudul">Simpan kontak darurat dan riwayat medis</p>
+          </div>
+
+          <div class="kartu">
+            <div class="bidang">
+              <label class="label-input" for="login-hp">Nomor HP atau Email</label>
+              <input id="login-hp" class="input" type="text" value="0812-3456-7890">
+            </div>
+            <div class="bidang">
+              <label class="label-input" for="login-sandi">Kata Sandi</label>
+              <input id="login-sandi" class="input" type="password" value="123456">
+            </div>
+          </div>
+
+          <a href="#profil" class="tombol tombol-biru">Masuk</a>
+          <a href="#daftar" class="tombol tombol-sekunder">Belum punya akun? Daftar</a>
+        </div>
+
+        <nav class="bilah-bawah" aria-label="Menu utama">
+          <a href="index.html" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="riwayat.html" class="tab">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="akun.html" class="tab tab-aktif">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Akun</span>
+          </a>
+        </nav>
+      </section>
     </main>
   </div>
 </body>
