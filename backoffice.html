@@ -1,278 +1,352 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f2f7">
-  <meta name="description" content="Dashboard Operator Smart Ambulance untuk memantau panggilan darurat, armada ambulans, dan riwayat laporan.">
-  <title>Dashboard Operator — Smart Ambulance</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo-ambulans.svg">
-  <link rel="stylesheet" href="css/backoffice.css">
-  <script src="js/backoffice.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Dasbor Operator</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="layout" id="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Navigasi dashboard">
-      <div class="sidebar-brand">
-        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" width="32" height="32">
+  <input type="checkbox" id="buka-menu" class="cek-tersembunyi">
+
+  <div class="tata-dasbor">
+    <label for="buka-menu" class="latar-samping" aria-label="Tutup menu"></label>
+
+    <aside class="bilah-samping">
+      <div class="kepala-samping">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
         <div>
-          <strong>Smart Ambulance</strong>
-          <span>Dashboard Operator</span>
+          <div class="nama-merek">Smart Ambulance</div>
+          <div class="sub-merek">Operator PSC 119</div>
         </div>
-        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Tutup menu">×</button>
       </div>
 
-      <nav class="nav">
-        <button class="nav-item is-active" type="button" data-view="overview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Ringkasan</span>
-        </button>
-        <button class="nav-item" type="button" data-view="calls">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
-          <span>Panggilan Masuk</span>
-          <em class="nav-badge" id="activeCallBadge" hidden>0</em>
-        </button>
-        <button class="nav-item" type="button" data-view="fleet">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.3a4 4 0 0 0-1.2-2.8l-1.9-1.9A4 4 0 0 0 16.1 8H14v9h2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-          <span>Armada</span>
-        </button>
-        <button class="nav-item" type="button" data-view="reports">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          <span>Riwayat &amp; Rating</span>
-        </button>
+      <nav class="menu-samping" aria-label="Navigasi dasbor">
+        <a href="#ringkasan" class="tautan-menu">Ringkasan</a>
+        <a href="#panggilan" class="tautan-menu">Panggilan Masuk</a>
+        <a href="#armada" class="tautan-menu">Armada Ambulans</a>
+        <a href="#riwayat" class="tautan-menu">Riwayat & Rating</a>
       </nav>
 
-      <div class="sidebar-foot">
-        <a class="app-link" href="index.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-          <span>Buka Aplikasi Mobile</span>
-        </a>
+      <div class="bawah-samping">
+        <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
+        <a href="driver.html" class="tautan-menu">Aplikasi Driver</a>
       </div>
     </aside>
 
-    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
-
-    <div class="workspace">
-      <header class="topbar">
-        <div class="topbar-inner">
-          <div class="topbar-left">
-            <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka navigasi">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            </button>
-            <div>
-              <h1 id="viewTitle">Ringkasan Operasional</h1>
-              <p class="topbar-sub" id="clockText">PSC 119 · Siaga 24 Jam</p>
-            </div>
-          </div>
-          <div class="topbar-actions">
-            <button class="btn btn-light" id="refreshBtn" type="button">Segarkan</button>
-            <button class="btn btn-danger" id="simCallBtn" type="button">+ Simulasi Panggilan</button>
-          </div>
+    <div class="area-dasbor">
+      <header class="kepala-dasbor">
+        <div class="kiri-dasbor">
+          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
+          <h1 class="judul-dasbor">Dasbor Smart Ambulance</h1>
         </div>
+        <span class="status-sistem">● Sistem Aktif</span>
       </header>
 
-      <main class="content">
-        <section class="view" id="view-overview">
-          <div class="stats-grid">
-            <article class="stat-card">
-              <span class="stat-label">Panggilan Aktif</span>
-              <strong class="stat-value text-red" id="statActive">0</strong>
-              <small class="stat-note">Sedang ditangani</small>
-            </article>
-            <article class="stat-card">
-              <span class="stat-label">Ambulans Siaga</span>
-              <strong class="stat-value text-green" id="statReady">0</strong>
-              <small class="stat-note" id="statTotalFleet">Dari 4 unit terdaftar</small>
-            </article>
-            <article class="stat-card">
-              <span class="stat-label">Estimasi Respon</span>
-              <strong class="stat-value text-blue" id="statEta">5 mnt</strong>
-              <small class="stat-note">Rata-rata tiba</small>
-            </article>
-            <article class="stat-card">
-              <span class="stat-label">Penilaian Layanan</span>
-              <strong class="stat-value" id="statRating">4,8 ★</strong>
-              <small class="stat-note" id="statReportCount">Berdasarkan laporan</small>
-            </article>
-          </div>
-
-          <div class="overview-grid">
-            <article class="panel">
-              <div class="panel-head">
-                <div>
-                  <h2>Panggilan Darurat Terbaru</h2>
-                  <p>Pantau dan tugaskan unit ambulans terdekat</p>
-                </div>
-                <button class="link-btn" type="button" data-goto="calls">Lihat semua</button>
-              </div>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Pelapor &amp; Lokasi</th>
-                      <th>Kondisi</th>
-                      <th>Unit</th>
-                      <th>Status</th>
-                      <th>Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="overviewCallsBody"></tbody>
-                </table>
-              </div>
-            </article>
-
-            <article class="panel">
-              <div class="panel-head">
-                <div>
-                  <h2>Peta Sebaran Unit</h2>
-                  <p>Simulasi posisi armada &amp; titik darurat</p>
-                </div>
-              </div>
-              <div class="mini-map">
-                <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta sebaran unit ambulans">
-                  <rect width="360" height="220" fill="#f2f1ec"/>
-                  <rect x="64" y="46" width="90" height="36" rx="6" fill="#e6e5df"/>
-                  <rect x="184" y="46" width="90" height="36" rx="6" fill="#e6e5df"/>
-                  <rect x="64" y="108" width="90" height="38" rx="6" fill="#d7ecd9"/>
-                  <rect x="184" y="108" width="90" height="38" rx="6" fill="#e6e5df"/>
-                  <rect x="64" y="172" width="90" height="38" rx="6" fill="#e6e5df"/>
-                  <rect x="304" y="46" width="56" height="100" rx="6" fill="#e6e5df"/>
-                  <g stroke="#ffffff" stroke-width="11" stroke-linecap="round">
-                    <path d="M0 32H360"/>
-                    <path d="M0 94H360"/>
-                    <path d="M0 158H360"/>
-                    <path d="M48 0V220"/>
-                    <path d="M168 0V220"/>
-                    <path d="M288 0V220"/>
-                  </g>
-                  <g transform="translate(48 32)">
-                    <rect x="-10" y="-10" width="20" height="20" rx="5" fill="#34c759"/>
-                    <path d="M-3.5-4.5v9M3.5-4.5v9M-3.5 0h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-                  </g>
-                  <g id="mapPins"></g>
-                </svg>
-              </div>
-              <div class="map-legend">
-                <span><i class="dot dot-green"></i> Siaga</span>
-                <span><i class="dot dot-red"></i> Menuju Lokasi</span>
-                <span><i class="dot dot-blue"></i> Titik Darurat</span>
-              </div>
-            </article>
-          </div>
-
-          <article class="panel fleet-overview-panel">
-            <div class="panel-head">
+      <main class="konten-dasbor">
+        <section class="layar" id="panggilan">
+          <div class="kartu">
+            <div class="kepala-layar">
               <div>
-                <h2>Status Armada</h2>
-                <p>Kesiapan seluruh unit saat ini</p>
+                <h2 class="judul">Daftar Panggilan Darurat</h2>
+                <p class="subjudul">Pantau dan kelola panggilan masuk saat ini</p>
               </div>
-              <button class="link-btn" type="button" data-goto="fleet">Kelola armada</button>
-            </div>
-            <ul class="compact-list" id="overviewFleetList"></ul>
-          </article>
-        </section>
-
-        <section class="view" id="view-calls" hidden>
-          <article class="panel">
-            <div class="toolbar">
-              <div class="filter-pills" role="group" aria-label="Filter status panggilan">
-                <button class="pill is-active" type="button" data-call-filter="all">Semua</button>
-                <button class="pill" type="button" data-call-filter="active">Aktif</button>
-                <button class="pill" type="button" data-call-filter="done">Selesai</button>
-              </div>
-              <input class="search-input" id="callSearch" type="search" placeholder="Cari nama, alamat, atau kondisi…">
+              <a href="#ringkasan" class="tombol-kembali">Ringkasan</a>
             </div>
 
-            <div class="table-wrap">
-              <table class="data-table">
+            <div class="tabel-bungkus">
+              <table class="tabel">
                 <thead>
                   <tr>
-                    <th>ID &amp; Waktu</th>
+                    <th>ID</th>
                     <th>Pelapor</th>
-                    <th>Alamat</th>
+                    <th>Lokasi</th>
                     <th>Kondisi</th>
                     <th>Unit</th>
                     <th>Status</th>
                     <th>Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="allCallsBody"></tbody>
+                <tbody>
+                  <tr>
+                    <td>#SA-1042</td>
+                    <td>Siti Rahma</td>
+                    <td>Jl. Melati No. 14</td>
+                    <td>Sesak Napas</td>
+                    <td>AMB-04</td>
+                    <td><span class="lencana lencana-merah">Menuju Lokasi</span></td>
+                    <td><a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
+                  </tr>
+                  <tr>
+                    <td>#SA-1041</td>
+                    <td>Hendra Wijaya</td>
+                    <td>Jl. S. Parman Kav. 8</td>
+                    <td>Kecelakaan</td>
+                    <td>AMB-11</td>
+                    <td><span class="lencana lencana-oranye">Menuju RS</span></td>
+                    <td><a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
+                  </tr>
+                  <tr>
+                    <td>#SA-1040</td>
+                    <td>Rina Marlina</td>
+                    <td>Jl. Anggrek Blok C</td>
+                    <td>Nyeri Dada</td>
+                    <td>Belum ditugaskan</td>
+                    <td><span class="lencana lencana-biru">Menunggu Unit</span></td>
+                    <td><a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
+                  </tr>
+                </tbody>
               </table>
             </div>
-          </article>
+          </div>
         </section>
 
-        <section class="view" id="view-fleet" hidden>
-          <div class="fleet-grid" id="fleetGrid"></div>
-        </section>
-
-        <section class="view" id="view-reports" hidden>
-          <article class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>Riwayat Laporan &amp; Penilaian</h2>
-                <p>Menampilkan laporan bawaan dan data tersimpan dari aplikasi mobile</p>
-              </div>
+        <section class="layar" id="armada">
+          <div class="kepala-layar">
+            <div>
+              <h2 class="judul">Armada Ambulans</h2>
+              <p class="subjudul">Status seluruh unit di wilayah operasional</p>
             </div>
-            <div class="table-wrap">
-              <table class="data-table">
+            <a href="#ringkasan" class="tombol-kembali">Ringkasan</a>
+          </div>
+
+          <div class="grid-armada">
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-04</span>
+                <span class="lencana lencana-merah">Bertugas</span>
+              </div>
+              <div class="label-info">Driver: Budi Santoso</div>
+              <div class="label-info">Plat: B 1194 PSC</div>
+              <div class="label-info">Tujuan: Jl. Melati No. 14</div>
+            </div>
+
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-01</span>
+                <span class="lencana lencana-hijau">Siaga</span>
+              </div>
+              <div class="label-info">Driver: Agus Pratama</div>
+              <div class="label-info">Plat: B 1101 PSC</div>
+              <div class="label-info">Posko: RSUD Harapan Kita</div>
+            </div>
+
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-07</span>
+                <span class="lencana lencana-hijau">Siaga</span>
+              </div>
+              <div class="label-info">Driver: Dedi Kurniawan</div>
+              <div class="label-info">Plat: B 1107 PSC</div>
+              <div class="label-info">Posko: Slipi Jaya</div>
+            </div>
+
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-11</span>
+                <span class="lencana lencana-oranye">Menuju RS</span>
+              </div>
+              <div class="label-info">Driver: Eko Saputra</div>
+              <div class="label-info">Plat: B 1111 PSC</div>
+              <div class="label-info">Tujuan: RS Pelni</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="layar" id="riwayat">
+          <div class="kartu">
+            <div class="kepala-layar">
+              <div>
+                <h2 class="judul">Riwayat & Penilaian</h2>
+                <p class="subjudul">Layanan selesai beserta rating pengguna</p>
+              </div>
+              <a href="#ringkasan" class="tombol-kembali">Ringkasan</a>
+            </div>
+
+            <div class="tabel-bungkus">
+              <table class="tabel">
                 <thead>
                   <tr>
-                    <th>No. Laporan</th>
-                    <th>Waktu</th>
+                    <th>ID</th>
                     <th>Pasien</th>
-                    <th>Pelapor</th>
-                    <th>Keluhan</th>
-                    <th>Unit &amp; RS</th>
+                    <th>Rumah Sakit</th>
+                    <th>Unit</th>
+                    <th>Waktu Tiba</th>
                     <th>Rating</th>
                   </tr>
                 </thead>
-                <tbody id="reportsBody"></tbody>
+                <tbody>
+                  <tr>
+                    <td>#SA-1039</td>
+                    <td>Ahmad Hidayat</td>
+                    <td>RSUD Harapan Kita</td>
+                    <td>AMB-04</td>
+                    <td>4 Menit</td>
+                    <td>★★★★★</td>
+                  </tr>
+                  <tr>
+                    <td>#SA-1038</td>
+                    <td>Lestari Putri</td>
+                    <td>RS Pelni</td>
+                    <td>AMB-01</td>
+                    <td>5 Menit</td>
+                    <td>★★★★★</td>
+                  </tr>
+                  <tr>
+                    <td>#SA-1037</td>
+                    <td>Bambang S.</td>
+                    <td>RS Sumber Waras</td>
+                    <td>AMB-07</td>
+                    <td>6 Menit</td>
+                    <td>★★★★☆</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
-          </article>
+          </div>
+        </section>
+
+        <section class="layar" id="kelola">
+          <div class="kartu">
+            <div class="kepala-layar">
+              <div>
+                <h2 class="judul">Kelola Panggilan #SA-1042</h2>
+                <p class="subjudul">Siti Rahma · Jl. Melati No. 14 · Sesak Napas</p>
+              </div>
+              <a href="#panggilan" class="tombol-kembali">Kembali</a>
+            </div>
+
+            <div class="bidang">
+              <span class="label-input">Pilih Unit Ambulans</span>
+              <div class="pilihan-grup">
+                <input type="radio" id="unit-04" name="pilih-unit" class="cek-pilihan" checked>
+                <label for="unit-04" class="pilihan">AMB-04 (1,2 km)</label>
+                <input type="radio" id="unit-01" name="pilih-unit" class="cek-pilihan">
+                <label for="unit-01" class="pilihan">AMB-01 (2,1 km)</label>
+                <input type="radio" id="unit-07" name="pilih-unit" class="cek-pilihan">
+                <label for="unit-07" class="pilihan">AMB-07 (2,8 km)</label>
+                <input type="radio" id="unit-11" name="pilih-unit" class="cek-pilihan">
+                <label for="unit-11" class="pilihan">AMB-11 (3,5 km)</label>
+              </div>
+            </div>
+
+            <div class="bidang">
+              <span class="label-input">Ubah Status Panggilan</span>
+              <div class="pilihan-grup">
+                <input type="radio" id="st-1" name="status-panggilan" class="cek-pilihan" checked>
+                <label for="st-1" class="pilihan">Menuju Lokasi</label>
+                <input type="radio" id="st-2" name="status-panggilan" class="cek-pilihan">
+                <label for="st-2" class="pilihan">Tiba di Lokasi</label>
+                <input type="radio" id="st-3" name="status-panggilan" class="cek-pilihan">
+                <label for="st-3" class="pilihan">Menuju RS</label>
+                <input type="radio" id="st-4" name="status-panggilan" class="cek-pilihan">
+                <label for="st-4" class="pilihan">Selesai</label>
+              </div>
+            </div>
+
+            <div class="grid-tombol">
+              <a href="#panggilan" class="tombol tombol-sekunder">Batal</a>
+              <a href="#panggilan" class="tombol tombol-biru">Simpan Perubahan</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="layar layar-awal" id="ringkasan">
+          <div class="grid-statistik">
+            <div class="kartu-statistik">
+              <div class="nilai-statistik">3</div>
+              <div class="label-statistik">Panggilan Aktif</div>
+            </div>
+            <div class="kartu-statistik">
+              <div class="nilai-statistik">2</div>
+              <div class="label-statistik">Armada Siaga</div>
+            </div>
+            <div class="kartu-statistik">
+              <div class="nilai-statistik">4 mnt</div>
+              <div class="label-statistik">Rata-rata Tiba</div>
+            </div>
+            <div class="kartu-statistik">
+              <div class="nilai-statistik">4,9 ★</div>
+              <div class="label-statistik">Rating Layanan</div>
+            </div>
+          </div>
+
+          <div class="grid-dua">
+            <div class="kartu">
+              <div class="kepala-layar">
+                <h2 class="judul">Panggilan Aktif</h2>
+                <a href="#panggilan" class="tautan-kecil">Lihat Semua</a>
+              </div>
+
+              <div class="daftar-item">
+                <div class="item-baris">
+                  <div>
+                    <div class="nilai-info">#SA-1042 · Sesak Napas</div>
+                    <div class="label-info">Jl. Melati No. 14 · AMB-04</div>
+                  </div>
+                  <a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a>
+                </div>
+
+                <div class="item-baris">
+                  <div>
+                    <div class="nilai-info">#SA-1041 · Kecelakaan</div>
+                    <div class="label-info">Jl. S. Parman · AMB-11</div>
+                  </div>
+                  <a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a>
+                </div>
+
+                <div class="item-baris">
+                  <div>
+                    <div class="nilai-info">#SA-1040 · Nyeri Dada</div>
+                    <div class="label-info">Jl. Anggrek · Menunggu Unit</div>
+                  </div>
+                  <a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="kartu">
+              <div class="kepala-layar">
+                <h2 class="judul">Peta Sebaran Armada</h2>
+                <a href="#armada" class="tautan-kecil">Detail Armada</a>
+              </div>
+              <img src="assets/img/peta-sebaran.svg" alt="Peta sebaran armada ambulans" class="gambar-peta">
+            </div>
+          </div>
+
+          <div class="grid-armada">
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-04</span>
+                <span class="lencana lencana-merah">Bertugas</span>
+              </div>
+              <div class="label-info">Budi Santoso · Jl. Melati</div>
+            </div>
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-01</span>
+                <span class="lencana lencana-hijau">Siaga</span>
+              </div>
+              <div class="label-info">Agus Pratama · RSUD</div>
+            </div>
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-07</span>
+                <span class="lencana lencana-hijau">Siaga</span>
+              </div>
+              <div class="label-info">Dedi K. · Slipi Jaya</div>
+            </div>
+            <div class="kartu-armada">
+              <div class="baris-info">
+                <span class="nilai-info">AMB-11</span>
+                <span class="lencana lencana-oranye">Menuju RS</span>
+              </div>
+              <div class="label-info">Eko Saputra · RS Pelni</div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
   </div>
-
-  <dialog class="modal" id="dispatchDialog" aria-labelledby="dispatchTitle">
-    <div class="modal-head">
-      <div>
-        <span class="modal-kicker" id="modalCallId">CALL-001</span>
-        <h2 id="dispatchTitle">Detail Panggilan Darurat</h2>
-      </div>
-      <button class="modal-close" id="closeDispatchBtn" type="button" aria-label="Tutup">×</button>
-    </div>
-
-    <div class="modal-body">
-      <dl class="detail-list">
-        <div><dt>Pelapor</dt><dd id="dCaller">-</dd></div>
-        <div><dt>Nomor HP</dt><dd id="dPhone">-</dd></div>
-        <div><dt>Kondisi</dt><dd id="dCondition">-</dd></div>
-        <div><dt>Alamat</dt><dd id="dAddress">-</dd></div>
-      </dl>
-
-      <div class="modal-form">
-        <label for="dUnitSelect">Pilih Unit Ambulans</label>
-        <select id="dUnitSelect"></select>
-
-        <label for="dStatusSelect">Status Penanganan</label>
-        <select id="dStatusSelect">
-          <option value="Menunggu">Menunggu Unit</option>
-          <option value="Menuju Lokasi">Menuju Lokasi</option>
-          <option value="Menuju RS">Membawa Pasien ke RS</option>
-          <option value="Selesai">Selesai</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="modal-foot">
-      <button class="btn btn-light" id="cancelDispatchBtn" type="button">Batal</button>
-      <button class="btn btn-primary" id="saveDispatchBtn" type="button">Simpan Perubahan</button>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

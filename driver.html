@@ -1,271 +1,382 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" id="themeColorMeta" content="#f2f2f7">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="description" content="Smart Ambulance Driver: aplikasi mobile pengemudi ambulans untuk menerima tugas darurat dan navigasi penjemputan pasien.">
-  <title>Driver — Smart Ambulance</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo-ambulans.svg">
-  <link rel="stylesheet" href="css/driver.css">
-  <script src="js/driver.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Mode Driver</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app" id="app" data-screen="home">
-    <header class="appbar" id="appbar">
-      <span class="appbar-slot" aria-hidden="true"></span>
-      <div class="brand">
-        <img class="brand-logo" src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" width="26" height="26">
-        <span class="brand-name">Driver 119</span>
-      </div>
-      <button class="text-size-btn" id="textSizeBtn" type="button" aria-pressed="false" aria-label="Perbesar ukuran tulisan">aA</button>
+  <input type="checkbox" id="teks-besar" class="cek-tersembunyi">
+
+  <div class="wadah-aplikasi">
+    <header class="kepala-aplikasi">
+      <a href="#beranda" class="merek">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <div>
+          <div class="nama-merek">Driver AMB-04</div>
+          <div class="sub-merek">B 1194 PSC · Budi Santoso</div>
+        </div>
+      </a>
+      <label for="teks-besar" class="tombol-teks" title="Perbesar ukuran teks">aA</label>
     </header>
 
-    <div class="progress" id="progress" hidden>
-      <div class="progress-segments" id="progressSegments" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="progress-meta">
-        <span class="progress-label" id="progressLabel"></span>
-        <span class="progress-step" id="progressStep"></span>
-      </div>
-    </div>
-
-    <main class="screens" id="main">
-      <section class="screen" id="screen-home" aria-labelledby="homeTitle">
-        <div class="screen-head">
-          <span class="status-pill is-ready" id="driverStatusPill"><i aria-hidden="true"></i>Siaga</span>
-          <h1 id="homeTitle" tabindex="-1">Unit AMB-04</h1>
-          <p class="lead">RSUD Kota Harapan · Plat B 1190 KX</p>
-        </div>
-
-        <div class="seg status-seg" role="group" aria-label="Status pengemudi">
-          <label><input type="radio" name="driverDuty" value="ready" checked><span>Siaga</span></label>
-          <label><input type="radio" name="driverDuty" value="rest"><span>Istirahat</span></label>
-        </div>
-
-        <div class="ios-card duty-card" id="dutyCard">
-          <div class="duty-icon" id="dutyIcon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <main class="isi-utama">
+      <section class="layar" id="istirahat">
+        <div class="isi-layar">
+          <div class="kartu kartu-pusat">
+            <div class="ikon-bulat ikon-oranye">⏸</div>
+            <h2 class="judul">Mode Istirahat</h2>
+            <p class="subjudul">Anda tidak menerima panggilan darurat sementara waktu.</p>
+            <span class="lencana lencana-oranye">Tidak Aktif</span>
           </div>
-          <strong id="dutyTitle">Menunggu panggilan darurat</strong>
-          <p id="dutyDesc">Anda siap menerima penjemputan pasien di area sekitar.</p>
-        </div>
 
-        <div class="stats-pair">
-          <div class="ios-card mini-stat">
-            <span>Tugas Hari Ini</span>
-            <strong id="todayCount">0</strong>
-          </div>
-          <div class="ios-card mini-stat">
-            <span>Perawat Pendamping</span>
-            <strong>Ns. Dewi</strong>
+          <a href="#beranda" class="tombol tombol-hijau">Aktifkan Status Siaga</a>
+
+          <div class="grid-info">
+            <div class="kotak-info">
+              <div class="angka-besar">4</div>
+              <div class="keterangan-kecil">Tugas Hari Ini</div>
+            </div>
+            <div class="kotak-info">
+              <div class="angka-besar">4,9 ★</div>
+              <div class="keterangan-kecil">Penilaian Driver</div>
+            </div>
           </div>
         </div>
 
-        <div class="screen-actions">
-          <button class="btn btn-primary btn-block" id="simDispatchBtn" type="button">Simulasi Tugas Masuk</button>
+        <nav class="bilah-bawah bilah-bawah-3" aria-label="Menu driver">
+          <a href="#beranda" class="tab tab-aktif">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="#riwayat" class="tab">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="#profil" class="tab">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Profil</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="layar" id="tugas-masuk">
+        <div class="isi-layar">
+          <div class="kartu kartu-pusat">
+            <span class="lencana lencana-merah">Panggilan Darurat Masuk</span>
+            <h2 class="judul">Sesak Napas</h2>
+            <p class="subjudul">Jl. Melati No. 14, Kemanggisan</p>
+          </div>
+
+          <div class="grid-info">
+            <div class="kotak-info">
+              <div class="angka-besar">1,2 km</div>
+              <div class="keterangan-kecil">Jarak Lokasi</div>
+            </div>
+            <div class="kotak-info">
+              <div class="angka-besar">4 Menit</div>
+              <div class="keterangan-kecil">Estimasi Tiba</div>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Pelapor</span>
+              <span class="nilai-info">Siti Rahma</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Catatan Operator</span>
+              <span class="nilai-info">Pasien sadar, napas pendek</span>
+            </div>
+          </div>
+
+          <div class="grid-tombol">
+            <a href="#beranda" class="tombol tombol-sekunder">Tolak</a>
+            <a href="#menuju-lokasi" class="tombol tombol-hijau">Terima Tugas</a>
+          </div>
         </div>
       </section>
 
-      <section class="screen" id="screen-incoming" aria-labelledby="incomingTitle" hidden>
-        <div class="screen-head">
-          <span class="status-pill is-alert"><i aria-hidden="true"></i>Tugas Darurat Baru</span>
-          <h1 id="incomingTitle" tabindex="-1">Permintaan Penjemputan</h1>
-          <p class="lead" id="incomingSub">Segera konfirmasi keberangkatan unit AMB-04.</p>
-        </div>
-
-        <div class="ios-card urgent-card">
-          <div class="urgent-top">
-            <strong id="incCondition">Sesak napas</strong>
-            <span id="incEta">~5 menit · 1,2 km</span>
-          </div>
-          <p class="urgent-addr" id="incAddress">Jl. Melati No. 14, pagar hijau dekat Masjid Al-Ikhlas</p>
-        </div>
-
-        <dl class="ios-group summary">
-          <div><dt>Pelapor</dt><dd id="incCaller">Budi Santoso</dd></div>
-          <div><dt>Nomor HP</dt><dd id="incPhone">081234567890</dd></div>
-          <div><dt>Kesadaran</dt><dd id="incConscious">Sadar &amp; bernapas</dd></div>
-          <div><dt>Tujuan RS</dt><dd id="incHospital">RSUD Kota Harapan</dd></div>
-        </dl>
-
-        <div class="screen-actions">
-          <button class="btn btn-danger btn-block" id="acceptBtn" type="button">Terima &amp; Berangkat</button>
-          <button class="btn btn-text btn-block" id="declineBtn" type="button">Tolak Tugas</button>
-        </div>
-      </section>
-
-      <section class="screen screen-mission" id="screen-mission" aria-labelledby="missionTitle" hidden>
-        <div class="map">
-          <svg viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta rute ambulans">
-            <rect width="360" height="220" fill="#f2f1ec"/>
-            <rect x="64" y="46" width="90" height="36" rx="6" fill="#e6e5df"/>
-            <rect x="184" y="46" width="90" height="36" rx="6" fill="#e6e5df"/>
-            <rect x="64" y="108" width="90" height="38" rx="6" fill="#d7ecd9"/>
-            <rect x="184" y="108" width="90" height="38" rx="6" fill="#e6e5df"/>
-            <rect x="64" y="172" width="90" height="38" rx="6" fill="#e6e5df"/>
-            <rect x="304" y="46" width="56" height="100" rx="6" fill="#e6e5df"/>
-            <g stroke="#ffffff" stroke-width="12" stroke-linecap="round">
-              <path d="M0 32H360"/>
-              <path d="M0 94H360"/>
-              <path d="M0 158H360"/>
-              <path d="M48 0V220"/>
-              <path d="M168 0V220"/>
-              <path d="M288 0V220"/>
-            </g>
-            <path d="M48 32V94H168V158H288V192" fill="none" stroke="#007aff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="routePath" d="M48 32V94H168V158H288V192" fill="none" stroke="#b6d6ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <g transform="translate(48 32)">
-              <rect x="-10" y="-10" width="20" height="20" rx="5.5" fill="#34c759"/>
-              <path d="M-3.5-4.5v9M3.5-4.5v9M-3.5 0h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(288 192)">
-              <circle r="13" fill="#007aff" opacity=".2"/>
-              <circle r="6" fill="#007aff" stroke="#fff" stroke-width="2.5"/>
-            </g>
-            <text x="273" y="213" font-size="10.5" font-weight="600" fill="#1c1c1e" font-family="Inter, -apple-system, system-ui, sans-serif">Pasien</text>
-            <text x="62" y="24" font-size="10.5" font-weight="600" fill="#248a3d" font-family="Inter, -apple-system, system-ui, sans-serif">RSUD</text>
-            <g id="ambMarker" class="amb-marker">
-              <circle r="12.5" fill="#ff3b30" stroke="#fff" stroke-width="2.5"/>
-              <path d="M0-4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-            </g>
-          </svg>
-        </div>
-
-        <div class="map-sheet">
-          <span class="grabber" aria-hidden="true"></span>
-
-          <div class="eta-row">
+      <section class="layar" id="menuju-lokasi">
+        <div class="isi-layar">
+          <div class="kepala-layar">
             <div>
-              <h1 id="missionTitle" tabindex="-1">Menuju lokasi pasien</h1>
-              <p class="sub" id="missionAddress">Jl. Melati No. 14, pagar hijau</p>
+              <h2 class="judul">Menuju Lokasi</h2>
+              <p class="subjudul">Ikuti rute tercepat menuju pasien</p>
             </div>
-            <div class="eta" id="etaBox">
-              <strong id="etaValue">5</strong>
-              <span id="etaUnit">menit</span>
+            <span class="lencana lencana-merah">Aktif</span>
+          </div>
+
+          <img src="assets/img/peta-rute.svg" alt="Rute menuju lokasi pasien" class="gambar-peta">
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Alamat Tujuan</span>
+              <span class="nilai-info">Jl. Melati No. 14</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Pelapor</span>
+              <span class="nilai-info">Siti Rahma (0812-3456-7890)</span>
             </div>
           </div>
 
-          <div class="track-bar" aria-hidden="true"><span id="missionFill"></span></div>
-          <div class="track-meta" aria-live="polite">
-            <span id="missionDist">1,2 km lagi</span>
-            <span id="missionPhase">Menuju Lokasi</span>
+          <a href="#di-lokasi" class="tombol tombol-biru">Sudah Tiba di Lokasi</a>
+        </div>
+      </section>
+
+      <section class="layar" id="di-lokasi">
+        <div class="isi-layar">
+          <div class="kepala-layar">
+            <div>
+              <h2 class="judul">Tiba di Lokasi</h2>
+              <p class="subjudul">Periksa kesiapan pasien sebelum berangkat</p>
+            </div>
+            <span class="lencana lencana-hijau">Di Lokasi</span>
           </div>
 
-          <div class="ios-card caller-card">
-            <div class="caller-row">
-              <div class="cell-body">
-                <strong id="mCaller">Budi Santoso</strong>
-                <small id="mCondition">Sesak napas · Sadar &amp; bernapas</small>
+          <img src="assets/img/peta-tiba.svg" alt="Ambulans tiba di lokasi pasien" class="gambar-peta">
+
+          <div class="kartu">
+            <span class="label-input">Checklist Penjemputan</span>
+            <div class="pilihan-grup">
+              <input type="checkbox" id="cek-1" class="cek-pilihan" checked>
+              <label for="cek-1" class="pilihan">Pasien Bertemu</label>
+              <input type="checkbox" id="cek-2" class="cek-pilihan" checked>
+              <label for="cek-2" class="pilihan">Tanda Vital Cek</label>
+              <input type="checkbox" id="cek-3" class="cek-pilihan">
+              <label for="cek-3" class="pilihan">Pasang Oksigen</label>
+              <input type="checkbox" id="cek-4" class="cek-pilihan">
+              <label for="cek-4" class="pilihan">Masuk Tandu</label>
+            </div>
+          </div>
+
+          <a href="#menuju-rs" class="tombol tombol-hijau">Bawa Pasien ke RS</a>
+        </div>
+      </section>
+
+      <section class="layar" id="menuju-rs">
+        <div class="isi-layar">
+          <div class="kepala-layar">
+            <div>
+              <h2 class="judul">Menuju Rumah Sakit</h2>
+              <p class="subjudul">Mengantar pasien ke IGD RSUD Harapan Kita</p>
+            </div>
+            <span class="lencana lencana-oranye">Menuju RS</span>
+          </div>
+
+          <img src="assets/img/peta-rute.svg" alt="Rute menuju rumah sakit" class="gambar-peta">
+
+          <div class="grid-info">
+            <div class="kotak-info">
+              <div class="angka-besar">3,4 km</div>
+              <div class="keterangan-kecil">Jarak ke IGD</div>
+            </div>
+            <div class="kotak-info">
+              <div class="angka-besar">7 Menit</div>
+              <div class="keterangan-kecil">Perkiraan Tiba</div>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Pasien</span>
+              <span class="nilai-info">Ahmad Hidayat (58 thn)</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">IGD Tujuan</span>
+              <span class="nilai-info">RSUD Harapan Kita</span>
+            </div>
+          </div>
+
+          <a href="#selesai" class="tombol tombol-biru">Pasien Tiba di IGD</a>
+        </div>
+      </section>
+
+      <section class="layar" id="selesai">
+        <div class="isi-layar">
+          <div class="kartu kartu-pusat">
+            <div class="ikon-bulat ikon-hijau">✓</div>
+            <h2 class="judul">Tugas Selesai</h2>
+            <p class="subjudul">Pasien telah diserahkan ke tim IGD RSUD Harapan Kita.</p>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">ID Tugas</span>
+              <span class="nilai-info">#SA-1042</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Waktu Respons</span>
+              <span class="nilai-info">4 Menit</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Total Jarak</span>
+              <span class="nilai-info">4,6 km</span>
+            </div>
+          </div>
+
+          <a href="#beranda" class="tombol tombol-hijau">Kembali Siaga</a>
+        </div>
+      </section>
+
+      <section class="layar" id="riwayat">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Riwayat Tugas</h2>
+            <p class="subjudul">Daftar pengantaran yang sudah selesai</p>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">#SA-1042 · Jl. Melati No. 14</div>
+                <div class="label-info">RSUD Harapan Kita · 4 menit tiba</div>
               </div>
-              <button class="round-btn" id="callCallerBtn" type="button" aria-label="Hubungi pelapor">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
-              </button>
+              <span class="lencana lencana-hijau">Selesai</span>
             </div>
           </div>
 
-          <div class="screen-actions">
-            <button class="btn btn-primary btn-block" id="missionNextBtn" type="button">Sudah Tiba di Lokasi</button>
-            <button class="btn btn-text btn-block" id="missionCancelBtn" type="button">Batalkan Tugas</button>
+          <div class="kartu">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">#SA-1035 · Jl. Anggrek Raya</div>
+                <div class="label-info">RS Pelni · 5 menit tiba</div>
+              </div>
+              <span class="lencana lencana-hijau">Selesai</span>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section class="screen screen-done" id="screen-done" aria-labelledby="doneTitle" hidden>
-        <div class="done-badge">
-          <span class="done-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </span>
-          <h1 id="doneTitle" tabindex="-1">Tugas selesai</h1>
-          <p class="lead">Pasien telah diserahkan ke IGD <strong id="doneHospital">RSUD Kota Harapan</strong>.</p>
-        </div>
-
-        <dl class="ios-group summary">
-          <div><dt>Kode tugas</dt><dd id="sumId">-</dd></div>
-          <div><dt>Pelapor</dt><dd id="sumCaller">-</dd></div>
-          <div><dt>Kondisi</dt><dd id="sumCondition">-</dd></div>
-          <div><dt>Lokasi</dt><dd id="sumAddress">-</dd></div>
-          <div><dt>Waktu selesai</dt><dd id="sumTime">-</dd></div>
-        </dl>
-
-        <div class="screen-actions">
-          <button class="btn btn-primary btn-block" id="backHomeBtn" type="button">Kembali ke Siaga</button>
-        </div>
-      </section>
-
-      <section class="screen" id="screen-history" aria-labelledby="historyTitle" hidden>
-        <div class="screen-head">
-          <h1 id="historyTitle" tabindex="-1">Riwayat Tugas</h1>
-          <p class="lead">Catatan penjemputan yang telah diselesaikan.</p>
-        </div>
-
-        <ul class="ios-group history-list" id="historyList"></ul>
-
-        <div class="empty-state ios-card" id="historyEmpty">
-          <strong>Belum ada riwayat</strong>
-          <p>Tugas yang telah selesai akan tersimpan di sini.</p>
-        </div>
-
-        <div class="screen-actions">
-          <button class="btn btn-text btn-block" id="clearHistoryBtn" type="button" hidden>Hapus Riwayat</button>
-        </div>
-      </section>
-
-      <section class="screen" id="screen-profile" aria-labelledby="profileTitle" hidden>
-        <div class="screen-head">
-          <h1 id="profileTitle" tabindex="-1">Profil Pengemudi</h1>
-          <p class="lead">Informasi unit dan tim medis aktif.</p>
-        </div>
-
-        <div class="ios-card profile-card">
-          <span class="profile-avatar" aria-hidden="true">AN</span>
-          <div class="profile-info">
-            <strong>Andi Pratama</strong>
-            <span>Pengemudi Ambulans · ID DRV-104</span>
+          <div class="kartu">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">#SA-1029 · Jl. Kemanggisan</div>
+                <div class="label-info">RS Sumber Waras · 6 menit tiba</div>
+              </div>
+              <span class="lencana lencana-hijau">Selesai</span>
+            </div>
           </div>
         </div>
 
-        <dl class="ios-group summary profile-list">
-          <div><dt>Unit</dt><dd>AMB-04 · B 1190 KX</dd></div>
-          <div><dt>Pos Siaga</dt><dd>RSUD Kota Harapan</dd></div>
-          <div><dt>Perawat</dt><dd>Ns. Dewi</dd></div>
-          <div><dt>Status</dt><dd id="profileDutyText">Siaga</dd></div>
-        </dl>
+        <nav class="bilah-bawah bilah-bawah-3" aria-label="Menu driver">
+          <a href="#beranda" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="#riwayat" class="tab tab-aktif">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="#profil" class="tab">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Profil</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="layar" id="profil">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Profil Driver</h2>
+            <p class="subjudul">Identitas pengemudi dan unit ambulans</p>
+          </div>
+
+          <div class="kartu kartu-pusat">
+            <div class="ikon-bulat ikon-biru">BS</div>
+            <div class="nilai-info">Budi Santoso</div>
+            <div class="label-info">Pengemudi Ambulans · Unit AMB-04</div>
+            <span class="lencana lencana-hijau">Shift Pagi</span>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Nomor Kendaraan</span>
+              <span class="nilai-info">B 1194 PSC</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Jam Kerja</span>
+              <span class="nilai-info">07.00 - 19.00 WIB</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Paramedis Pendamping</span>
+              <span class="nilai-info">Ns. Dewi Lestari</span>
+            </div>
+          </div>
+
+          <a href="index.html" class="tombol tombol-sekunder">Buka Aplikasi Pasien</a>
+        </div>
+
+        <nav class="bilah-bawah bilah-bawah-3" aria-label="Menu driver">
+          <a href="#beranda" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="#riwayat" class="tab">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="#profil" class="tab tab-aktif">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Profil</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="layar layar-awal" id="beranda">
+        <div class="isi-layar">
+          <div class="kartu kartu-pusat">
+            <span class="lencana lencana-hijau">● Status: Siaga</span>
+            <h2 class="judul">Siap Menerima Tugas</h2>
+            <p class="subjudul">Posko Kemanggisan · Radius 5 km</p>
+            <a href="#istirahat" class="tombol tombol-sekunder tombol-kecil">Ubah ke Istirahat</a>
+          </div>
+
+          <div class="grid-info">
+            <div class="kotak-info">
+              <div class="angka-besar">4</div>
+              <div class="keterangan-kecil">Tugas Hari Ini</div>
+            </div>
+            <div class="kotak-info">
+              <div class="angka-besar">4,9 ★</div>
+              <div class="keterangan-kecil">Rating Layanan</div>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Kendaraan</span>
+              <span class="nilai-info">AMB-04 · B 1194 PSC</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Kesiapan Alat Medis</span>
+              <span class="lencana lencana-hijau">Lengkap</span>
+            </div>
+          </div>
+
+          <a href="#tugas-masuk" class="tombol tombol-merah">Simulasi Tugas Masuk</a>
+
+          <div class="tautan-baris">
+            <a href="index.html" class="tautan-kecil">Aplikasi Pasien</a>
+            <a href="backoffice.html" class="tautan-kecil">Dasbor Operator</a>
+          </div>
+        </div>
+
+        <nav class="bilah-bawah bilah-bawah-3" aria-label="Menu driver">
+          <a href="#beranda" class="tab tab-aktif">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+          <a href="#riwayat" class="tab">
+            <span class="ikon-tab">◷</span>
+            <span class="teks-tab">Riwayat</span>
+          </a>
+          <a href="#profil" class="tab">
+            <span class="ikon-tab">☺</span>
+            <span class="teks-tab">Profil</span>
+          </a>
+        </nav>
       </section>
     </main>
-
-    <nav class="tabbar" id="tabbar" aria-label="Menu driver">
-      <button class="tab-btn is-active" type="button" data-tab="home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
-        <span>Beranda</span>
-      </button>
-      <button class="tab-btn" type="button" data-tab="history">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        <span>Riwayat</span>
-      </button>
-      <button class="tab-btn" type="button" data-tab="profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-        <span>Profil</span>
-      </button>
-    </nav>
-
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </div>
-
-  <dialog class="confirm" id="confirmDialog" aria-labelledby="confirmTitle">
-    <div class="confirm-body">
-      <h2 id="confirmTitle">Yakin?</h2>
-      <p id="confirmText"></p>
-    </div>
-    <div class="confirm-actions">
-      <button class="confirm-btn confirm-cancel" id="confirmNo" type="button">Tidak</button>
-      <button class="confirm-btn confirm-ok" id="confirmYes" type="button">Ya</button>
-    </div>
-  </dialog>
 </body>
 </html>
