@@ -819,6 +819,20 @@ img {
   font-weight: 700;
 }
 
+.halaman-login {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--latar);
+}
+
+.kartu-login {
+  width: 100%;
+  max-width: 400px;
+}
+
 @media (min-width: 600px) and (max-width: 1024px) {
   body {
     padding: 18px 0;
@@ -831,6 +845,10 @@ img {
     border: 1px solid var(--garis);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
     overflow: hidden;
+  }
+
+  .halaman-login {
+    margin: -18px 0;
   }
 }
 
@@ -848,7 +866,8 @@ img {
     overflow: hidden;
   }
 
-  .tata-dasbor {
+  .tata-dasbor,
+  .halaman-login {
     margin: -20px 0;
   }
 }
