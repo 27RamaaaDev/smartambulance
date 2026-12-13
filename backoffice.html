@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Ambulance — Dasbor Operator</title>
+  <title>Smart Ambulance — Ringkasan Dasbor</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,10 +22,10 @@
       </div>
 
       <nav class="menu-samping" aria-label="Navigasi dasbor">
-        <a href="#ringkasan" class="tautan-menu">Ringkasan</a>
-        <a href="#panggilan" class="tautan-menu">Panggilan Masuk</a>
-        <a href="#armada" class="tautan-menu">Armada Ambulans</a>
-        <a href="#riwayat" class="tautan-menu">Riwayat & Rating</a>
+        <a href="backoffice.html" class="tautan-menu tautan-aktif">Ringkasan</a>
+        <a href="backoffice-panggilan.html" class="tautan-menu">Panggilan Masuk</a>
+        <a href="backoffice-armada.html" class="tautan-menu">Armada Ambulans</a>
+        <a href="backoffice-riwayat.html" class="tautan-menu">Riwayat & Rating</a>
       </nav>
 
       <div class="bawah-samping">
@@ -38,313 +38,104 @@
       <header class="kepala-dasbor">
         <div class="kiri-dasbor">
           <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
-          <h1 class="judul-dasbor">Dasbor Smart Ambulance</h1>
+          <h1 class="judul-dasbor">Ringkasan Dasbor</h1>
         </div>
         <span class="status-sistem">● Sistem Aktif</span>
       </header>
 
       <main class="konten-dasbor">
-        <section class="layar" id="panggilan">
+        <div class="grid-statistik">
+          <div class="kartu-statistik">
+            <div class="nilai-statistik">3</div>
+            <div class="label-statistik">Panggilan Aktif</div>
+          </div>
+          <div class="kartu-statistik">
+            <div class="nilai-statistik">2</div>
+            <div class="label-statistik">Armada Siaga</div>
+          </div>
+          <div class="kartu-statistik">
+            <div class="nilai-statistik">4 mnt</div>
+            <div class="label-statistik">Rata-rata Tiba</div>
+          </div>
+          <div class="kartu-statistik">
+            <div class="nilai-statistik">4,9 ★</div>
+            <div class="label-statistik">Rating Layanan</div>
+          </div>
+        </div>
+
+        <div class="grid-dua">
           <div class="kartu">
             <div class="kepala-layar">
-              <div>
-                <h2 class="judul">Daftar Panggilan Darurat</h2>
-                <p class="subjudul">Pantau dan kelola panggilan masuk saat ini</p>
-              </div>
-              <a href="#ringkasan" class="tombol-kembali">Ringkasan</a>
+              <h2 class="judul">Panggilan Aktif</h2>
+              <a href="backoffice-panggilan.html" class="tautan-kecil">Lihat Semua</a>
             </div>
 
-            <div class="tabel-bungkus">
-              <table class="tabel">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Pelapor</th>
-                    <th>Lokasi</th>
-                    <th>Kondisi</th>
-                    <th>Unit</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>#SA-1042</td>
-                    <td>Siti Rahma</td>
-                    <td>Jl. Melati No. 14</td>
-                    <td>Sesak Napas</td>
-                    <td>AMB-04</td>
-                    <td><span class="lencana lencana-merah">Menuju Lokasi</span></td>
-                    <td><a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
-                  </tr>
-                  <tr>
-                    <td>#SA-1041</td>
-                    <td>Hendra Wijaya</td>
-                    <td>Jl. S. Parman Kav. 8</td>
-                    <td>Kecelakaan</td>
-                    <td>AMB-11</td>
-                    <td><span class="lencana lencana-oranye">Menuju RS</span></td>
-                    <td><a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
-                  </tr>
-                  <tr>
-                    <td>#SA-1040</td>
-                    <td>Rina Marlina</td>
-                    <td>Jl. Anggrek Blok C</td>
-                    <td>Nyeri Dada</td>
-                    <td>Belum ditugaskan</td>
-                    <td><span class="lencana lencana-biru">Menunggu Unit</span></td>
-                    <td><a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="daftar-item">
+              <div class="item-baris">
+                <div>
+                  <div class="nilai-info">#SA-1042 · Sesak Napas</div>
+                  <div class="label-info">Jl. Melati No. 14 · AMB-04</div>
+                </div>
+                <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola</a>
+              </div>
+
+              <div class="item-baris">
+                <div>
+                  <div class="nilai-info">#SA-1041 · Kecelakaan</div>
+                  <div class="label-info">Jl. S. Parman · AMB-11</div>
+                </div>
+                <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola</a>
+              </div>
+
+              <div class="item-baris">
+                <div>
+                  <div class="nilai-info">#SA-1040 · Nyeri Dada</div>
+                  <div class="label-info">Jl. Anggrek · Menunggu Unit</div>
+                </div>
+                <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola</a>
+              </div>
             </div>
           </div>
-        </section>
 
-        <section class="layar" id="armada">
-          <div class="kepala-layar">
-            <div>
-              <h2 class="judul">Armada Ambulans</h2>
-              <p class="subjudul">Status seluruh unit di wilayah operasional</p>
-            </div>
-            <a href="#ringkasan" class="tombol-kembali">Ringkasan</a>
-          </div>
-
-          <div class="grid-armada">
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-04</span>
-                <span class="lencana lencana-merah">Bertugas</span>
-              </div>
-              <div class="label-info">Driver: Budi Santoso</div>
-              <div class="label-info">Plat: B 1194 PSC</div>
-              <div class="label-info">Tujuan: Jl. Melati No. 14</div>
-            </div>
-
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-01</span>
-                <span class="lencana lencana-hijau">Siaga</span>
-              </div>
-              <div class="label-info">Driver: Agus Pratama</div>
-              <div class="label-info">Plat: B 1101 PSC</div>
-              <div class="label-info">Posko: RSUD Harapan Kita</div>
-            </div>
-
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-07</span>
-                <span class="lencana lencana-hijau">Siaga</span>
-              </div>
-              <div class="label-info">Driver: Dedi Kurniawan</div>
-              <div class="label-info">Plat: B 1107 PSC</div>
-              <div class="label-info">Posko: Slipi Jaya</div>
-            </div>
-
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-11</span>
-                <span class="lencana lencana-oranye">Menuju RS</span>
-              </div>
-              <div class="label-info">Driver: Eko Saputra</div>
-              <div class="label-info">Plat: B 1111 PSC</div>
-              <div class="label-info">Tujuan: RS Pelni</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="layar" id="riwayat">
           <div class="kartu">
             <div class="kepala-layar">
-              <div>
-                <h2 class="judul">Riwayat & Penilaian</h2>
-                <p class="subjudul">Layanan selesai beserta rating pengguna</p>
-              </div>
-              <a href="#ringkasan" class="tombol-kembali">Ringkasan</a>
+              <h2 class="judul">Peta Sebaran Armada</h2>
+              <a href="backoffice-armada.html" class="tautan-kecil">Detail Armada</a>
             </div>
-
-            <div class="tabel-bungkus">
-              <table class="tabel">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Pasien</th>
-                    <th>Rumah Sakit</th>
-                    <th>Unit</th>
-                    <th>Waktu Tiba</th>
-                    <th>Rating</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>#SA-1039</td>
-                    <td>Ahmad Hidayat</td>
-                    <td>RSUD Harapan Kita</td>
-                    <td>AMB-04</td>
-                    <td>4 Menit</td>
-                    <td>★★★★★</td>
-                  </tr>
-                  <tr>
-                    <td>#SA-1038</td>
-                    <td>Lestari Putri</td>
-                    <td>RS Pelni</td>
-                    <td>AMB-01</td>
-                    <td>5 Menit</td>
-                    <td>★★★★★</td>
-                  </tr>
-                  <tr>
-                    <td>#SA-1037</td>
-                    <td>Bambang S.</td>
-                    <td>RS Sumber Waras</td>
-                    <td>AMB-07</td>
-                    <td>6 Menit</td>
-                    <td>★★★★☆</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <img src="assets/img/peta-sebaran.svg" alt="Peta sebaran armada ambulans" class="gambar-peta">
           </div>
-        </section>
+        </div>
 
-        <section class="layar" id="kelola">
-          <div class="kartu">
-            <div class="kepala-layar">
-              <div>
-                <h2 class="judul">Kelola Panggilan #SA-1042</h2>
-                <p class="subjudul">Siti Rahma · Jl. Melati No. 14 · Sesak Napas</p>
-              </div>
-              <a href="#panggilan" class="tombol-kembali">Kembali</a>
+        <div class="grid-armada">
+          <div class="kartu-armada">
+            <div class="baris-info">
+              <span class="nilai-info">AMB-04</span>
+              <span class="lencana lencana-merah">Bertugas</span>
             </div>
-
-            <div class="bidang">
-              <span class="label-input">Pilih Unit Ambulans</span>
-              <div class="pilihan-grup">
-                <input type="radio" id="unit-04" name="pilih-unit" class="cek-pilihan" checked>
-                <label for="unit-04" class="pilihan">AMB-04 (1,2 km)</label>
-                <input type="radio" id="unit-01" name="pilih-unit" class="cek-pilihan">
-                <label for="unit-01" class="pilihan">AMB-01 (2,1 km)</label>
-                <input type="radio" id="unit-07" name="pilih-unit" class="cek-pilihan">
-                <label for="unit-07" class="pilihan">AMB-07 (2,8 km)</label>
-                <input type="radio" id="unit-11" name="pilih-unit" class="cek-pilihan">
-                <label for="unit-11" class="pilihan">AMB-11 (3,5 km)</label>
-              </div>
-            </div>
-
-            <div class="bidang">
-              <span class="label-input">Ubah Status Panggilan</span>
-              <div class="pilihan-grup">
-                <input type="radio" id="st-1" name="status-panggilan" class="cek-pilihan" checked>
-                <label for="st-1" class="pilihan">Menuju Lokasi</label>
-                <input type="radio" id="st-2" name="status-panggilan" class="cek-pilihan">
-                <label for="st-2" class="pilihan">Tiba di Lokasi</label>
-                <input type="radio" id="st-3" name="status-panggilan" class="cek-pilihan">
-                <label for="st-3" class="pilihan">Menuju RS</label>
-                <input type="radio" id="st-4" name="status-panggilan" class="cek-pilihan">
-                <label for="st-4" class="pilihan">Selesai</label>
-              </div>
-            </div>
-
-            <div class="grid-tombol">
-              <a href="#panggilan" class="tombol tombol-sekunder">Batal</a>
-              <a href="#panggilan" class="tombol tombol-biru">Simpan Perubahan</a>
-            </div>
+            <div class="label-info">Budi Santoso · Jl. Melati</div>
           </div>
-        </section>
-
-        <section class="layar layar-awal" id="ringkasan">
-          <div class="grid-statistik">
-            <div class="kartu-statistik">
-              <div class="nilai-statistik">3</div>
-              <div class="label-statistik">Panggilan Aktif</div>
+          <div class="kartu-armada">
+            <div class="baris-info">
+              <span class="nilai-info">AMB-01</span>
+              <span class="lencana lencana-hijau">Siaga</span>
             </div>
-            <div class="kartu-statistik">
-              <div class="nilai-statistik">2</div>
-              <div class="label-statistik">Armada Siaga</div>
-            </div>
-            <div class="kartu-statistik">
-              <div class="nilai-statistik">4 mnt</div>
-              <div class="label-statistik">Rata-rata Tiba</div>
-            </div>
-            <div class="kartu-statistik">
-              <div class="nilai-statistik">4,9 ★</div>
-              <div class="label-statistik">Rating Layanan</div>
-            </div>
+            <div class="label-info">Agus Pratama · RSUD</div>
           </div>
-
-          <div class="grid-dua">
-            <div class="kartu">
-              <div class="kepala-layar">
-                <h2 class="judul">Panggilan Aktif</h2>
-                <a href="#panggilan" class="tautan-kecil">Lihat Semua</a>
-              </div>
-
-              <div class="daftar-item">
-                <div class="item-baris">
-                  <div>
-                    <div class="nilai-info">#SA-1042 · Sesak Napas</div>
-                    <div class="label-info">Jl. Melati No. 14 · AMB-04</div>
-                  </div>
-                  <a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a>
-                </div>
-
-                <div class="item-baris">
-                  <div>
-                    <div class="nilai-info">#SA-1041 · Kecelakaan</div>
-                    <div class="label-info">Jl. S. Parman · AMB-11</div>
-                  </div>
-                  <a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a>
-                </div>
-
-                <div class="item-baris">
-                  <div>
-                    <div class="nilai-info">#SA-1040 · Nyeri Dada</div>
-                    <div class="label-info">Jl. Anggrek · Menunggu Unit</div>
-                  </div>
-                  <a href="#kelola" class="tombol tombol-kecil tombol-biru">Kelola</a>
-                </div>
-              </div>
+          <div class="kartu-armada">
+            <div class="baris-info">
+              <span class="nilai-info">AMB-07</span>
+              <span class="lencana lencana-hijau">Siaga</span>
             </div>
-
-            <div class="kartu">
-              <div class="kepala-layar">
-                <h2 class="judul">Peta Sebaran Armada</h2>
-                <a href="#armada" class="tautan-kecil">Detail Armada</a>
-              </div>
-              <img src="assets/img/peta-sebaran.svg" alt="Peta sebaran armada ambulans" class="gambar-peta">
-            </div>
+            <div class="label-info">Dedi K. · Slipi Jaya</div>
           </div>
-
-          <div class="grid-armada">
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-04</span>
-                <span class="lencana lencana-merah">Bertugas</span>
-              </div>
-              <div class="label-info">Budi Santoso · Jl. Melati</div>
+          <div class="kartu-armada">
+            <div class="baris-info">
+              <span class="nilai-info">AMB-11</span>
+              <span class="lencana lencana-oranye">Menuju RS</span>
             </div>
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-01</span>
-                <span class="lencana lencana-hijau">Siaga</span>
-              </div>
-              <div class="label-info">Agus Pratama · RSUD</div>
-            </div>
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-07</span>
-                <span class="lencana lencana-hijau">Siaga</span>
-              </div>
-              <div class="label-info">Dedi K. · Slipi Jaya</div>
-            </div>
-            <div class="kartu-armada">
-              <div class="baris-info">
-                <span class="nilai-info">AMB-11</span>
-                <span class="lencana lencana-oranye">Menuju RS</span>
-              </div>
-              <div class="label-info">Eko Saputra · RS Pelni</div>
-            </div>
+            <div class="label-info">Eko Saputra · RS Pelni</div>
           </div>
-        </section>
+        </div>
       </main>
     </div>
   </div>

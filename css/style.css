@@ -62,16 +62,6 @@ img {
   overflow-x: hidden;
 }
 
-#teks-besar:checked ~ .wadah-aplikasi {
-  font-size: 18px;
-}
-
-#teks-besar:checked ~ .wadah-aplikasi .tombol-teks {
-  background: var(--biru);
-  color: #ffffff;
-  border-color: var(--biru);
-}
-
 .pembuka {
   position: absolute;
   inset: 0;
@@ -129,7 +119,7 @@ img {
 .kepala-aplikasi {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 14px 16px;
   border-bottom: 1px solid var(--garis);
   background: var(--permukaan);
@@ -160,18 +150,6 @@ img {
 .sub-merek {
   font-size: 0.78em;
   color: var(--teks-redup);
-}
-
-.tombol-teks {
-  border: 1px solid var(--garis);
-  background: var(--permukaan-lembut);
-  color: var(--teks);
-  border-radius: 10px;
-  padding: 6px 12px;
-  font-size: 0.85em;
-  font-weight: 700;
-  cursor: pointer;
-  user-select: none;
 }
 
 .isi-utama {
@@ -597,17 +575,13 @@ img {
 .bilah-bawah {
   margin-top: auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--garis);
   background: var(--permukaan);
   padding: 8px 6px;
   position: sticky;
   bottom: 0;
   z-index: 10;
-}
-
-.bilah-bawah-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .tab {

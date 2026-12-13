@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Riwayat & Rating</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <input type="checkbox" id="buka-menu" class="cek-tersembunyi">
+
+  <div class="tata-dasbor">
+    <label for="buka-menu" class="latar-samping" aria-label="Tutup menu"></label>
+
+    <aside class="bilah-samping">
+      <div class="kepala-samping">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <div>
+          <div class="nama-merek">Smart Ambulance</div>
+          <div class="sub-merek">Operator PSC 119</div>
+        </div>
+      </div>
+
+      <nav class="menu-samping" aria-label="Navigasi dasbor">
+        <a href="backoffice.html" class="tautan-menu">Ringkasan</a>
+        <a href="backoffice-panggilan.html" class="tautan-menu">Panggilan Masuk</a>
+        <a href="backoffice-armada.html" class="tautan-menu">Armada Ambulans</a>
+        <a href="backoffice-riwayat.html" class="tautan-menu tautan-aktif">Riwayat & Rating</a>
+      </nav>
+
+      <div class="bawah-samping">
+        <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
+        <a href="driver.html" class="tautan-menu">Aplikasi Driver</a>
+      </div>
+    </aside>
+
+    <div class="area-dasbor">
+      <header class="kepala-dasbor">
+        <div class="kiri-dasbor">
+          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
+          <h1 class="judul-dasbor">Riwayat & Rating</h1>
+        </div>
+        <span class="status-sistem">● Sistem Aktif</span>
+      </header>
+
+      <main class="konten-dasbor">
+        <div class="kartu">
+          <div class="kepala-layar">
+            <div>
+              <h2 class="judul">Riwayat & Penilaian</h2>
+              <p class="subjudul">Layanan selesai beserta rating pengguna</p>
+            </div>
+            <a href="backoffice.html" class="tombol-kembali">Ringkasan</a>
+          </div>
+
+          <div class="tabel-bungkus">
+            <table class="tabel">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Pasien</th>
+                  <th>Rumah Sakit</th>
+                  <th>Unit</th>
+                  <th>Waktu Tiba</th>
+                  <th>Rating</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#SA-1039</td>
+                  <td>Ahmad Hidayat</td>
+                  <td>RSUD Harapan Kita</td>
+                  <td>AMB-04</td>
+                  <td>4 Menit</td>
+                  <td>★★★★★</td>
+                </tr>
+                <tr>
+                  <td>#SA-1038</td>
+                  <td>Lestari Putri</td>
+                  <td>RS Pelni</td>
+                  <td>AMB-01</td>
+                  <td>5 Menit</td>
+                  <td>★★★★★</td>
+                </tr>
+                <tr>
+                  <td>#SA-1037</td>
+                  <td>Bambang S.</td>
+                  <td>RS Sumber Waras</td>
+                  <td>AMB-07</td>
+                  <td>6 Menit</td>
+                  <td>★★★★☆</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
