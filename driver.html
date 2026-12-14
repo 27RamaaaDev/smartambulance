@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Ambulance — Mode Driver</title>
+  <title>AMBARA — Mode Supir Ambulans</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
   <div class="wadah-aplikasi">
     <header class="kepala-aplikasi">
       <a href="#beranda" class="merek">
-        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
-          <div class="nama-merek">Driver AMB-04</div>
-          <div class="sub-merek">B 1194 PSC · Budi Santoso</div>
+          <div class="nama-merek">Supir AMB-04 · AMBARA</div>
+          <div class="sub-merek">D 1194 PMI · Irfan (PMI Kota Bandung)</div>
         </div>
       </a>
     </header>
@@ -39,12 +37,12 @@
             </div>
             <div class="kotak-info">
               <div class="angka-besar">4,9 ★</div>
-              <div class="keterangan-kecil">Penilaian Driver</div>
+              <div class="keterangan-kecil">Penilaian Supir</div>
             </div>
           </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu driver">
+        <nav class="bilah-bawah" aria-label="Menu supir">
           <a href="driver.html" class="tab tab-aktif">
             <span class="ikon-tab">⌂</span>
             <span class="teks-tab">Beranda</span>
@@ -65,7 +63,7 @@
           <div class="kartu kartu-pusat">
             <span class="lencana lencana-merah">Panggilan Darurat Masuk</span>
             <h2 class="judul">Sesak Napas</h2>
-            <p class="subjudul">Jl. Melati No. 14, Kemanggisan</p>
+            <p class="subjudul">Jl. Buah Batu No. 14, Bandung</p>
           </div>
 
           <div class="dua-kolom">
@@ -85,14 +83,17 @@
               <span class="nilai-info">Siti Rahma</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Catatan Operator</span>
-              <span class="nilai-info">Pasien sadar, napas pendek</span>
+              <span class="label-info">Request RS</span>
+              <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
             </div>
           </div>
 
-          <div class="dua-kolom">
-            <a href="#menuju-lokasi" class="tombol tombol-hijau">Terima Tugas</a>
+          <div class="kartu kartu-lembut">
+            <div class="label-info">Supir tidak dapat menolak tugas, kecuali terjadi kendala darurat seperti kerusakan unit yang wajib disertai bukti foto.</div>
           </div>
+
+          <a href="#menuju-lokasi" class="tombol tombol-hijau">Terima Tugas</a>
+          <a href="#kendala-unit" class="tombol tombol-sekunder">Laporkan Kendala Unit (Wajib Foto)</a>
         </div>
       </section>
 
@@ -107,8 +108,7 @@
           </div>
 
           <div class="kartu kartu-lembut">
-            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak
-              terjadi tugas ganda.</div>
+            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak terjadi tugas ganda.</div>
           </div>
 
           <img src="assets/img/peta-rute.svg" alt="Rute menuju lokasi pasien" class="gambar-utama">
@@ -116,7 +116,7 @@
           <div class="kartu">
             <div class="baris-info">
               <span class="label-info">Alamat Tujuan</span>
-              <span class="nilai-info">Jl. Melati No. 14</span>
+              <span class="nilai-info">Jl. Buah Batu No. 14, Bandung</span>
             </div>
             <div class="baris-info">
               <span class="label-info">Pelapor</span>
@@ -133,14 +133,13 @@
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Tiba di Lokasi</h2>
-              <p class="subjudul">Periksa kesiapan pasien sebelum berangkat</p>
+              <p class="subjudul">Koordinasi dengan petugas medis sebelum berangkat</p>
             </div>
             <span class="lencana lencana-hijau">Tugas Terkunci</span>
           </div>
 
           <div class="kartu kartu-lembut">
-            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak
-              terjadi tugas ganda.</div>
+            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak terjadi tugas ganda.</div>
           </div>
 
           <img src="assets/img/peta-tiba.svg" alt="Ambulans tiba di lokasi pasien" class="gambar-utama">
@@ -151,11 +150,11 @@
               <input type="checkbox" id="cek-1" class="cek-pilihan" checked>
               <label for="cek-1" class="pilihan">Pasien Bertemu</label>
               <input type="checkbox" id="cek-2" class="cek-pilihan" checked>
-              <label for="cek-2" class="pilihan">Tanda Vital Cek</label>
+              <label for="cek-2" class="pilihan">Ditangani Ns. Nazwa</label>
               <input type="checkbox" id="cek-3" class="cek-pilihan">
-              <label for="cek-3" class="pilihan">Pasang Oksigen</label>
+              <label for="cek-3" class="pilihan">Pasien Masuk Tandu</label>
               <input type="checkbox" id="cek-4" class="cek-pilihan">
-              <label for="cek-4" class="pilihan">Masuk Tandu</label>
+              <label for="cek-4" class="pilihan">Pintu Kabin Terkunci</label>
             </div>
           </div>
 
@@ -168,14 +167,13 @@
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Menuju Rumah Sakit</h2>
-              <p class="subjudul">Mengantar pasien ke IGD RSUD Harapan Kita</p>
+              <p class="subjudul">Mengantar pasien ke IGD RSUP Dr. Hasan Sadikin</p>
             </div>
             <span class="lencana lencana-oranye">Tugas Terkunci</span>
           </div>
 
           <div class="kartu kartu-lembut">
-            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak
-              terjadi tugas ganda.</div>
+            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak terjadi tugas ganda.</div>
           </div>
 
           <img src="assets/img/peta-rute.svg" alt="Rute menuju rumah sakit" class="gambar-utama">
@@ -198,7 +196,7 @@
             </div>
             <div class="baris-info">
               <span class="label-info">IGD Tujuan</span>
-              <span class="nilai-info">RSUD Harapan Kita</span>
+              <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
             </div>
           </div>
 
@@ -211,13 +209,13 @@
           <div class="kartu kartu-pusat">
             <div class="ikon-bulat ikon-hijau">✓</div>
             <h2 class="judul">Tugas Selesai</h2>
-            <p class="subjudul">Pasien telah diserahkan ke tim IGD RSUD Harapan Kita.</p>
+            <p class="subjudul">Pasien telah diserahkan ke tim IGD RSUP Dr. Hasan Sadikin.</p>
           </div>
 
           <div class="kartu">
             <div class="baris-info">
               <span class="label-info">ID Tugas</span>
-              <span class="nilai-info">#SA-1042</span>
+              <span class="nilai-info">#AMB-1042</span>
             </div>
             <div class="baris-info">
               <span class="label-info">Waktu Respons</span>
@@ -233,12 +231,80 @@
         </div>
       </section>
 
+      <section class="layar" id="kendala-unit">
+        <div class="isi-layar">
+          <div class="kepala-layar">
+            <div>
+              <h2 class="judul">Laporan Kendala Unit</h2>
+              <p class="subjudul">Pengalihan tugas hanya diizinkan dengan bukti foto</p>
+            </div>
+            <a href="#tugas-masuk" class="tombol-kembali">Batal</a>
+          </div>
+
+          <form action="#kendala-terkirim" class="form-kolom">
+            <div class="kartu">
+              <div class="bidang">
+                <label class="label-input" for="alasan-kendala">Alasan Kondisi Khusus</label>
+                <select id="alasan-kendala" class="input" required>
+                  <option value="">-- Pilih kendala unit --</option>
+                  <option>Kerusakan Mesin / Mogok</option>
+                  <option>Ban Bocor / Pecah</option>
+                  <option>Kecelakaan di Jalan</option>
+                  <option>Kondisi Medis Supir Darurat</option>
+                </select>
+              </div>
+
+              <div class="bidang">
+                <label class="label-input" for="foto-kendala">Unggah Bukti Foto Kendala</label>
+                <input id="foto-kendala" class="input" type="file" accept="image/*" required>
+                <span class="label-info">Wajib melampirkan foto kerusakan atau kondisi unit.</span>
+              </div>
+
+              <div class="bidang">
+                <label class="label-input" for="ket-kendala">Keterangan Singkat</label>
+                <textarea id="ket-kendala" class="area-teks" placeholder="Jelaskan lokasi unit dan kendala yang terjadi..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="tombol tombol-merah">Kirim Bukti & Alihkan Tugas</button>
+          </form>
+          <a href="#tugas-masuk" class="tombol tombol-sekunder">Kembali ke Tugas</a>
+        </div>
+      </section>
+
+      <section class="layar" id="kendala-terkirim">
+        <div class="isi-layar">
+          <div class="kartu kartu-pusat">
+            <div class="ikon-bulat ikon-oranye">!</div>
+            <h2 class="judul">Kendala & Bukti Terkirim</h2>
+            <p class="subjudul">Command Center AMBARA telah menerima bukti foto dan mengalihkan tugas ke unit siaga terdekat.</p>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">ID Tugas</span>
+              <span class="nilai-info">#AMB-1042</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Dialihkan ke Unit</span>
+              <span class="nilai-info">AMB-01 (Sadam · PMI Kota Bandung)</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Status Unit AMB-04</span>
+              <span class="lencana lencana-oranye">Perlu Pemeriksaan</span>
+            </div>
+          </div>
+
+          <a href="#beranda" class="tombol tombol-biru">Kembali ke Beranda</a>
+        </div>
+      </section>
+
       <section class="layar layar-awal" id="beranda">
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
             <span class="lencana lencana-hijau">● Status: Siaga</span>
             <h2 class="judul">Siap Menerima Tugas</h2>
-            <p class="subjudul">Posko Kemanggisan · Radius 5 km</p>
+            <p class="subjudul">Posko PMI Kota Bandung · Radius 5 km</p>
             <a href="#istirahat" class="tombol tombol-sekunder tombol-kecil">Ubah ke Istirahat</a>
           </div>
 
@@ -254,26 +320,29 @@
           </div>
 
           <div class="kartu">
-            <div class="baris-info">
-              <span class="label-info">Kendaraan</span>
-              <span class="nilai-info">AMB-04 · B 1194 PSC</span>
-            </div>
-            <div class="baris-info">
-              <span class="label-info">Kesiapan Alat Medis</span>
-              <span class="lencana lencana-hijau">Lengkap</span>
+            <span class="label-input">Pre-Dispatch Kesiapan Armada</span>
+            <div class="pilihan-grup">
+              <input type="checkbox" id="arm-1" class="cek-pilihan" checked>
+              <label for="arm-1" class="pilihan">BBM & Mesin</label>
+              <input type="checkbox" id="arm-2" class="cek-pilihan" checked>
+              <label for="arm-2" class="pilihan">Sirine & Lampu</label>
+              <input type="checkbox" id="arm-3" class="cek-pilihan" checked>
+              <label for="arm-3" class="pilihan">GPS Aktif</label>
+              <input type="checkbox" id="arm-4" class="cek-pilihan" checked>
+              <label for="arm-4" class="pilihan">Tandu Siap</label>
             </div>
           </div>
 
           <a href="#tugas-masuk" class="tombol tombol-merah">Simulasi Tugas Masuk</a>
 
           <div class="tautan-baris">
-            <a href="index.html" class="tautan-kecil">Aplikasi Pasien</a>
-            <a href="perawat.html" class="tautan-kecil">Mode Perawat</a>
-            <a href="backoffice-login.html" class="tautan-kecil">Dasbor Operator</a>
+            <a href="index.html" class="tautan-kecil">Aplikasi Warga</a>
+            <a href="perawat.html" class="tautan-kecil">Mode Petugas Medis</a>
+            <a href="backoffice-login.html" class="tautan-kecil">Command Center</a>
           </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu driver">
+        <nav class="bilah-bawah" aria-label="Menu supir">
           <a href="driver.html" class="tab tab-aktif">
             <span class="ikon-tab">⌂</span>
             <span class="teks-tab">Beranda</span>
@@ -291,5 +360,4 @@
     </main>
   </div>
 </body>
-
 </html>

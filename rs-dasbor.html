@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Ambulance — Ringkasan IGD Rumah Sakit</title>
+  <title>AMBARA — Ringkasan IGD Rumah Sakit</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,10 +14,10 @@
 
     <aside class="bilah-samping">
       <div class="kepala-samping">
-        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
-          <div class="nama-merek">RSUD Harapan Kita</div>
-          <div class="sub-merek">Backoffice IGD</div>
+          <div class="nama-merek">RSHS Bandung</div>
+          <div class="sub-merek">Backoffice IGD AMBARA</div>
         </div>
       </div>
 
@@ -29,9 +29,9 @@
       </nav>
 
       <div class="bawah-samping">
-        <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
-        <a href="perawat.html" class="tautan-menu">Aplikasi Perawat</a>
-        <a href="backoffice-login.html" class="tautan-menu">Backoffice PSC 119</a>
+        <a href="index.html" class="tautan-menu">Aplikasi Warga</a>
+        <a href="perawat.html" class="tautan-menu">Aplikasi Petugas Medis</a>
+        <a href="backoffice-login.html" class="tautan-menu">Command Center</a>
         <a href="rs-login.html" class="tautan-menu">Keluar</a>
       </div>
     </aside>
@@ -40,7 +40,7 @@
       <header class="kepala-dasbor">
         <div class="kiri-dasbor">
           <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
-          <h1 class="judul-dasbor">Dasbor IGD Rumah Sakit</h1>
+          <h1 class="judul-dasbor">Dasbor IGD RSUP Dr. Hasan Sadikin</h1>
         </div>
         <span class="status-sistem">● IGD Siap Menerima</span>
       </header>
@@ -75,18 +75,29 @@
             <div class="daftar-item">
               <div class="item-baris">
                 <div>
-                  <div class="nilai-info">#SA-1042 · Ahmad Hidayat (58 thn)</div>
-                  <div class="label-info">Sesak Napas · AMB-04 · Tiba ± 5 mnt</div>
+                  <div class="nilai-info">#AMB-1042 · Ahmad Hidayat (58 thn)</div>
+                  <div class="label-info">Sesak Napas · AMB-04 (PMI) · Tiba ± 5 mnt</div>
                 </div>
                 <span class="lencana lencana-merah">Darurat</span>
               </div>
 
               <div class="item-baris">
                 <div>
-                  <div class="nilai-info">#SA-1041 · Korban Kecelakaan</div>
+                  <div class="nilai-info">#AMB-1041 · Korban Kecelakaan</div>
                   <div class="label-info">Luka Sedang · AMB-11 · Tiba ± 8 mnt</div>
                 </div>
                 <span class="lencana lencana-oranye">Menuju IGD</span>
+              </div>
+            </div>
+
+            <div class="dua-kolom">
+              <div class="kotak-info">
+                <div class="angka-besar">98 bpm</div>
+                <div class="keterangan-kecil">Sensor IoT Nadi (#AMB-1042)</div>
+              </div>
+              <div class="kotak-info">
+                <div class="angka-besar">94%</div>
+                <div class="keterangan-kecil">Sensor IoT SpO2 (#AMB-1042)</div>
               </div>
             </div>
 
@@ -95,8 +106,8 @@
                 <span class="judul-dokumen">
                   <span class="ikon-dokumen">📄</span>
                   <span>
-                    <span class="nilai-info">Rekam Awal Perawat · #SA-1042</span>
-                    <span class="label-info">Dari Ns. Dewi Lestari (AMB-04) · Klik detail ▾</span>
+                    <span class="nilai-info">Rekam Awal Petugas Medis · #AMB-1042</span>
+                    <span class="label-info">Dari Ns. Nazwa (AMB-04) · Klik detail ▾</span>
                   </span>
                 </span>
                 <span class="lencana lencana-biru">Buka</span>
@@ -114,6 +125,10 @@
                   <span class="label-info">Tindakan di Ambulans</span>
                   <span class="nilai-info">Pasang Oksigen & Cek Tanda Vital</span>
                 </div>
+                <div class="baris-info">
+                  <span class="label-info">Data Vital IoT</span>
+                  <span class="nilai-info">Nadi 98 bpm · SpO2 94%</span>
+                </div>
               </div>
             </details>
           </div>
@@ -123,7 +138,7 @@
               <h2 class="judul">Pantauan Rute Ambulans</h2>
               <a href="rs-ruangan.html" class="tautan-kecil">Cek Ruang IGD</a>
             </div>
-            <img src="assets/img/peta-rute.svg" alt="Rute ambulans menuju RSUD Harapan Kita" class="gambar-utama">
+            <img src="assets/img/peta-rute.svg" alt="Rute ambulans menuju RSHS Bandung" class="gambar-utama">
           </div>
         </div>
 

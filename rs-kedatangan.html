@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Ambulance — Pasien Masuk IGD</title>
+  <title>AMBARA — Pasien Masuk IGD</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,10 +14,10 @@
 
     <aside class="bilah-samping">
       <div class="kepala-samping">
-        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
-          <div class="nama-merek">RSUD Harapan Kita</div>
-          <div class="sub-merek">Backoffice IGD</div>
+          <div class="nama-merek">RSHS Bandung</div>
+          <div class="sub-merek">Backoffice IGD AMBARA</div>
         </div>
       </div>
 
@@ -29,9 +29,9 @@
       </nav>
 
       <div class="bawah-samping">
-        <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
-        <a href="perawat.html" class="tautan-menu">Aplikasi Perawat</a>
-        <a href="backoffice-login.html" class="tautan-menu">Backoffice PSC 119</a>
+        <a href="index.html" class="tautan-menu">Aplikasi Warga</a>
+        <a href="perawat.html" class="tautan-menu">Aplikasi Petugas Medis</a>
+        <a href="backoffice-login.html" class="tautan-menu">Command Center</a>
         <a href="rs-login.html" class="tautan-menu">Keluar</a>
       </div>
     </aside>
@@ -50,7 +50,7 @@
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Daftar Kedatangan Ambulans</h2>
-              <p class="subjudul">Rujukan yang sedang menuju atau baru tiba di IGD</p>
+              <p class="subjudul">Rujukan yang sedang menuju atau baru tiba di IGD RSHS</p>
             </div>
             <a href="rs-dasbor.html" class="tombol-kembali">Ringkasan</a>
           </div>
@@ -59,36 +59,40 @@
             <table class="tabel">
               <thead>
                 <tr>
-                  <th>ID Tugas</th>
+                  <th>ID Laporan</th>
                   <th>Nama Pasien</th>
                   <th>Jenis Sakit</th>
                   <th>Unit</th>
+                  <th>Data IoT</th>
                   <th>Estimasi Tiba</th>
                   <th>Status</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>#SA-1042</td>
+                  <td>#AMB-1042</td>
                   <td>Ahmad Hidayat (58 thn)</td>
                   <td>Sesak Napas / Asma</td>
                   <td>AMB-04</td>
+                  <td>98 bpm · 94%</td>
                   <td>5 Menit</td>
                   <td><span class="lencana lencana-merah">Menuju IGD</span></td>
                 </tr>
                 <tr>
-                  <td>#SA-1041</td>
-                  <td>Data diisi Perawat</td>
+                  <td>#AMB-1041</td>
+                  <td>Data diisi Petugas Medis</td>
                   <td>Kecelakaan Lalu Lintas</td>
                   <td>AMB-11</td>
+                  <td>104 bpm · 96%</td>
                   <td>8 Menit</td>
                   <td><span class="lencana lencana-oranye">Menuju IGD</span></td>
                 </tr>
                 <tr>
-                  <td>#SA-1039</td>
+                  <td>#AMB-1039</td>
                   <td>Lestari Putri (34 thn)</td>
                   <td>Cedera Tangan</td>
                   <td>AMB-01</td>
+                  <td>84 bpm · 98%</td>
                   <td>Sudah Tiba</td>
                   <td><span class="lencana lencana-hijau">Ditangani IGD</span></td>
                 </tr>
@@ -99,8 +103,8 @@
 
         <div class="kartu">
           <div>
-            <h2 class="judul">Dokumen Data Pasien dari Perawat</h2>
-            <p class="subjudul">Klik dokumen untuk melihat identitas dan kondisi korban</p>
+            <h2 class="judul">Dokumen Data Pasien dari Petugas Medis</h2>
+            <p class="subjudul">Klik dokumen untuk melihat identitas, kondisi korban, dan data vital IoT</p>
           </div>
 
           <details class="dokumen-lipat">
@@ -108,8 +112,8 @@
               <span class="judul-dokumen">
                 <span class="ikon-dokumen">📄</span>
                 <span>
-                  <span class="nilai-info">Dokumen Pasien #SA-1042 · Ahmad Hidayat</span>
-                  <span class="label-info">Diisi Ns. Dewi Lestari (AMB-04) · Klik detail ▾</span>
+                  <span class="nilai-info">Dokumen Pasien #AMB-1042 · Ahmad Hidayat</span>
+                  <span class="label-info">Diisi Ns. Nazwa (AMB-04 PMI) · Klik detail ▾</span>
                 </span>
               </span>
               <span class="lencana lencana-merah">Triase Merah</span>
@@ -121,7 +125,7 @@
               </div>
               <div class="baris-info">
                 <span class="label-info">Alamat Rumah</span>
-                <span class="nilai-info">Jl. Melati No. 14, Jakarta Barat</span>
+                <span class="nilai-info">Jl. Buah Batu No. 14, Bandung</span>
               </div>
               <div class="baris-info">
                 <span class="label-info">Nomor Keluarga Terdekat</span>
@@ -131,6 +135,10 @@
                 <span class="label-info">Jenis Sakit & Tindakan</span>
                 <span class="nilai-info">Sesak Napas · Pasang Oksigen</span>
               </div>
+              <div class="baris-info">
+                <span class="label-info">Sensor IoT Ambulans</span>
+                <span class="nilai-info">Denyut Nadi 98 bpm · SpO2 94%</span>
+              </div>
             </div>
           </details>
 
@@ -139,8 +147,8 @@
               <span class="judul-dokumen">
                 <span class="ikon-dokumen">📄</span>
                 <span>
-                  <span class="nilai-info">Dokumen Pasien #SA-1041 · Korban Tidak Dikenal</span>
-                  <span class="label-info">Diisi Perawat AMB-11 · Klik detail ▾</span>
+                  <span class="nilai-info">Dokumen Pasien #AMB-1041 · Korban Tidak Dikenal</span>
+                  <span class="label-info">Diisi Petugas Medis AMB-11 · Klik detail ▾</span>
                 </span>
               </span>
               <span class="lencana lencana-oranye">Triase Kuning</span>
@@ -148,11 +156,15 @@
             <div class="isi-dokumen">
               <div class="baris-info">
                 <span class="label-info">Keterangan Pelapor</span>
-                <span class="nilai-info">Pelapor tidak mengenal korban (Request ke RSUD)</span>
+                <span class="nilai-info">Pelapor tidak mengenal korban (Request ke RSHS)</span>
               </div>
               <div class="baris-info">
                 <span class="label-info">Jenis Sakit & Tindakan</span>
                 <span class="nilai-info">Luka di kaki · Stabilisasi Luka & Cek Vital</span>
+              </div>
+              <div class="baris-info">
+                <span class="label-info">Sensor IoT Ambulans</span>
+                <span class="nilai-info">Denyut Nadi 104 bpm · SpO2 96%</span>
               </div>
             </div>
           </details>

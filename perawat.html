@@ -3,38 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Ambulance — Dasbor Perawat</title>
+  <title>AMBARA — Petugas Medis Ambulans</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="wadah-aplikasi">
     <header class="kepala-aplikasi">
       <a href="#input-pasien" class="merek">
-        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
-          <div class="nama-merek">Perawat AMB-04</div>
-          <div class="sub-merek">Ns. Dewi Lestari · Kabin Belakang Ambulans</div>
+          <div class="nama-merek">Petugas Medis AMB-04</div>
+          <div class="sub-merek">Ns. Nazwa · Kabin Belakang Ambulans</div>
         </div>
       </a>
     </header>
 
     <main class="isi-utama">
+      <section class="layar" id="predispatch">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Pre-Dispatch Alat Medis</h2>
+            <p class="subjudul">Checklist digital awal shift PMI Kota Bandung</p>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Petugas & Unit</span>
+              <span class="nilai-info">Ns. Nazwa · AMB-04 (D 1194 PMI)</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Status Shift</span>
+              <span class="lencana lencana-hijau">Siaga Otomatis</span>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <span class="label-input">Kelengkapan Peralatan Medis</span>
+            <div class="pilihan-grup">
+              <input type="checkbox" id="pd-1" class="cek-pilihan" checked>
+              <label for="pd-1" class="pilihan">APD Lengkap</label>
+              <input type="checkbox" id="pd-2" class="cek-pilihan" checked>
+              <label for="pd-2" class="pilihan">Kit PP Standar</label>
+              <input type="checkbox" id="pd-3" class="cek-pilihan" checked>
+              <label for="pd-3" class="pilihan">Tabung Oksigen</label>
+              <input type="checkbox" id="pd-4" class="cek-pilihan" checked>
+              <label for="pd-4" class="pilihan">Bidai & Neck Collar</label>
+              <input type="checkbox" id="pd-5" class="cek-pilihan" checked>
+              <label for="pd-5" class="pilihan">Tandu & Selimut</label>
+              <input type="checkbox" id="pd-6" class="cek-pilihan" checked>
+              <label for="pd-6" class="pilihan">Pulse Oximeter IoT</label>
+            </div>
+          </div>
+
+          <a href="#input-pasien" class="tombol tombol-biru">Simpan Pre-Dispatch & Siaga</a>
+        </div>
+
+        <nav class="bilah-bawah" aria-label="Menu petugas medis">
+          <a href="#predispatch" class="tab tab-aktif">
+            <span class="ikon-tab">✓</span>
+            <span class="teks-tab">Pre-Dispatch</span>
+          </a>
+          <a href="#input-pasien" class="tab">
+            <span class="ikon-tab">+</span>
+            <span class="teks-tab">Input Pasien</span>
+          </a>
+          <a href="#daftar-pasien" class="tab">
+            <span class="ikon-tab">☰</span>
+            <span class="teks-tab">Daftar Pasien</span>
+          </a>
+        </nav>
+      </section>
+
       <section class="layar" id="tersimpan">
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
             <div class="ikon-bulat ikon-hijau">✓</div>
-            <h2 class="judul">Data Pasien Tersimpan</h2>
+            <h2 class="judul">Data Pasien & IoT Terkirim</h2>
             <p class="subjudul">Rekam medis awal sudah dikirim ke IGD rumah sakit tujuan.</p>
           </div>
 
           <div class="kartu">
             <div class="baris-info">
-              <span class="label-info">ID Tugas</span>
-              <span class="nilai-info">#SA-1042</span>
+              <span class="label-info">ID Laporan</span>
+              <span class="nilai-info">#AMB-1042</span>
             </div>
             <div class="baris-info">
               <span class="label-info">Rumah Sakit Tujuan</span>
-              <span class="nilai-info">RSUD Harapan Kita</span>
+              <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Data Vital IoT</span>
+              <span class="nilai-info">Nadi 98 bpm · SpO2 94%</span>
             </div>
             <div class="baris-info">
               <span class="label-info">Status Data</span>
@@ -46,18 +105,18 @@
           <a href="#daftar-pasien" class="tombol tombol-sekunder">Lihat Daftar Pasien</a>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu perawat">
+        <nav class="bilah-bawah" aria-label="Menu petugas medis">
+          <a href="#predispatch" class="tab">
+            <span class="ikon-tab">✓</span>
+            <span class="teks-tab">Pre-Dispatch</span>
+          </a>
           <a href="#input-pasien" class="tab tab-aktif">
             <span class="ikon-tab">+</span>
-            <span class="teks-tab">Input Data</span>
+            <span class="teks-tab">Input Pasien</span>
           </a>
           <a href="#daftar-pasien" class="tab">
             <span class="ikon-tab">☰</span>
             <span class="teks-tab">Daftar Pasien</span>
-          </a>
-          <a href="index.html" class="tab">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
           </a>
         </nav>
       </section>
@@ -66,20 +125,20 @@
         <div class="isi-layar">
           <div>
             <h2 class="judul">Daftar Pasien Ditangani</h2>
-            <p class="subjudul">Data korban yang ditangani di mobil ambulans hari ini</p>
+            <p class="subjudul">Data korban yang ditangani di kabin ambulans hari ini</p>
           </div>
 
           <div class="kartu">
             <div class="baris-info">
               <div>
                 <div class="nilai-info">Ahmad Hidayat (58 thn)</div>
-                <div class="label-info">Jl. Melati No. 14 · Sesak Napas</div>
+                <div class="label-info">Jl. Buah Batu No. 14 · Sesak Napas</div>
               </div>
               <span class="lencana lencana-hijau">IGD</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Keluarga: 0812-3456-7890</span>
-              <span class="label-info">RSUD Harapan Kita</span>
+              <span class="label-info">Nadi 98 bpm · SpO2 94%</span>
+              <span class="label-info">RSHS Bandung</span>
             </div>
           </div>
 
@@ -87,13 +146,13 @@
             <div class="baris-info">
               <div>
                 <div class="nilai-info">Lestari Putri (34 thn)</div>
-                <div class="label-info">Jl. Anggrek Blok C · Kecelakaan</div>
+                <div class="label-info">Jl. Soekarno-Hatta · Kecelakaan</div>
               </div>
               <span class="lencana lencana-hijau">Selesai</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Keluarga: 0813-7788-9900</span>
-              <span class="label-info">RS Pelni</span>
+              <span class="label-info">Nadi 84 bpm · SpO2 98%</span>
+              <span class="label-info">RS Al-Islam Bandung</span>
             </div>
           </div>
 
@@ -101,29 +160,29 @@
             <div class="baris-info">
               <div>
                 <div class="nilai-info">Bambang S. (63 thn)</div>
-                <div class="label-info">Jl. Kemanggisan · Nyeri Dada</div>
+                <div class="label-info">Jl. Cihampelas · Nyeri Dada</div>
               </div>
               <span class="lencana lencana-hijau">Selesai</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Keluarga: 0815-2233-4455</span>
-              <span class="label-info">RS Sumber Waras</span>
+              <span class="label-info">Nadi 92 bpm · SpO2 96%</span>
+              <span class="label-info">RS Immanuel Bandung</span>
             </div>
           </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu perawat">
+        <nav class="bilah-bawah" aria-label="Menu petugas medis">
+          <a href="#predispatch" class="tab">
+            <span class="ikon-tab">✓</span>
+            <span class="teks-tab">Pre-Dispatch</span>
+          </a>
           <a href="#input-pasien" class="tab">
             <span class="ikon-tab">+</span>
-            <span class="teks-tab">Input Data</span>
+            <span class="teks-tab">Input Pasien</span>
           </a>
           <a href="#daftar-pasien" class="tab tab-aktif">
             <span class="ikon-tab">☰</span>
             <span class="teks-tab">Daftar Pasien</span>
-          </a>
-          <a href="index.html" class="tab">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
           </a>
         </nav>
       </section>
@@ -131,17 +190,34 @@
       <section class="layar layar-awal" id="input-pasien">
         <div class="isi-layar">
           <div>
-            <h1 class="judul">Input Data Pasien</h1>
-            <p class="subjudul">Diisi oleh perawat yang menangani korban di kabin belakang mobil ambulans</p>
+            <h1 class="judul">Input Data & Tindakan Pasien</h1>
+            <p class="subjudul">Diisi oleh perawat di kabin belakang mobil ambulans</p>
           </div>
 
           <div class="kartu kartu-lembut">
             <div class="baris-info">
               <div>
-                <div class="nilai-info">Penanganan Korban #SA-1042</div>
-                <div class="label-info">Dalam perjalanan menuju RSUD Harapan Kita</div>
+                <div class="nilai-info">Penanganan Korban #AMB-1042</div>
+                <div class="label-info">Menuju RSUP Dr. Hasan Sadikin (RSHS)</div>
               </div>
               <span class="lencana lencana-merah">Aktif</span>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="nilai-info">Sensor IoT Ambulans</span>
+              <span class="lencana lencana-biru">Real-Time</span>
+            </div>
+            <div class="dua-kolom">
+              <div class="kotak-info">
+                <div class="angka-besar">98 bpm</div>
+                <div class="keterangan-kecil">Denyut Nadi</div>
+              </div>
+              <div class="kotak-info">
+                <div class="angka-besar">94%</div>
+                <div class="keterangan-kecil">Saturasi SpO2</div>
+              </div>
             </div>
           </div>
 
@@ -157,7 +233,7 @@
               </div>
               <div class="bidang">
                 <label class="label-input" for="perawat-rumah">Alamat Rumah</label>
-                <input id="perawat-rumah" class="input" type="text" placeholder="Contoh: Jl. Melati No. 14, Jakarta Barat" required>
+                <input id="perawat-rumah" class="input" type="text" placeholder="Contoh: Jl. Buah Batu No. 14, Bandung" required>
               </div>
               <div class="bidang">
                 <label class="label-input" for="perawat-keluarga">Nomor Keluarga Terdekat</label>
@@ -181,33 +257,39 @@
                 </div>
               </div>
               <div class="bidang">
-                <label class="label-input" for="perawat-rs">Rumah Sakit Tujuan</label>
+                <label class="label-input" for="perawat-rs">Rumah Sakit Tujuan Rujukan</label>
                 <select id="perawat-rs" class="input">
-                  <option>RSUD Harapan Kita</option>
-                  <option>RS Pelni</option>
-                  <option>RS Sumber Waras</option>
-                  <option>RS Siloam Kebon Jeruk</option>
-                  <option>RSCM Jakarta</option>
+                  <option>RSUP Dr. Hasan Sadikin (RSHS)</option>
+                  <option>RS Al-Islam Bandung</option>
+                  <option>RS Immanuel Bandung</option>
+                  <option>RS Santosa Bandung</option>
+                  <option>RSUD Bandung Kiwari</option>
                 </select>
               </div>
             </div>
 
-            <button type="submit" class="tombol tombol-biru">Simpan Data Pasien</button>
+            <button type="submit" class="tombol tombol-biru">Simpan & Kirim ke IGD RS</button>
           </form>
+
+          <div class="tautan-baris">
+            <a href="index.html" class="tautan-kecil">Aplikasi Warga</a>
+            <a href="driver.html" class="tautan-kecil">Mode Supir</a>
+            <a href="rs-login.html" class="tautan-kecil">Backoffice RS</a>
+          </div>
         </div>
 
-        <nav class="bilah-bawah" aria-label="Menu perawat">
+        <nav class="bilah-bawah" aria-label="Menu petugas medis">
+          <a href="#predispatch" class="tab">
+            <span class="ikon-tab">✓</span>
+            <span class="teks-tab">Pre-Dispatch</span>
+          </a>
           <a href="#input-pasien" class="tab tab-aktif">
             <span class="ikon-tab">+</span>
-            <span class="teks-tab">Input Data</span>
+            <span class="teks-tab">Input Pasien</span>
           </a>
           <a href="#daftar-pasien" class="tab">
             <span class="ikon-tab">☰</span>
             <span class="teks-tab">Daftar Pasien</span>
-          </a>
-          <a href="index.html" class="tab">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
           </a>
         </nav>
       </section>
