@@ -26,22 +26,24 @@
             <p class="subjudul">Buat akun cepat untuk panggilan darurat</p>
           </div>
 
-          <div class="kartu">
-            <div class="bidang">
-              <label class="label-input" for="daftar-nama">Nama Lengkap</label>
-              <input id="daftar-nama" class="input" type="text" placeholder="Nama sesuai KTP">
+          <form action="#profil" class="form-kolom">
+            <div class="kartu">
+              <div class="bidang">
+                <label class="label-input" for="daftar-nama">Nama Lengkap</label>
+                <input id="daftar-nama" class="input" type="text" placeholder="Nama sesuai KTP" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="daftar-hp">Nomor HP</label>
+                <input id="daftar-hp" class="input" type="tel" placeholder="08xx-xxxx-xxxx" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="daftar-sandi">Buat Kata Sandi</label>
+                <input id="daftar-sandi" class="input" type="password" placeholder="Minimal 6 karakter" required>
+              </div>
             </div>
-            <div class="bidang">
-              <label class="label-input" for="daftar-hp">Nomor HP</label>
-              <input id="daftar-hp" class="input" type="tel" placeholder="08xx-xxxx-xxxx">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="daftar-sandi">Buat Kata Sandi</label>
-              <input id="daftar-sandi" class="input" type="password" placeholder="Minimal 6 karakter">
-            </div>
-          </div>
 
-          <a href="#profil" class="tombol tombol-biru">Daftar Sekarang</a>
+            <button type="submit" class="tombol tombol-biru">Daftar Sekarang</button>
+          </form>
           <a href="#masuk" class="tombol tombol-sekunder">Sudah punya akun? Masuk</a>
         </div>
 
@@ -116,18 +118,20 @@
             <p class="subjudul">Simpan kontak darurat dan riwayat medis</p>
           </div>
 
-          <div class="kartu">
-            <div class="bidang">
-              <label class="label-input" for="login-hp">Nomor HP atau Email</label>
-              <input id="login-hp" class="input" type="text" value="0812-3456-7890">
+          <form action="#profil" class="form-kolom">
+            <div class="kartu">
+              <div class="bidang">
+                <label class="label-input" for="login-hp">Nomor HP atau Email</label>
+                <input id="login-hp" class="input" type="text" placeholder="Contoh: 0812-3456-7890" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="login-sandi">Kata Sandi</label>
+                <input id="login-sandi" class="input" type="password" placeholder="Masukkan kata sandi" required>
+              </div>
             </div>
-            <div class="bidang">
-              <label class="label-input" for="login-sandi">Kata Sandi</label>
-              <input id="login-sandi" class="input" type="password" value="123456">
-            </div>
-          </div>
 
-          <a href="#profil" class="tombol tombol-biru">Masuk</a>
+            <button type="submit" class="tombol tombol-biru">Masuk</button>
+          </form>
           <a href="#daftar" class="tombol tombol-sekunder">Belum punya akun? Daftar</a>
         </div>
 

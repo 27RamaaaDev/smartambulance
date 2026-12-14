@@ -31,6 +31,7 @@
       <div class="bawah-samping">
         <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
         <a href="driver.html" class="tautan-menu">Aplikasi Driver</a>
+        <a href="perawat.html" class="tautan-menu">Aplikasi Perawat</a>
         <a href="backoffice-login.html" class="tautan-menu">Keluar</a>
       </div>
     </aside>
@@ -55,17 +56,18 @@
           </div>
 
           <div class="bidang">
-            <span class="label-input">Pilih Unit Ambulans</span>
+            <span class="label-input">Pilih Unit Ambulans (Unit Bertugas Terkunci Otomatis)</span>
             <div class="pilihan-grup">
-              <input type="radio" id="unit-04" name="pilih-unit" class="cek-pilihan" checked>
-              <label for="unit-04" class="pilihan">AMB-04 (1,2 km)</label>
-              <input type="radio" id="unit-01" name="pilih-unit" class="cek-pilihan">
-              <label for="unit-01" class="pilihan">AMB-01 (2,1 km)</label>
+              <input type="radio" id="unit-04" name="pilih-unit" class="cek-pilihan" disabled>
+              <label for="unit-04" class="pilihan">AMB-04 (Sedang Bertugas)</label>
+              <input type="radio" id="unit-01" name="pilih-unit" class="cek-pilihan" checked>
+              <label for="unit-01" class="pilihan">AMB-01 (Siaga · 2,1 km)</label>
               <input type="radio" id="unit-07" name="pilih-unit" class="cek-pilihan">
-              <label for="unit-07" class="pilihan">AMB-07 (2,8 km)</label>
-              <input type="radio" id="unit-11" name="pilih-unit" class="cek-pilihan">
-              <label for="unit-11" class="pilihan">AMB-11 (3,5 km)</label>
+              <label for="unit-07" class="pilihan">AMB-07 (Siaga · 2,8 km)</label>
+              <input type="radio" id="unit-11" name="pilih-unit" class="cek-pilihan" disabled>
+              <label for="unit-11" class="pilihan">AMB-11 (Menuju RS)</label>
             </div>
+            <span class="label-info">Unit yang sedang bertugas otomatis terkunci agar tidak terjadi tugas ganda.</span>
           </div>
 
           <div class="bidang">

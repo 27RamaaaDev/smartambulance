@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Dasbor Perawat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wadah-aplikasi">
+    <header class="kepala-aplikasi">
+      <a href="#input-pasien" class="merek">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <div>
+          <div class="nama-merek">Perawat AMB-04</div>
+          <div class="sub-merek">Ns. Dewi Lestari · Kabin Belakang Ambulans</div>
+        </div>
+      </a>
+    </header>
+
+    <main class="isi-utama">
+      <section class="layar" id="tersimpan">
+        <div class="isi-layar">
+          <div class="kartu kartu-pusat">
+            <div class="ikon-bulat ikon-hijau">✓</div>
+            <h2 class="judul">Data Pasien Tersimpan</h2>
+            <p class="subjudul">Rekam medis awal sudah dikirim ke IGD rumah sakit tujuan.</p>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">ID Tugas</span>
+              <span class="nilai-info">#SA-1042</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Rumah Sakit Tujuan</span>
+              <span class="nilai-info">RSUD Harapan Kita</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Status Data</span>
+              <span class="lencana lencana-hijau">Terkirim ke IGD</span>
+            </div>
+          </div>
+
+          <a href="#input-pasien" class="tombol tombol-biru">Input Pasien Berikutnya</a>
+          <a href="#daftar-pasien" class="tombol tombol-sekunder">Lihat Daftar Pasien</a>
+        </div>
+
+        <nav class="bilah-bawah" aria-label="Menu perawat">
+          <a href="#input-pasien" class="tab tab-aktif">
+            <span class="ikon-tab">+</span>
+            <span class="teks-tab">Input Data</span>
+          </a>
+          <a href="#daftar-pasien" class="tab">
+            <span class="ikon-tab">☰</span>
+            <span class="teks-tab">Daftar Pasien</span>
+          </a>
+          <a href="index.html" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="layar" id="daftar-pasien">
+        <div class="isi-layar">
+          <div>
+            <h2 class="judul">Daftar Pasien Ditangani</h2>
+            <p class="subjudul">Data korban yang ditangani di mobil ambulans hari ini</p>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">Ahmad Hidayat (58 thn)</div>
+                <div class="label-info">Jl. Melati No. 14 · Sesak Napas</div>
+              </div>
+              <span class="lencana lencana-hijau">IGD</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Keluarga: 0812-3456-7890</span>
+              <span class="label-info">RSUD Harapan Kita</span>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">Lestari Putri (34 thn)</div>
+                <div class="label-info">Jl. Anggrek Blok C · Kecelakaan</div>
+              </div>
+              <span class="lencana lencana-hijau">Selesai</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Keluarga: 0813-7788-9900</span>
+              <span class="label-info">RS Pelni</span>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">Bambang S. (63 thn)</div>
+                <div class="label-info">Jl. Kemanggisan · Nyeri Dada</div>
+              </div>
+              <span class="lencana lencana-hijau">Selesai</span>
+            </div>
+            <div class="baris-info">
+              <span class="label-info">Keluarga: 0815-2233-4455</span>
+              <span class="label-info">RS Sumber Waras</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bilah-bawah" aria-label="Menu perawat">
+          <a href="#input-pasien" class="tab">
+            <span class="ikon-tab">+</span>
+            <span class="teks-tab">Input Data</span>
+          </a>
+          <a href="#daftar-pasien" class="tab tab-aktif">
+            <span class="ikon-tab">☰</span>
+            <span class="teks-tab">Daftar Pasien</span>
+          </a>
+          <a href="index.html" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="layar layar-awal" id="input-pasien">
+        <div class="isi-layar">
+          <div>
+            <h1 class="judul">Input Data Pasien</h1>
+            <p class="subjudul">Diisi oleh perawat yang menangani korban di kabin belakang mobil ambulans</p>
+          </div>
+
+          <div class="kartu kartu-lembut">
+            <div class="baris-info">
+              <div>
+                <div class="nilai-info">Penanganan Korban #SA-1042</div>
+                <div class="label-info">Dalam perjalanan menuju RSUD Harapan Kita</div>
+              </div>
+              <span class="lencana lencana-merah">Aktif</span>
+            </div>
+          </div>
+
+          <form action="#tersimpan" class="form-kolom">
+            <div class="kartu">
+              <div class="bidang">
+                <label class="label-input" for="perawat-nama">Nama Lengkap Korban / Pasien</label>
+                <input id="perawat-nama" class="input" type="text" placeholder="Contoh: Ahmad Hidayat" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="perawat-usia">Usia (Tahun)</label>
+                <input id="perawat-usia" class="input" type="number" placeholder="Contoh: 58" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="perawat-rumah">Alamat Rumah</label>
+                <input id="perawat-rumah" class="input" type="text" placeholder="Contoh: Jl. Melati No. 14, Jakarta Barat" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="perawat-keluarga">Nomor Keluarga Terdekat</label>
+                <input id="perawat-keluarga" class="input" type="tel" placeholder="Contoh: 0812-3456-7890" required>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="perawat-sakit">Jenis Sakit</label>
+                <input id="perawat-sakit" class="input" type="text" placeholder="Contoh: Sesak napas / Asma akut" required>
+              </div>
+              <div class="bidang">
+                <span class="label-input">Tindakan di Kabin Ambulans</span>
+                <div class="pilihan-grup">
+                  <input type="checkbox" id="tindakan-1" class="cek-pilihan" checked>
+                  <label for="tindakan-1" class="pilihan">Cek Kesadaran</label>
+                  <input type="checkbox" id="tindakan-2" class="cek-pilihan" checked>
+                  <label for="tindakan-2" class="pilihan">Pasang Oksigen</label>
+                  <input type="checkbox" id="tindakan-3" class="cek-pilihan">
+                  <label for="tindakan-3" class="pilihan">Cek Tanda Vital</label>
+                  <input type="checkbox" id="tindakan-4" class="cek-pilihan">
+                  <label for="tindakan-4" class="pilihan">Stabilisasi Luka</label>
+                </div>
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="perawat-rs">Rumah Sakit Tujuan</label>
+                <select id="perawat-rs" class="input">
+                  <option>RSUD Harapan Kita</option>
+                  <option>RS Pelni</option>
+                  <option>RS Sumber Waras</option>
+                  <option>RS Siloam Kebon Jeruk</option>
+                  <option>RSCM Jakarta</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="tombol tombol-biru">Simpan Data Pasien</button>
+          </form>
+        </div>
+
+        <nav class="bilah-bawah" aria-label="Menu perawat">
+          <a href="#input-pasien" class="tab tab-aktif">
+            <span class="ikon-tab">+</span>
+            <span class="teks-tab">Input Data</span>
+          </a>
+          <a href="#daftar-pasien" class="tab">
+            <span class="ikon-tab">☰</span>
+            <span class="teks-tab">Daftar Pasien</span>
+          </a>
+          <a href="index.html" class="tab">
+            <span class="ikon-tab">⌂</span>
+            <span class="teks-tab">Beranda</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

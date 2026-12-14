@@ -365,6 +365,45 @@ img {
   color: var(--biru);
 }
 
+.cek-pilihan:disabled + .pilihan {
+  opacity: 0.55;
+  background: #eeeef2;
+  color: var(--teks-redup);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.cek-kenal {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#kenal-ya:checked ~ .pilihan-grup .pilihan-kenal-ya,
+#kenal-tidak:checked ~ .pilihan-grup .pilihan-kenal-tidak {
+  border-color: var(--biru);
+  background: var(--biru-lembut);
+  color: var(--biru);
+}
+
+.kotak-kenal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kotak-tidak-kenal {
+  display: none;
+}
+
+#kenal-tidak:checked ~ .kotak-kenal {
+  display: none;
+}
+
+#kenal-tidak:checked ~ .kotak-tidak-kenal {
+  display: block;
+}
+
 .bintang-grup {
   display: flex;
   flex-direction: row-reverse;
@@ -416,6 +455,69 @@ img {
   align-self: flex-end;
 }
 
+.dokumen-lipat {
+  background: var(--permukaan-lembut);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-kecil);
+  overflow: hidden;
+}
+
+.kepala-dokumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.kepala-dokumen::-webkit-details-marker {
+  display: none;
+}
+
+.judul-dokumen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.judul-dokumen .nilai-info,
+.judul-dokumen .label-info {
+  display: block;
+}
+
+.ikon-dokumen {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--biru-lembut);
+  color: var(--biru);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.isi-dokumen {
+  padding: 12px 14px;
+  border-top: 1px solid var(--garis);
+  background: var(--permukaan);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.form-kolom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .tombol {
   display: inline-flex;
   align-items: center;
@@ -424,6 +526,7 @@ img {
   min-height: 46px;
   padding: 11px 16px;
   border-radius: var(--radius-kecil);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   text-align: center;

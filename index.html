@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Ambulance — Layanan Darurat</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <div class="wadah-aplikasi">
     <header class="kepala-aplikasi">
@@ -40,7 +42,8 @@
             </div>
             <div class="bidang">
               <label class="label-input" for="lokasi-pelapor">Lokasi Kejadian</label>
-              <input id="lokasi-pelapor" class="input" type="text" value="Jl. Melati No. 14, Jakarta Barat" placeholder="Alamat lengkap">
+              <input id="lokasi-pelapor" class="input" type="text" value="Jl. Melati No. 14, Jakarta Barat"
+                placeholder="Alamat lengkap">
             </div>
             <div class="bidang">
               <span class="label-input">Kondisi Pasien</span>
@@ -54,6 +57,16 @@
                 <input type="radio" id="kondisi-4" name="kondisi-awal" class="cek-pilihan">
                 <label for="kondisi-4" class="pilihan">Pingsan</label>
               </div>
+            </div>
+            <div class="bidang">
+              <label class="label-input" for="pilih-rs-awal">Request Rumah Sakit Tujuan</label>
+              <select id="pilih-rs-awal" class="input">
+                <option>RSUD Harapan Kita (3,4 km)</option>
+                <option>RS Pelni (4,1 km)</option>
+                <option>RS Sumber Waras (4,8 km)</option>
+                <option>RS Siloam Kebon Jeruk (5,2 km)</option>
+                <option>RSCM Jakarta (6,5 km)</option>
+              </select>
             </div>
           </div>
 
@@ -115,11 +128,25 @@
           <img src="assets/img/videocall-operator.svg" alt="Video call bersama Operator PSC 119" class="gambar-utama">
 
           <div class="kartu">
-            <div class="obrolan">
-              <div class="pesan pesan-operator">Halo Ibu Siti, saya Rina dari PSC 119. Apakah pasien masih sadar?</div>
-              <div class="pesan pesan-pengguna">Masih sadar, tetapi napasnya terlihat sesak.</div>
-              <div class="pesan pesan-operator">Baik, longgarkan pakaiannya. Kami segera kirim ambulans terdekat.</div>
-            </div>
+            <details class="dokumen-lipat">
+              <summary class="kepala-dokumen">
+                <span class="judul-dokumen">
+                  <span class="ikon-dokumen">📄</span>
+                  <span>
+                    <span class="nilai-info">Dokumen Chat Operator · #SA-1042</span>
+                    <span class="label-info">Klik untuk melihat catatan & instruksi ▾</span>
+                  </span>
+                </span>
+                <span class="lencana lencana-biru">Catatan</span>
+              </summary>
+              <div class="isi-dokumen">
+                <div class="obrolan">
+                  <div class="pesan pesan-operator">Halo Ibu Siti, saya Rina dari PSC 119. Apakah pasien masih sadar?</div>
+                  <div class="pesan pesan-pengguna">Masih sadar, tetapi napasnya terlihat sesak.</div>
+                  <div class="pesan pesan-operator">Baik, longgarkan pakaiannya. Kami segera kirim ambulans terdekat ke RSUD Harapan Kita.</div>
+                </div>
+              </div>
+            </details>
           </div>
 
           <a href="#cari" class="tombol tombol-merah">Cari Ambulans Terdekat</a>
@@ -250,29 +277,63 @@
 
           <div class="kartu">
             <div class="bidang">
-              <label class="label-input" for="nama-pasien">Nama Lengkap Pasien</label>
-              <input id="nama-pasien" class="input" type="text" value="Ahmad Hidayat" placeholder="Nama pasien">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="usia-pasien">Usia Pasien (Tahun)</label>
-              <input id="usia-pasien" class="input" type="number" value="58" placeholder="Usia">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="rs-tujuan">Rumah Sakit Tujuan</label>
-              <input id="rs-tujuan" class="input" type="text" value="RSUD Harapan Kita">
-            </div>
-            <div class="bidang">
-              <span class="label-input">Riwayat Medis Singkat</span>
+              <span class="label-input">Apakah Anda Mengenal Pasien?</span>
+              <input type="radio" id="kenal-ya" name="status-kenal" class="cek-kenal" checked>
+              <input type="radio" id="kenal-tidak" name="status-kenal" class="cek-kenal">
               <div class="pilihan-grup">
-                <input type="checkbox" id="riw-1" class="cek-pilihan" checked>
-                <label for="riw-1" class="pilihan">Asma / Paru</label>
-                <input type="checkbox" id="riw-2" class="cek-pilihan">
-                <label for="riw-2" class="pilihan">Jantung</label>
-                <input type="checkbox" id="riw-3" class="cek-pilihan">
-                <label for="riw-3" class="pilihan">Diabetes</label>
-                <input type="checkbox" id="riw-4" class="cek-pilihan">
-                <label for="riw-4" class="pilihan">Tidak Ada</label>
+                <label for="kenal-ya" class="pilihan pilihan-kenal-ya">Ya, Kenal Pasien</label>
+                <label for="kenal-tidak" class="pilihan pilihan-kenal-tidak">Tidak Kenal</label>
               </div>
+
+              <div class="kotak-kenal">
+                <div class="bidang">
+                  <label class="label-input" for="nama-pasien">Nama Lengkap Pasien</label>
+                  <input id="nama-pasien" class="input" type="text" value="Ahmad Hidayat" placeholder="Nama pasien">
+                </div>
+                <div class="bidang">
+                  <label class="label-input" for="usia-pasien">Usia Pasien (Tahun)</label>
+                  <input id="usia-pasien" class="input" type="number" value="58" placeholder="Usia">
+                </div>
+                <div class="bidang">
+                  <label class="label-input" for="rumah-pasien">Alamat Rumah Pasien</label>
+                  <input id="rumah-pasien" class="input" type="text" value="Jl. Melati No. 14, Jakarta Barat" placeholder="Alamat rumah">
+                </div>
+                <div class="bidang">
+                  <label class="label-input" for="keluarga-pasien">Nomor Keluarga Terdekat</label>
+                  <input id="keluarga-pasien" class="input" type="tel" value="0812-3456-7890" placeholder="08xx-xxxx-xxxx">
+                </div>
+                <div class="bidang">
+                  <span class="label-input">Riwayat Medis Singkat</span>
+                  <div class="pilihan-grup">
+                    <input type="checkbox" id="riw-1" class="cek-pilihan" checked>
+                    <label for="riw-1" class="pilihan">Asma / Paru</label>
+                    <input type="checkbox" id="riw-2" class="cek-pilihan">
+                    <label for="riw-2" class="pilihan">Jantung</label>
+                    <input type="checkbox" id="riw-3" class="cek-pilihan">
+                    <label for="riw-3" class="pilihan">Diabetes</label>
+                    <input type="checkbox" id="riw-4" class="cek-pilihan">
+                    <label for="riw-4" class="pilihan">Tidak Ada</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kotak-tidak-kenal">
+                <div class="kartu kartu-lembut">
+                  <div class="nilai-info">Input Data Pasien Dinonaktifkan</div>
+                  <p class="label-info">Karena Anda tidak mengenal pasien, data identitas akan diisi oleh perawat yang menangani korban di belakang mobil ambulans. Anda tetap dapat memilih rumah sakit tujuan di bawah.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bidang">
+              <label class="label-input" for="rs-tujuan">Request Rumah Sakit Tujuan</label>
+              <select id="rs-tujuan" class="input">
+                <option>RSUD Harapan Kita (3,4 km)</option>
+                <option>RS Pelni (4,1 km)</option>
+                <option>RS Sumber Waras (4,8 km)</option>
+                <option>RS Siloam Kebon Jeruk (5,2 km)</option>
+                <option>RSCM Jakarta (6,5 km)</option>
+              </select>
             </div>
           </div>
 
@@ -310,7 +371,8 @@
           <div class="kartu">
             <div class="bidang">
               <label class="label-input" for="ulasan">Catatan Tambahan (Opsional)</label>
-              <textarea id="ulasan" class="area-teks" placeholder="Tulis pesan untuk pengemudi dan tim medis...">Ambulans datang sangat cepat dan petugas sangat ramah.</textarea>
+              <textarea id="ulasan" class="area-teks"
+                placeholder="Tulis pesan untuk pengemudi dan tim medis...">Ambulans datang sangat cepat dan petugas sangat ramah.</textarea>
             </div>
           </div>
 
@@ -382,11 +444,6 @@
               <span class="lencana lencana-merah">PSC 119</span>
             </div>
           </div>
-
-          <div class="tautan-baris">
-            <a href="driver.html" class="tautan-kecil">Mode Driver</a>
-            <a href="backoffice-login.html" class="tautan-kecil">Dasbor Operator</a>
-          </div>
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu utama">
@@ -407,4 +464,5 @@
     </main>
   </div>
 </body>
+
 </html>
