@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Pasien Masuk IGD</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <input type="checkbox" id="buka-menu" class="cek-tersembunyi">
+
+  <div class="tata-dasbor">
+    <label for="buka-menu" class="latar-samping" aria-label="Tutup menu"></label>
+
+    <aside class="bilah-samping">
+      <div class="kepala-samping">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <div>
+          <div class="nama-merek">RSUD Harapan Kita</div>
+          <div class="sub-merek">Backoffice IGD</div>
+        </div>
+      </div>
+
+      <nav class="menu-samping" aria-label="Navigasi rumah sakit">
+        <a href="rs-dasbor.html" class="tautan-menu">Ringkasan IGD</a>
+        <a href="rs-kedatangan.html" class="tautan-menu tautan-aktif">Pasien Masuk</a>
+        <a href="rs-ruangan.html" class="tautan-menu">Ruang & Bed IGD</a>
+        <a href="rs-riwayat.html" class="tautan-menu">Riwayat Rujukan</a>
+      </nav>
+
+      <div class="bawah-samping">
+        <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
+        <a href="perawat.html" class="tautan-menu">Aplikasi Perawat</a>
+        <a href="backoffice-login.html" class="tautan-menu">Backoffice PSC 119</a>
+        <a href="rs-login.html" class="tautan-menu">Keluar</a>
+      </div>
+    </aside>
+
+    <div class="area-dasbor">
+      <header class="kepala-dasbor">
+        <div class="kiri-dasbor">
+          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
+          <h1 class="judul-dasbor">Pasien Masuk IGD</h1>
+        </div>
+        <span class="status-sistem">● IGD Siap Menerima</span>
+      </header>
+
+      <main class="konten-dasbor">
+        <div class="kartu">
+          <div class="kepala-layar">
+            <div>
+              <h2 class="judul">Daftar Kedatangan Ambulans</h2>
+              <p class="subjudul">Rujukan yang sedang menuju atau baru tiba di IGD</p>
+            </div>
+            <a href="rs-dasbor.html" class="tombol-kembali">Ringkasan</a>
+          </div>
+
+          <div class="tabel-bungkus">
+            <table class="tabel">
+              <thead>
+                <tr>
+                  <th>ID Tugas</th>
+                  <th>Nama Pasien</th>
+                  <th>Jenis Sakit</th>
+                  <th>Unit</th>
+                  <th>Estimasi Tiba</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#SA-1042</td>
+                  <td>Ahmad Hidayat (58 thn)</td>
+                  <td>Sesak Napas / Asma</td>
+                  <td>AMB-04</td>
+                  <td>5 Menit</td>
+                  <td><span class="lencana lencana-merah">Menuju IGD</span></td>
+                </tr>
+                <tr>
+                  <td>#SA-1041</td>
+                  <td>Data diisi Perawat</td>
+                  <td>Kecelakaan Lalu Lintas</td>
+                  <td>AMB-11</td>
+                  <td>8 Menit</td>
+                  <td><span class="lencana lencana-oranye">Menuju IGD</span></td>
+                </tr>
+                <tr>
+                  <td>#SA-1039</td>
+                  <td>Lestari Putri (34 thn)</td>
+                  <td>Cedera Tangan</td>
+                  <td>AMB-01</td>
+                  <td>Sudah Tiba</td>
+                  <td><span class="lencana lencana-hijau">Ditangani IGD</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="kartu">
+          <div>
+            <h2 class="judul">Dokumen Data Pasien dari Perawat</h2>
+            <p class="subjudul">Klik dokumen untuk melihat identitas dan kondisi korban</p>
+          </div>
+
+          <details class="dokumen-lipat">
+            <summary class="kepala-dokumen">
+              <span class="judul-dokumen">
+                <span class="ikon-dokumen">📄</span>
+                <span>
+                  <span class="nilai-info">Dokumen Pasien #SA-1042 · Ahmad Hidayat</span>
+                  <span class="label-info">Diisi Ns. Dewi Lestari (AMB-04) · Klik detail ▾</span>
+                </span>
+              </span>
+              <span class="lencana lencana-merah">Triase Merah</span>
+            </summary>
+            <div class="isi-dokumen">
+              <div class="baris-info">
+                <span class="label-info">Nama & Usia</span>
+                <span class="nilai-info">Ahmad Hidayat · 58 Tahun</span>
+              </div>
+              <div class="baris-info">
+                <span class="label-info">Alamat Rumah</span>
+                <span class="nilai-info">Jl. Melati No. 14, Jakarta Barat</span>
+              </div>
+              <div class="baris-info">
+                <span class="label-info">Nomor Keluarga Terdekat</span>
+                <span class="nilai-info">0812-3456-7890</span>
+              </div>
+              <div class="baris-info">
+                <span class="label-info">Jenis Sakit & Tindakan</span>
+                <span class="nilai-info">Sesak Napas · Pasang Oksigen</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="dokumen-lipat">
+            <summary class="kepala-dokumen">
+              <span class="judul-dokumen">
+                <span class="ikon-dokumen">📄</span>
+                <span>
+                  <span class="nilai-info">Dokumen Pasien #SA-1041 · Korban Tidak Dikenal</span>
+                  <span class="label-info">Diisi Perawat AMB-11 · Klik detail ▾</span>
+                </span>
+              </span>
+              <span class="lencana lencana-oranye">Triase Kuning</span>
+            </summary>
+            <div class="isi-dokumen">
+              <div class="baris-info">
+                <span class="label-info">Keterangan Pelapor</span>
+                <span class="nilai-info">Pelapor tidak mengenal korban (Request ke RSUD)</span>
+              </div>
+              <div class="baris-info">
+                <span class="label-info">Jenis Sakit & Tindakan</span>
+                <span class="nilai-info">Luka di kaki · Stabilisasi Luka & Cek Vital</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

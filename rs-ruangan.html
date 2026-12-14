@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Ambulance — Ruang & Bed IGD</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <input type="checkbox" id="buka-menu" class="cek-tersembunyi">
+
+  <div class="tata-dasbor">
+    <label for="buka-menu" class="latar-samping" aria-label="Tutup menu"></label>
+
+    <aside class="bilah-samping">
+      <div class="kepala-samping">
+        <img src="assets/img/logo-ambulans.svg" alt="Logo Smart Ambulance" class="logo-kecil">
+        <div>
+          <div class="nama-merek">RSUD Harapan Kita</div>
+          <div class="sub-merek">Backoffice IGD</div>
+        </div>
+      </div>
+
+      <nav class="menu-samping" aria-label="Navigasi rumah sakit">
+        <a href="rs-dasbor.html" class="tautan-menu">Ringkasan IGD</a>
+        <a href="rs-kedatangan.html" class="tautan-menu">Pasien Masuk</a>
+        <a href="rs-ruangan.html" class="tautan-menu tautan-aktif">Ruang & Bed IGD</a>
+        <a href="rs-riwayat.html" class="tautan-menu">Riwayat Rujukan</a>
+      </nav>
+
+      <div class="bawah-samping">
+        <a href="index.html" class="tautan-menu">Aplikasi Pasien</a>
+        <a href="perawat.html" class="tautan-menu">Aplikasi Perawat</a>
+        <a href="backoffice-login.html" class="tautan-menu">Backoffice PSC 119</a>
+        <a href="rs-login.html" class="tautan-menu">Keluar</a>
+      </div>
+    </aside>
+
+    <div class="area-dasbor">
+      <header class="kepala-dasbor">
+        <div class="kiri-dasbor">
+          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
+          <h1 class="judul-dasbor">Ruang & Bed IGD</h1>
+        </div>
+        <span class="status-sistem">● IGD Siap Menerima</span>
+      </header>
+
+      <main class="konten-dasbor">
+        <div class="kepala-layar">
+          <div>
+            <h2 class="judul">Ketersediaan Tempat Tidur IGD</h2>
+            <p class="subjudul">Pantauan kapasitas ruang penanganan darurat</p>
+          </div>
+          <a href="rs-dasbor.html" class="tombol-kembali">Ringkasan</a>
+        </div>
+
+        <div class="grid-armada">
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="nilai-info">Triase Merah</span>
+              <span class="lencana lencana-hijau">Tersedia</span>
+            </div>
+            <div class="label-info">Kosong: 2 dari 4 Bed</div>
+            <div class="label-info">Tim: dr. Hendra & 2 Perawat</div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="nilai-info">Triase Kuning</span>
+              <span class="lencana lencana-hijau">Tersedia</span>
+            </div>
+            <div class="label-info">Kosong: 3 dari 6 Bed</div>
+            <div class="label-info">Tim: dr. Sari & 2 Perawat</div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="nilai-info">Ruang Resusitasi</span>
+              <span class="lencana lencana-biru">Siap Pakai</span>
+            </div>
+            <div class="label-info">Kosong: 1 dari 2 Bed</div>
+            <div class="label-info">Alat: Ventilator & Monitor Lengkap</div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-info">
+              <span class="nilai-info">Ruang Observasi</span>
+              <span class="lencana lencana-oranye">Hampir Penuh</span>
+            </div>
+            <div class="label-info">Kosong: 1 dari 8 Bed</div>
+            <div class="label-info">Pasien dalam pemantauan</div>
+          </div>
+        </div>
+
+        <div class="kartu">
+          <div>
+            <h2 class="judul">Perbarui Status Penerimaan IGD</h2>
+            <p class="subjudul">Informasi ini tampil ke operator PSC 119 dan ambulans</p>
+          </div>
+
+          <div class="bidang">
+            <span class="label-input">Status Kesiapan IGD Saat Ini</span>
+            <div class="pilihan-grup">
+              <input type="radio" id="igd-siap" name="status-igd" class="cek-pilihan" checked>
+              <label for="igd-siap" class="pilihan">Siap Menerima Rujukan</label>
+              <input type="radio" id="igd-penuh" name="status-igd" class="cek-pilihan">
+              <label for="igd-penuh" class="pilihan">IGD Penuh Sementara</label>
+            </div>
+          </div>
+
+          <div class="dua-kolom">
+            <a href="rs-dasbor.html" class="tombol tombol-sekunder">Batal</a>
+            <a href="rs-dasbor.html" class="tombol tombol-biru">Simpan Status</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
