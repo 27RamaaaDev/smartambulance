@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMBARA — Kelola Laporan</title>
+  <title>AMBARA — Kelola Tugas Laporan</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -41,7 +41,7 @@
       <header class="kepala-dasbor">
         <div class="kiri-dasbor">
           <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
-          <h1 class="judul-dasbor">Kelola Laporan</h1>
+          <h1 class="judul-dasbor">Kelola Penugasan Laporan</h1>
         </div>
         <span class="status-sistem">● Sistem Aktif</span>
       </header>
@@ -50,14 +50,31 @@
         <div class="kartu">
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Kelola Laporan #AMB-1042</h2>
-              <p class="subjudul">Siti Rahma · Jl. Buah Batu No. 14 · Sesak Napas</p>
+              <h2 class="judul">Laporan #AMB-1042 · Siti Rahma</h2>
+              <p class="subjudul">Jl. Buah Batu No. 14 · Sesak Napas · 0812-3456-7890</p>
             </div>
-            <a href="backoffice-panggilan.html" class="tombol-kembali">Kembali</a>
+            <div class="aksi-baris">
+              <a href="backoffice-panggilan.html#telepon-1042" class="tombol tombol-kecil tombol-hijau">☎ Telepon Pelapor</a>
+              <a href="backoffice-panggilan.html" class="tombol-kembali">Kembali</a>
+            </div>
           </div>
 
           <div class="bidang">
-            <span class="label-input">Pilih Unit Ambulans (Unit Bertugas Terkunci Otomatis)</span>
+            <span class="label-input">1. Verifikasi & Prioritas Darurat</span>
+            <div class="pilihan-grup">
+              <input type="radio" id="prio-merah" name="prioritas-laporan" class="cek-pilihan" checked>
+              <label for="prio-merah" class="pilihan">Merah · Gawat Darurat</label>
+              <input type="radio" id="prio-kuning" name="prioritas-laporan" class="cek-pilihan">
+              <label for="prio-kuning" class="pilihan">Kuning · Mendesak</label>
+              <input type="radio" id="prio-hijau" name="prioritas-laporan" class="cek-pilihan">
+              <label for="prio-hijau" class="pilihan">Hijau · Stabil</label>
+              <input type="radio" id="prio-batal" name="prioritas-laporan" class="cek-pilihan">
+              <label for="prio-batal" class="pilihan">Laporan Tidak Valid</label>
+            </div>
+          </div>
+
+          <div class="bidang">
+            <span class="label-input">2. Tugaskan Unit Ambulans Siaga (Unit Bertugas Terkunci)</span>
             <div class="pilihan-grup">
               <input type="radio" id="unit-04" name="pilih-unit" class="cek-pilihan" disabled>
               <label for="unit-04" class="pilihan">AMB-04 (Sedang Bertugas)</label>
@@ -72,7 +89,18 @@
           </div>
 
           <div class="bidang">
-            <span class="label-input">Ubah Status Panggilan</span>
+            <label class="label-input" for="rs-rujukan-admin">3. Rumah Sakit Rujukan IGD</label>
+            <select id="rs-rujukan-admin" class="input">
+              <option>RSUP Dr. Hasan Sadikin (RSHS) · Request Pelapor</option>
+              <option>RS Al-Islam Bandung</option>
+              <option>RS Immanuel Bandung</option>
+              <option>RS Santosa Bandung</option>
+              <option>RSUD Bandung Kiwari</option>
+            </select>
+          </div>
+
+          <div class="bidang">
+            <span class="label-input">Status Penanganan Saat Ini</span>
             <div class="pilihan-grup">
               <input type="radio" id="st-1" name="status-panggilan" class="cek-pilihan" checked>
               <label for="st-1" class="pilihan">Menuju Lokasi</label>
@@ -81,13 +109,18 @@
               <input type="radio" id="st-3" name="status-panggilan" class="cek-pilihan">
               <label for="st-3" class="pilihan">Menuju RS</label>
               <input type="radio" id="st-4" name="status-panggilan" class="cek-pilihan">
-              <label for="st-4" class="pilihan">Selesai</label>
+              <label for="st-4" class="pilihan">Selesai di IGD</label>
             </div>
+          </div>
+
+          <div class="bidang">
+            <label class="label-input" for="catatan-admin">Catatan Aksi untuk Supir & IGD RS</label>
+            <textarea id="catatan-admin" class="area-teks" placeholder="Tulis arahan rute, kondisi korban, atau persiapan ruang IGD...">Pasien sadar tetapi sesak napas. Siapkan oksigen dan ruang Triase Merah di RSHS.</textarea>
           </div>
 
           <div class="dua-kolom">
             <a href="backoffice-panggilan.html" class="tombol tombol-sekunder">Batal</a>
-            <a href="backoffice-panggilan.html" class="tombol tombol-biru">Simpan Perubahan</a>
+            <a href="backoffice-panggilan.html" class="tombol tombol-biru">Simpan & Kirim Penugasan</a>
           </div>
         </div>
       </main>

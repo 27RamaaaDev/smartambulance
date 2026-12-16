@@ -806,6 +806,68 @@ img {
   border-radius: 18px;
 }
 
+.aksi-baris {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jendela-telepon {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+
+.jendela-telepon:target {
+  display: flex;
+}
+
+.kotak-telepon {
+  width: 100%;
+  max-width: 380px;
+  background-color: #1c1c1e;
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.kotak-telepon .subjudul,
+.kotak-telepon .label-info {
+  color: #d1d1d6;
+}
+
+.kotak-telepon .pilihan {
+  background-color: #2c2c2e;
+  border-color: #3a3a3c;
+  color: #ffffff;
+}
+
+.kotak-telepon .cek-pilihan:checked + .pilihan {
+  background-color: #007aff;
+  border-color: #007aff;
+  color: #ffffff;
+}
+
+.kartu-gelap {
+  background-color: #2c2c2e;
+  border: 1px solid #3a3a3c;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 @media (min-width: 600px) and (max-width: 1024px) {
   body {
     padding: 18px 0;

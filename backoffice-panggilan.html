@@ -46,14 +46,21 @@
         <span class="status-sistem">● Sistem Aktif</span>
       </header>
 
-      <main class="konten-dasbor">
+      <main class="konten-dasbor" id="tutup">
         <div class="kartu">
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Daftar Laporan Darurat</h2>
-              <p class="subjudul">Pantau dan kelola panggilan masuk Bandung Raya</p>
+              <h2 class="judul">Alur Aksi Operator</h2>
+              <p class="subjudul">1. Telepon Pelapor untuk verifikasi → 2. Tugaskan Unit Siaga & prioritas → 3. Pantau hingga IGD RS</p>
             </div>
             <a href="backoffice.html" class="tombol-kembali">Ringkasan</a>
+          </div>
+        </div>
+
+        <div class="kartu">
+          <div>
+            <h2 class="judul">Daftar Laporan Darurat</h2>
+            <p class="subjudul">Hubungi pelapor melalui tombol Telepon atau atur penugasan di tombol Kelola Tugas</p>
           </div>
 
           <div class="tabel-bungkus">
@@ -77,7 +84,12 @@
                   <td>Sesak Napas</td>
                   <td>AMB-04</td>
                   <td><span class="lencana lencana-merah">Menuju Lokasi</span></td>
-                  <td><a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
+                  <td>
+                    <div class="aksi-baris">
+                      <a href="#telepon-1042" class="tombol tombol-kecil tombol-hijau">☎ Telepon</a>
+                      <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola Tugas</a>
+                    </div>
+                  </td>
                 </tr>
                 <tr>
                   <td>#AMB-1041</td>
@@ -86,7 +98,12 @@
                   <td>Kecelakaan</td>
                   <td>AMB-11</td>
                   <td><span class="lencana lencana-oranye">Menuju RS</span></td>
-                  <td><a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
+                  <td>
+                    <div class="aksi-baris">
+                      <a href="#telepon-1041" class="tombol tombol-kecil tombol-hijau">☎ Telepon</a>
+                      <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola Tugas</a>
+                    </div>
+                  </td>
                 </tr>
                 <tr>
                   <td>#AMB-1040</td>
@@ -95,7 +112,12 @@
                   <td>Nyeri Dada</td>
                   <td>Belum ditugaskan</td>
                   <td><span class="lencana lencana-biru">Menunggu Unit</span></td>
-                  <td><a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola</a></td>
+                  <td>
+                    <div class="aksi-baris">
+                      <a href="#telepon-1040" class="tombol tombol-kecil tombol-hijau">☎ Telepon</a>
+                      <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Tugaskan Unit</a>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -202,6 +224,75 @@
           </details>
         </div>
       </main>
+    </div>
+  </div>
+
+  <div class="jendela-telepon" id="telepon-1042">
+    <div class="kotak-telepon">
+      <span class="lencana lencana-hijau">● Tersambung · 00:18</span>
+      <div class="ikon-bulat ikon-hijau">☎</div>
+      <div>
+        <h2 class="judul">Siti Rahma</h2>
+        <p class="subjudul">0812-3456-7890 · #AMB-1042</p>
+      </div>
+      <div class="kartu-gelap">
+        <div class="label-info">Lokasi: Jl. Buah Batu No. 14 · Sesak Napas</div>
+        <div class="nilai-info">Pelapor: "Ibu saya masih sadar, sedang menunggu ambulans datang."</div>
+      </div>
+      <div class="pilihan-grup">
+        <input type="checkbox" id="mic-1042" class="cek-pilihan" checked>
+        <label for="mic-1042" class="pilihan">Mikrofon Aktif</label>
+        <input type="checkbox" id="spk-1042" class="cek-pilihan">
+        <label for="spk-1042" class="pilihan">Speaker</label>
+      </div>
+      <a href="backoffice-kelola.html" class="tombol tombol-biru">Kelola Penugasan</a>
+      <a href="#tutup" class="tombol tombol-merah">Tutup Telepon</a>
+    </div>
+  </div>
+
+  <div class="jendela-telepon" id="telepon-1041">
+    <div class="kotak-telepon">
+      <span class="lencana lencana-hijau">● Tersambung · 00:12</span>
+      <div class="ikon-bulat ikon-hijau">☎</div>
+      <div>
+        <h2 class="judul">Hendra Wijaya</h2>
+        <p class="subjudul">0813-4455-6677 · #AMB-1041</p>
+      </div>
+      <div class="kartu-gelap">
+        <div class="label-info">Lokasi: Jl. Soekarno-Hatta No. 88 · Kecelakaan</div>
+        <div class="nilai-info">Pelapor: "Korban sudah masuk ambulans AMB-11 menuju RS Al-Islam."</div>
+      </div>
+      <div class="pilihan-grup">
+        <input type="checkbox" id="mic-1041" class="cek-pilihan" checked>
+        <label for="mic-1041" class="pilihan">Mikrofon Aktif</label>
+        <input type="checkbox" id="spk-1041" class="cek-pilihan">
+        <label for="spk-1041" class="pilihan">Speaker</label>
+      </div>
+      <a href="backoffice-kelola.html" class="tombol tombol-biru">Kelola Penugasan</a>
+      <a href="#tutup" class="tombol tombol-merah">Tutup Telepon</a>
+    </div>
+  </div>
+
+  <div class="jendela-telepon" id="telepon-1040">
+    <div class="kotak-telepon">
+      <span class="lencana lencana-hijau">● Tersambung · 00:09</span>
+      <div class="ikon-bulat ikon-hijau">☎</div>
+      <div>
+        <h2 class="judul">Rina Marlina</h2>
+        <p class="subjudul">0815-7788-9911 · #AMB-1040</p>
+      </div>
+      <div class="kartu-gelap">
+        <div class="label-info">Lokasi: Jl. Cihampelas Blok C · Nyeri Dada</div>
+        <div class="nilai-info">Pelapor: "Pasien mengeluh nyeri dada sebelah kiri, mohon segera kirim unit."</div>
+      </div>
+      <div class="pilihan-grup">
+        <input type="checkbox" id="mic-1040" class="cek-pilihan" checked>
+        <label for="mic-1040" class="pilihan">Mikrofon Aktif</label>
+        <input type="checkbox" id="spk-1040" class="cek-pilihan">
+        <label for="spk-1040" class="pilihan">Speaker</label>
+      </div>
+      <a href="backoffice-kelola.html" class="tombol tombol-biru">Tugaskan Unit Sekarang</a>
+      <a href="#tutup" class="tombol tombol-merah">Tutup Telepon</a>
     </div>
   </div>
 </body>
