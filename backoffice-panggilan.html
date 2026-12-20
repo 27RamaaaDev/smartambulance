@@ -23,69 +23,39 @@
 
       <nav class="menu-samping" aria-label="Navigasi dasbor">
         <div class="label-menu">Menu Utama</div>
-        <a href="backoffice.html" class="tautan-menu">Ringkasan</a>
-        <a href="backoffice-panggilan.html" class="tautan-menu tautan-aktif">Panggilan Masuk</a>
-        <a href="backoffice-armada.html" class="tautan-menu">Armada Ambulans</a>
-        <a href="backoffice-riwayat.html" class="tautan-menu">Riwayat Layanan</a>
+        <a href="backoffice.html" class="tautan-menu">📊 Ringkasan</a>
+        <a href="backoffice-panggilan.html" class="tautan-menu tautan-aktif">📞 Panggilan Masuk</a>
+        <a href="backoffice-armada.html" class="tautan-menu">🚑 Armada Ambulans</a>
+        <a href="backoffice-riwayat.html" class="tautan-menu">🕒 Riwayat Layanan</a>
       </nav>
 
       <div class="bawah-samping">
         <div class="label-menu">Portal Lain</div>
-        <a href="index.html" class="tautan-menu">Aplikasi Warga</a>
-        <a href="driver.html" class="tautan-menu">Aplikasi Supir</a>
-        <a href="perawat.html" class="tautan-menu">Aplikasi Petugas Medis</a>
-        <a href="rs-login.html" class="tautan-menu">Backoffice Rumah Sakit</a>
-        <a href="backoffice-login.html" class="tautan-menu tautan-keluar">Keluar</a>
+        <a href="index.html" class="tautan-menu">👤 Aplikasi Warga</a>
+        <a href="driver.html" class="tautan-menu">🚑 Aplikasi Supir</a>
+        <a href="perawat.html" class="tautan-menu">🩺 Petugas Medis</a>
+        <a href="rs-login.html" class="tautan-menu">🏥 Backoffice RS</a>
+        <a href="backoffice-login.html" class="tautan-menu tautan-keluar">🚪 Keluar</a>
       </div>
     </aside>
 
     <div class="area-dasbor">
       <header class="kepala-dasbor">
         <div class="kiri-dasbor">
-          <label for="buka-menu" class="tombol-menu">Menu</label>
+          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
           <h1 class="judul-dasbor">Panggilan Masuk</h1>
         </div>
-        <span class="status-sistem"><span class="titik titik-hijau"></span>Sistem Aktif</span>
+        <span class="status-sistem">🟢 Sistem Aktif</span>
       </header>
 
-      <main class="konten-dasbor" id="tutup">
+      <main class="konten-dasbor">
         <div class="kartu">
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Alur Penanganan Operator</h2>
-              <p class="subjudul">Tiga langkah standar dalam menindaklanjuti setiap panggilan darurat</p>
+              <h2 class="judul">Daftar Laporan Darurat</h2>
+              <p class="subjudul">📞 Telepon pelapor · ⚙️ Kelola penugasan unit & RS</p>
             </div>
-            <a href="backoffice.html" class="tombol-kembali">Ringkasan</a>
-          </div>
-          <div class="alur-aksi">
-            <div class="langkah-aksi">
-              <span class="nomor-aksi">1</span>
-              <div>
-                <div class="nilai-info">Telepon Pelapor</div>
-                <div class="label-info">Verifikasi kondisi korban & patokan lokasi.</div>
-              </div>
-            </div>
-            <div class="langkah-aksi">
-              <span class="nomor-aksi">2</span>
-              <div>
-                <div class="nilai-info">Tugaskan Unit Siaga</div>
-                <div class="label-info">Pilih armada yang bebas tugas (anti tugas ganda).</div>
-              </div>
-            </div>
-            <div class="langkah-aksi">
-              <span class="nomor-aksi">3</span>
-              <div>
-                <div class="nilai-info">Koordinasi IGD RS</div>
-                <div class="label-info">Kirim rujukan dan pantau sampai serah terima.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="kartu">
-          <div>
-            <h2 class="judul">Daftar Laporan Darurat</h2>
-            <p class="subjudul">Gunakan tombol Telepon untuk simulasi hubungi pelapor atau Kelola Tugas untuk atur unit</p>
+            <a href="backoffice.html" class="tombol-ikon tombol-sekunder" title="Kembali ke Ringkasan" aria-label="Kembali">←</a>
           </div>
 
           <div class="tabel-bungkus">
@@ -111,8 +81,8 @@
                   <td><span class="lencana lencana-merah">Menuju Lokasi</span></td>
                   <td>
                     <div class="aksi-baris">
-                      <a href="#telepon-1042" class="tombol tombol-kecil tombol-hijau">Telepon</a>
-                      <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola Tugas</a>
+                      <a href="backoffice-telepon.html" class="tombol-ikon tombol-hijau" title="Telepon Pelapor" aria-label="Telepon Pelapor">📞</a>
+                      <a href="backoffice-kelola.html" class="tombol-ikon tombol-biru" title="Kelola Tugas" aria-label="Kelola Tugas">⚙️</a>
                     </div>
                   </td>
                 </tr>
@@ -125,8 +95,8 @@
                   <td><span class="lencana lencana-oranye">Menuju RS</span></td>
                   <td>
                     <div class="aksi-baris">
-                      <a href="#telepon-1041" class="tombol tombol-kecil tombol-hijau">Telepon</a>
-                      <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola Tugas</a>
+                      <a href="backoffice-telepon.html" class="tombol-ikon tombol-hijau" title="Telepon Pelapor" aria-label="Telepon Pelapor">📞</a>
+                      <a href="backoffice-kelola.html" class="tombol-ikon tombol-biru" title="Kelola Tugas" aria-label="Kelola Tugas">⚙️</a>
                     </div>
                   </td>
                 </tr>
@@ -135,12 +105,12 @@
                   <td>Rina Marlina</td>
                   <td>Jl. Cihampelas Blok C</td>
                   <td>Nyeri Dada</td>
-                  <td>Belum ditugaskan</td>
+                  <td>Belum ada</td>
                   <td><span class="lencana lencana-biru">Menunggu Unit</span></td>
                   <td>
                     <div class="aksi-baris">
-                      <a href="#telepon-1040" class="tombol tombol-kecil tombol-hijau">Telepon</a>
-                      <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Tugaskan Unit</a>
+                      <a href="backoffice-telepon.html" class="tombol-ikon tombol-hijau" title="Telepon Pelapor" aria-label="Telepon Pelapor">📞</a>
+                      <a href="backoffice-kelola.html" class="tombol-ikon tombol-biru" title="Tugaskan Unit" aria-label="Tugaskan Unit">⚙️</a>
                     </div>
                   </td>
                 </tr>
@@ -152,32 +122,28 @@
         <div class="kartu">
           <div>
             <h2 class="judul">Dokumen Chat & Keterangan</h2>
-            <p class="subjudul">Klik salah satu dokumen untuk membaca rincian laporan dan percakapan</p>
+            <p class="subjudul">Klik dokumen untuk membuka rincian laporan</p>
           </div>
 
           <details class="dokumen-lipat">
             <summary class="kepala-dokumen">
               <span class="judul-dokumen">
-                <span class="ikon-dokumen">DOC</span>
+                <span class="ikon-dokumen">📄</span>
                 <span>
-                  <span class="nilai-info">Laporan #AMB-1042 · Siti Rahma</span>
-                  <span class="label-info">Sesak Napas · Klik untuk membuka detail</span>
+                  <span class="nilai-info">#AMB-1042 · Siti Rahma</span>
+                  <span class="label-info">Sesak Napas · RSHS Bandung</span>
                 </span>
               </span>
               <span class="lencana lencana-merah">Menuju Lokasi</span>
             </summary>
             <div class="isi-dokumen">
               <div class="baris-info">
-                <span class="label-info">Pelapor & Lokasi</span>
-                <span class="nilai-info">Siti Rahma · Jl. Buah Batu No. 14</span>
+                <span class="label-info">📍 Lokasi & RS</span>
+                <span class="nilai-info">Jl. Buah Batu No. 14 · RSHS Bandung</span>
               </div>
               <div class="baris-info">
-                <span class="label-info">Request Rumah Sakit</span>
-                <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
-              </div>
-              <div class="baris-info">
-                <span class="label-info">Status Pasien</span>
-                <span class="nilai-info">Dikenal Pelapor · Unit AMB-04 (PMI)</span>
+                <span class="label-info">🚑 Unit & Pasien</span>
+                <span class="nilai-info">AMB-04 (PMI) · Dikenal Pelapor</span>
               </div>
               <div class="obrolan">
                 <div class="pesan pesan-operator">Operator Rina: Apakah pasien masih sadar?</div>
@@ -189,26 +155,22 @@
           <details class="dokumen-lipat">
             <summary class="kepala-dokumen">
               <span class="judul-dokumen">
-                <span class="ikon-dokumen">DOC</span>
+                <span class="ikon-dokumen">📄</span>
                 <span>
-                  <span class="nilai-info">Laporan #AMB-1041 · Hendra Wijaya</span>
-                  <span class="label-info">Kecelakaan · Klik untuk membuka detail</span>
+                  <span class="nilai-info">#AMB-1041 · Hendra Wijaya</span>
+                  <span class="label-info">Kecelakaan · RS Al-Islam Bandung</span>
                 </span>
               </span>
               <span class="lencana lencana-oranye">Menuju RS</span>
             </summary>
             <div class="isi-dokumen">
               <div class="baris-info">
-                <span class="label-info">Pelapor & Lokasi</span>
-                <span class="nilai-info">Hendra Wijaya · Jl. Soekarno-Hatta No. 88</span>
+                <span class="label-info">📍 Lokasi & RS</span>
+                <span class="nilai-info">Jl. Soekarno-Hatta No. 88 · RS Al-Islam</span>
               </div>
               <div class="baris-info">
-                <span class="label-info">Request Rumah Sakit</span>
-                <span class="nilai-info">RS Al-Islam Bandung</span>
-              </div>
-              <div class="baris-info">
-                <span class="label-info">Status Pasien</span>
-                <span class="nilai-info">Tidak Dikenal (Diisi Petugas Medis) · AMB-11</span>
+                <span class="label-info">🚑 Unit & Pasien</span>
+                <span class="nilai-info">AMB-11 · Tidak Dikenal (Diisi Perawat)</span>
               </div>
               <div class="obrolan">
                 <div class="pesan pesan-operator">Operator Rina: Jangan pindahkan korban sebelum tim tiba.</div>
@@ -220,25 +182,21 @@
           <details class="dokumen-lipat">
             <summary class="kepala-dokumen">
               <span class="judul-dokumen">
-                <span class="ikon-dokumen">DOC</span>
+                <span class="ikon-dokumen">📄</span>
                 <span>
-                  <span class="nilai-info">Laporan #AMB-1040 · Rina Marlina</span>
-                  <span class="label-info">Nyeri Dada · Klik untuk membuka detail</span>
+                  <span class="nilai-info">#AMB-1040 · Rina Marlina</span>
+                  <span class="label-info">Nyeri Dada · RS Immanuel Bandung</span>
                 </span>
               </span>
               <span class="lencana lencana-biru">Menunggu Unit</span>
             </summary>
             <div class="isi-dokumen">
               <div class="baris-info">
-                <span class="label-info">Pelapor & Lokasi</span>
-                <span class="nilai-info">Rina Marlina · Jl. Cihampelas Blok C</span>
+                <span class="label-info">📍 Lokasi & RS</span>
+                <span class="nilai-info">Jl. Cihampelas Blok C · RS Immanuel</span>
               </div>
               <div class="baris-info">
-                <span class="label-info">Request Rumah Sakit</span>
-                <span class="nilai-info">RS Immanuel Bandung</span>
-              </div>
-              <div class="baris-info">
-                <span class="label-info">Rekomendasi Unit Siaga</span>
+                <span class="label-info">🚑 Rekomendasi Unit</span>
                 <span class="nilai-info">AMB-01 (Siaga · 2,1 km)</span>
               </div>
               <div class="obrolan">
@@ -249,75 +207,6 @@
           </details>
         </div>
       </main>
-    </div>
-  </div>
-
-  <div class="jendela-telepon" id="telepon-1042">
-    <div class="kotak-telepon">
-      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tersambung · 00:18</span>
-      <div class="ikon-bulat ikon-hijau">SR</div>
-      <div>
-        <h2 class="judul">Siti Rahma</h2>
-        <p class="subjudul">0812-3456-7890 · Laporan #AMB-1042</p>
-      </div>
-      <div class="kartu-gelap">
-        <div class="label-info">Lokasi: Jl. Buah Batu No. 14 · Sesak Napas</div>
-        <div class="nilai-info">Pelapor: "Ibu saya masih sadar, sedang menunggu ambulans datang."</div>
-      </div>
-      <div class="pilihan-grup">
-        <input type="checkbox" id="mic-1042" class="cek-pilihan" checked>
-        <label for="mic-1042" class="pilihan">Mikrofon Aktif</label>
-        <input type="checkbox" id="spk-1042" class="cek-pilihan">
-        <label for="spk-1042" class="pilihan">Speaker</label>
-      </div>
-      <a href="backoffice-kelola.html" class="tombol tombol-biru">Kelola Penugasan</a>
-      <a href="#tutup" class="tombol tombol-merah">Akhiri Panggilan</a>
-    </div>
-  </div>
-
-  <div class="jendela-telepon" id="telepon-1041">
-    <div class="kotak-telepon">
-      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tersambung · 00:12</span>
-      <div class="ikon-bulat ikon-hijau">HW</div>
-      <div>
-        <h2 class="judul">Hendra Wijaya</h2>
-        <p class="subjudul">0813-4455-6677 · Laporan #AMB-1041</p>
-      </div>
-      <div class="kartu-gelap">
-        <div class="label-info">Lokasi: Jl. Soekarno-Hatta No. 88 · Kecelakaan</div>
-        <div class="nilai-info">Pelapor: "Korban sudah masuk ambulans AMB-11 menuju RS Al-Islam."</div>
-      </div>
-      <div class="pilihan-grup">
-        <input type="checkbox" id="mic-1041" class="cek-pilihan" checked>
-        <label for="mic-1041" class="pilihan">Mikrofon Aktif</label>
-        <input type="checkbox" id="spk-1041" class="cek-pilihan">
-        <label for="spk-1041" class="pilihan">Speaker</label>
-      </div>
-      <a href="backoffice-kelola.html" class="tombol tombol-biru">Kelola Penugasan</a>
-      <a href="#tutup" class="tombol tombol-merah">Akhiri Panggilan</a>
-    </div>
-  </div>
-
-  <div class="jendela-telepon" id="telepon-1040">
-    <div class="kotak-telepon">
-      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tersambung · 00:09</span>
-      <div class="ikon-bulat ikon-hijau">RM</div>
-      <div>
-        <h2 class="judul">Rina Marlina</h2>
-        <p class="subjudul">0815-7788-9911 · Laporan #AMB-1040</p>
-      </div>
-      <div class="kartu-gelap">
-        <div class="label-info">Lokasi: Jl. Cihampelas Blok C · Nyeri Dada</div>
-        <div class="nilai-info">Pelapor: "Pasien mengeluh nyeri dada sebelah kiri, mohon segera kirim unit."</div>
-      </div>
-      <div class="pilihan-grup">
-        <input type="checkbox" id="mic-1040" class="cek-pilihan" checked>
-        <label for="mic-1040" class="pilihan">Mikrofon Aktif</label>
-        <input type="checkbox" id="spk-1040" class="cek-pilihan">
-        <label for="spk-1040" class="pilihan">Speaker</label>
-      </div>
-      <a href="backoffice-kelola.html" class="tombol tombol-biru">Tugaskan Unit Sekarang</a>
-      <a href="#tutup" class="tombol tombol-merah">Akhiri Panggilan</a>
     </div>
   </div>
 </body>

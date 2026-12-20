@@ -23,29 +23,29 @@
 
       <nav class="menu-samping" aria-label="Navigasi dasbor">
         <div class="label-menu">Menu Utama</div>
-        <a href="backoffice.html" class="tautan-menu">Ringkasan</a>
-        <a href="backoffice-panggilan.html" class="tautan-menu tautan-aktif">Panggilan Masuk</a>
-        <a href="backoffice-armada.html" class="tautan-menu">Armada Ambulans</a>
-        <a href="backoffice-riwayat.html" class="tautan-menu">Riwayat Layanan</a>
+        <a href="backoffice.html" class="tautan-menu">📊 Ringkasan</a>
+        <a href="backoffice-panggilan.html" class="tautan-menu tautan-aktif">📞 Panggilan Masuk</a>
+        <a href="backoffice-armada.html" class="tautan-menu">🚑 Armada Ambulans</a>
+        <a href="backoffice-riwayat.html" class="tautan-menu">🕒 Riwayat Layanan</a>
       </nav>
 
       <div class="bawah-samping">
         <div class="label-menu">Portal Lain</div>
-        <a href="index.html" class="tautan-menu">Aplikasi Warga</a>
-        <a href="driver.html" class="tautan-menu">Aplikasi Supir</a>
-        <a href="perawat.html" class="tautan-menu">Aplikasi Petugas Medis</a>
-        <a href="rs-login.html" class="tautan-menu">Backoffice Rumah Sakit</a>
-        <a href="backoffice-login.html" class="tautan-menu tautan-keluar">Keluar</a>
+        <a href="index.html" class="tautan-menu">👤 Aplikasi Warga</a>
+        <a href="driver.html" class="tautan-menu">🚑 Aplikasi Supir</a>
+        <a href="perawat.html" class="tautan-menu">🩺 Petugas Medis</a>
+        <a href="rs-login.html" class="tautan-menu">🏥 Backoffice RS</a>
+        <a href="backoffice-login.html" class="tautan-menu tautan-keluar">🚪 Keluar</a>
       </div>
     </aside>
 
     <div class="area-dasbor">
       <header class="kepala-dasbor">
         <div class="kiri-dasbor">
-          <label for="buka-menu" class="tombol-menu">Menu</label>
-          <h1 class="judul-dasbor">Kelola Penugasan Laporan</h1>
+          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
+          <h1 class="judul-dasbor">Kelola Penugasan</h1>
         </div>
-        <span class="status-sistem"><span class="titik titik-hijau"></span>Sistem Aktif</span>
+        <span class="status-sistem">🟢 Sistem Aktif</span>
       </header>
 
       <main class="konten-dasbor">
@@ -53,48 +53,47 @@
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Laporan #AMB-1042 · Siti Rahma</h2>
-              <p class="subjudul">Jl. Buah Batu No. 14 · Sesak Napas · 0812-3456-7890</p>
+              <p class="subjudul">📍 Jl. Buah Batu No. 14 · Sesak Napas · 0812-3456-7890</p>
             </div>
             <div class="aksi-baris">
-              <a href="backoffice-panggilan.html#telepon-1042" class="tombol tombol-kecil tombol-hijau">Telepon Pelapor</a>
-              <a href="backoffice-panggilan.html" class="tombol-kembali">Kembali</a>
+              <a href="backoffice-telepon.html" class="tombol-ikon tombol-hijau" title="Telepon Pelapor" aria-label="Telepon Pelapor">📞</a>
+              <a href="backoffice-panggilan.html" class="tombol-ikon tombol-sekunder" title="Kembali" aria-label="Kembali">←</a>
             </div>
           </div>
 
           <div class="bidang">
-            <span class="label-input">1. Verifikasi & Prioritas Darurat</span>
+            <span class="label-input">1. Prioritas Darurat</span>
             <div class="pilihan-grup">
               <input type="radio" id="prio-merah" name="prioritas-laporan" class="cek-pilihan" checked>
-              <label for="prio-merah" class="pilihan">Merah · Gawat Darurat</label>
+              <label for="prio-merah" class="pilihan">🔴 Gawat Darurat</label>
               <input type="radio" id="prio-kuning" name="prioritas-laporan" class="cek-pilihan">
-              <label for="prio-kuning" class="pilihan">Kuning · Mendesak</label>
+              <label for="prio-kuning" class="pilihan">🟡 Mendesak</label>
               <input type="radio" id="prio-hijau" name="prioritas-laporan" class="cek-pilihan">
-              <label for="prio-hijau" class="pilihan">Hijau · Stabil</label>
+              <label for="prio-hijau" class="pilihan">🟢 Stabil</label>
               <input type="radio" id="prio-batal" name="prioritas-laporan" class="cek-pilihan">
-              <label for="prio-batal" class="pilihan">Laporan Tidak Valid</label>
+              <label for="prio-batal" class="pilihan">✖ Tidak Valid</label>
             </div>
           </div>
 
           <div class="bidang">
-            <span class="label-input">2. Tugaskan Unit Ambulans Siaga (Unit Bertugas Terkunci)</span>
+            <span class="label-input">2. Pilih Unit Siaga (Unit Bertugas Terkunci)</span>
             <div class="pilihan-grup">
               <input type="radio" id="unit-04" name="pilih-unit" class="cek-pilihan" disabled>
-              <label for="unit-04" class="pilihan">AMB-04 (Sedang Bertugas)</label>
+              <label for="unit-04" class="pilihan">🔒 AMB-04 (Bertugas)</label>
               <input type="radio" id="unit-01" name="pilih-unit" class="cek-pilihan" checked>
-              <label for="unit-01" class="pilihan">AMB-01 (Siaga · 2,1 km)</label>
+              <label for="unit-01" class="pilihan">🚑 AMB-01 (Siaga · 2,1 km)</label>
               <input type="radio" id="unit-07" name="pilih-unit" class="cek-pilihan">
-              <label for="unit-07" class="pilihan">AMB-07 (Siaga · 2,8 km)</label>
+              <label for="unit-07" class="pilihan">🚑 AMB-07 (Siaga · 2,8 km)</label>
               <input type="radio" id="unit-11" name="pilih-unit" class="cek-pilihan" disabled>
-              <label for="unit-11" class="pilihan">AMB-11 (Menuju RS)</label>
+              <label for="unit-11" class="pilihan">🔒 AMB-11 (Menuju RS)</label>
             </div>
-            <span class="label-info">Unit yang sedang bertugas otomatis terkunci agar tidak terjadi tugas ganda.</span>
           </div>
 
           <div class="baris-form">
             <div class="bidang">
-              <label class="label-input" for="rs-rujukan-admin">3. Rumah Sakit Rujukan IGD</label>
+              <label class="label-input" for="rs-rujukan-admin">3. Rumah Sakit Rujukan</label>
               <select id="rs-rujukan-admin" class="input">
-                <option>RSUP Dr. Hasan Sadikin (RSHS) · Request Pelapor</option>
+                <option>RSUP Dr. Hasan Sadikin (RSHS)</option>
                 <option>RS Al-Islam Bandung</option>
                 <option>RS Immanuel Bandung</option>
                 <option>RS Santosa Bandung</option>
@@ -102,7 +101,7 @@
               </select>
             </div>
             <div class="bidang">
-              <label class="label-input" for="status-penanganan-admin">Status Penanganan Saat Ini</label>
+              <label class="label-input" for="status-penanganan-admin">Status Penanganan</label>
               <select id="status-penanganan-admin" class="input">
                 <option>Menuju Lokasi</option>
                 <option>Tiba di Lokasi</option>
@@ -113,13 +112,13 @@
           </div>
 
           <div class="bidang">
-            <label class="label-input" for="catatan-admin">Catatan Aksi untuk Supir & IGD RS</label>
-            <textarea id="catatan-admin" class="area-teks" placeholder="Tulis arahan rute, kondisi korban, atau persiapan ruang IGD...">Pasien sadar tetapi sesak napas. Siapkan oksigen dan ruang Triase Merah di RSHS.</textarea>
+            <label class="label-input" for="catatan-admin">Catatan untuk Supir & IGD</label>
+            <textarea id="catatan-admin" class="area-teks" placeholder="Tulis arahan singkat...">Pasien sadar tetapi sesak napas. Siapkan oksigen dan ruang Triase Merah di RSHS.</textarea>
           </div>
 
           <div class="dua-kolom">
             <a href="backoffice-panggilan.html" class="tombol tombol-sekunder">Batal</a>
-            <a href="backoffice-panggilan.html" class="tombol tombol-biru">Simpan & Kirim Penugasan</a>
+            <a href="backoffice-panggilan.html" class="tombol tombol-biru">Simpan Penugasan</a>
           </div>
         </div>
       </main>

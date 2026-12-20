@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMBARA — Simulasi Telepon Pelapor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="halaman-telepon">
+    <div class="kotak-telepon">
+      <span class="lencana lencana-hijau">🟢 Tersambung · 00:18</span>
+
+      <div class="ikon-bulat ikon-hijau">👤</div>
+
+      <div>
+        <h1 class="judul">Siti Rahma</h1>
+        <p class="subjudul">0812-3456-7890 · Laporan #AMB-1042</p>
+      </div>
+
+      <div class="kartu-gelap">
+        <div class="label-info">📍 Jl. Buah Batu No. 14, Bandung · Sesak Napas</div>
+        <div class="label-info">🏥 Request RS: RSUP Dr. Hasan Sadikin (RSHS)</div>
+        <div class="nilai-info">Pelapor: "Pasien masih sadar, napas agak sesak, sedang menunggu ambulans."</div>
+      </div>
+
+      <div class="kontrol-telepon">
+        <input type="checkbox" id="mic-aktif" class="cek-pilihan" checked>
+        <label for="mic-aktif" class="tombol-kontrol" title="Mikrofon" aria-label="Mikrofon">🎤</label>
+
+        <input type="checkbox" id="spk-aktif" class="cek-pilihan">
+        <label for="spk-aktif" class="tombol-kontrol" title="Speaker" aria-label="Speaker">🔊</label>
+
+        <a href="backoffice-kelola.html" class="tombol-ikon tombol-ikon-bulat tombol-biru" title="Kelola Tugas" aria-label="Kelola Tugas">⚙️</a>
+
+        <a href="backoffice-panggilan.html" class="tombol-ikon tombol-ikon-bulat tombol-merah" title="Akhiri Telepon" aria-label="Akhiri Telepon">✖</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
