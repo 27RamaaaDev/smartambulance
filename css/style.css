@@ -96,7 +96,7 @@ img {
   display: flex;
 }
 
-.layar:target ~ .layar-awal {
+.layar:target~.layar-awal {
   display: none;
 }
 
@@ -354,15 +354,15 @@ img {
   cursor: pointer;
 }
 
-.cek-pilihan:checked + .pilihan,
-#kenal-ya:checked ~ .pilihan-grup .pilihan-kenal-ya,
-#kenal-tidak:checked ~ .pilihan-grup .pilihan-kenal-tidak {
+.cek-pilihan:checked+.pilihan,
+#kenal-ya:checked~.pilihan-grup .pilihan-kenal-ya,
+#kenal-tidak:checked~.pilihan-grup .pilihan-kenal-tidak {
   border-color: #1e3a5f;
   background-color: #eef3f8;
   color: #1e3a5f;
 }
 
-.cek-pilihan:disabled + .pilihan {
+.cek-pilihan:disabled+.pilihan {
   opacity: 0.55;
   background-color: #f1f3f5;
   color: #6b7280;
@@ -382,11 +382,11 @@ img {
   margin-top: 6px;
 }
 
-#kenal-tidak:checked ~ .kotak-kenal {
+#kenal-tidak:checked~.kotak-kenal {
   display: none;
 }
 
-#kenal-tidak:checked ~ .kotak-tidak-kenal {
+#kenal-tidak:checked~.kotak-tidak-kenal {
   display: block;
 }
 
@@ -403,9 +403,9 @@ img {
   cursor: pointer;
 }
 
-.cek-bintang:checked ~ .bintang,
+.cek-bintang:checked~.bintang,
 .bintang:hover,
-.bintang:hover ~ .bintang {
+.bintang:hover~.bintang {
   color: #d97706;
 }
 
@@ -544,7 +544,7 @@ img {
 }
 
 .tombol-hijau {
-  background-color: #15803d;
+  background-color: #0ce25a;
   color: #ffffff;
 }
 
@@ -938,7 +938,7 @@ img {
   cursor: pointer;
 }
 
-.cek-pilihan:checked + .tombol-kontrol {
+.cek-pilihan:checked+.tombol-kontrol {
   background-color: #1e3a5f;
   border: 2px solid #93c5fd;
 }
@@ -982,11 +982,11 @@ img {
     transform: translateX(-100%);
   }
 
-  #buka-menu:checked ~ .tata-dasbor .bilah-samping {
+  #buka-menu:checked~.tata-dasbor .bilah-samping {
     transform: translateX(0);
   }
 
-  #buka-menu:checked ~ .tata-dasbor .latar-samping {
+  #buka-menu:checked~.tata-dasbor .latar-samping {
     display: block;
     position: fixed;
     inset: 0;
