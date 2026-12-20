@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMBARA — Akun</title>
+  <title>AMBARA — Akun Warga</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,9 +13,10 @@
         <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
           <div class="nama-merek">AMBARA</div>
-          <div class="sub-merek">Ambulans Bandung Raya · Gratis</div>
+          <div class="sub-merek">Ambulans Gratis Bandung Raya</div>
         </div>
       </a>
+      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Siaga 24 Jam</span>
     </header>
 
     <main class="isi-utama">
@@ -23,7 +24,7 @@
         <div class="isi-layar">
           <div>
             <h2 class="judul">Daftar Akun Baru</h2>
-            <p class="subjudul">Simpan data agar pengisian laporan otomatis saat darurat</p>
+            <p class="subjudul">Data Anda akan terisi otomatis saat kondisi darurat</p>
           </div>
 
           <form action="#profil" class="form-kolom">
@@ -32,13 +33,15 @@
                 <label class="label-input" for="daftar-nama">Nama Lengkap</label>
                 <input id="daftar-nama" class="input" type="text" placeholder="Nama sesuai KTP" required>
               </div>
-              <div class="bidang">
-                <label class="label-input" for="daftar-hp">Nomor HP</label>
-                <input id="daftar-hp" class="input" type="tel" placeholder="08xx-xxxx-xxxx" required>
-              </div>
-              <div class="bidang">
-                <label class="label-input" for="daftar-sandi">Buat Kata Sandi</label>
-                <input id="daftar-sandi" class="input" type="password" placeholder="Minimal 6 karakter" required>
+              <div class="baris-form">
+                <div class="bidang">
+                  <label class="label-input" for="daftar-hp">Nomor HP</label>
+                  <input id="daftar-hp" class="input" type="tel" placeholder="08xx-xxxx-xxxx" required>
+                </div>
+                <div class="bidang">
+                  <label class="label-input" for="daftar-sandi">Buat Kata Sandi</label>
+                  <input id="daftar-sandi" class="input" type="password" placeholder="Minimal 6 karakter" required>
+                </div>
               </div>
             </div>
 
@@ -48,33 +51,24 @@
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu utama">
-          <a href="index.html" class="tab">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="akun.html" class="tab tab-aktif">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Akun</span>
-          </a>
+          <a href="index.html" class="tab">Beranda</a>
+          <a href="riwayat.html" class="tab">Riwayat</a>
+          <a href="akun.html" class="tab tab-aktif">Akun</a>
         </nav>
       </section>
 
       <section class="layar" id="profil">
         <div class="isi-layar">
           <div>
-            <h2 class="judul">Profil Pengguna</h2>
-            <p class="subjudul">Data otomatis terisi saat panggilan darurat AMBARA</p>
+            <h2 class="judul">Profil Warga</h2>
+            <p class="subjudul">Informasi darurat tersimpan untuk pemanggilan cepat</p>
           </div>
 
           <div class="kartu kartu-pusat">
             <div class="ikon-bulat ikon-biru">SR</div>
             <div class="nilai-info">Siti Rahma</div>
             <div class="label-info">0812-3456-7890</div>
-            <span class="lencana lencana-hijau">Akun Terverifikasi</span>
+            <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Terverifikasi</span>
           </div>
 
           <div class="kartu">
@@ -96,18 +90,9 @@
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu utama">
-          <a href="index.html" class="tab">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="akun.html" class="tab tab-aktif">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Akun</span>
-          </a>
+          <a href="index.html" class="tab">Beranda</a>
+          <a href="riwayat.html" class="tab">Riwayat</a>
+          <a href="akun.html" class="tab tab-aktif">Akun</a>
         </nav>
       </section>
 
@@ -115,7 +100,7 @@
         <div class="isi-layar">
           <div>
             <h2 class="judul">Masuk Akun</h2>
-            <p class="subjudul">Simpan kontak darurat dan riwayat medis</p>
+            <p class="subjudul">Masuk untuk menyimpan kontak darurat dan riwayat layanan</p>
           </div>
 
           <form action="#profil" class="form-kolom">
@@ -136,18 +121,9 @@
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu utama">
-          <a href="index.html" class="tab">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="akun.html" class="tab tab-aktif">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Akun</span>
-          </a>
+          <a href="index.html" class="tab">Beranda</a>
+          <a href="riwayat.html" class="tab">Riwayat</a>
+          <a href="akun.html" class="tab tab-aktif">Akun</a>
         </nav>
       </section>
     </main>

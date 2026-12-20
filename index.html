@@ -13,34 +13,38 @@
         <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
           <div class="nama-merek">AMBARA</div>
-          <div class="sub-merek">Ambulans Bandung Raya · Gratis</div>
+          <div class="sub-merek">Ambulans Gratis Bandung Raya</div>
         </div>
       </a>
+      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Siaga 24 Jam</span>
     </header>
 
     <main class="isi-utama">
       <section class="layar" id="form-awal">
         <div class="isi-layar">
+          <span class="langkah">Langkah 1 dari 7 · Laporan Cepat</span>
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Data Awal Darurat</h2>
-              <p class="subjudul">Isi singkat sebelum memanggil ambulans</p>
+              <p class="subjudul">Lengkapi informasi singkat agar ambulans segera dikirim</p>
             </div>
             <a href="#beranda" class="tombol-kembali">Batal</a>
           </div>
 
           <div class="kartu">
-            <div class="bidang">
-              <label class="label-input" for="nama-pelapor">Nama Pelapor</label>
-              <input id="nama-pelapor" class="input" type="text" value="Siti Rahma" placeholder="Contoh: Siti Rahma">
-            </div>
-            <div class="bidang">
-              <label class="label-input" for="hp-pelapor">Nomor HP Aktif</label>
-              <input id="hp-pelapor" class="input" type="tel" value="0812-3456-7890" placeholder="0812-xxxx-xxxx">
+            <div class="baris-form">
+              <div class="bidang">
+                <label class="label-input" for="nama-pelapor">Nama Pelapor</label>
+                <input id="nama-pelapor" class="input" type="text" value="Siti Rahma" placeholder="Contoh: Siti Rahma">
+              </div>
+              <div class="bidang">
+                <label class="label-input" for="hp-pelapor">Nomor HP Aktif</label>
+                <input id="hp-pelapor" class="input" type="tel" value="0812-3456-7890" placeholder="0812-xxxx-xxxx">
+              </div>
             </div>
             <div class="bidang">
               <label class="label-input" for="lokasi-pelapor">Lokasi Kejadian</label>
-              <input id="lokasi-pelapor" class="input" type="text" value="Jl. Buah Batu No. 14, Bandung" placeholder="Alamat lengkap">
+              <input id="lokasi-pelapor" class="input" type="text" value="Jl. Buah Batu No. 14, Bandung" placeholder="Alamat lengkap atau patokan terdekat">
             </div>
             <div class="bidang">
               <span class="label-input">Kondisi Pasien</span>
@@ -68,16 +72,16 @@
           </div>
 
           <a href="#izin" class="tombol tombol-merah">Lanjut Panggil Ambulans</a>
-          <a href="#beranda" class="tombol tombol-sekunder">Kembali ke Beranda</a>
         </div>
       </section>
 
       <section class="layar" id="izin">
         <div class="isi-layar">
+          <span class="langkah">Langkah 2 dari 7 · Izin Perangkat</span>
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Izin Lokasi & Kamera</h2>
-              <p class="subjudul">Diperlukan agar tim cepat menemukan Anda</p>
+              <p class="subjudul">Diperlukan agar tim ambulans menemukan lokasi Anda dengan tepat</p>
             </div>
             <a href="#form-awal" class="tombol-kembali">Kembali</a>
           </div>
@@ -86,65 +90,60 @@
             <div class="baris-info">
               <div>
                 <div class="nilai-info">Akses Lokasi GPS</div>
-                <div class="label-info">Mengirim titik koordinat akurat ke ambulans</div>
+                <div class="label-info">Mengirim titik koordinat akurat ke supir ambulans</div>
               </div>
               <span class="lencana lencana-biru">Diperlukan</span>
             </div>
-          </div>
-
-          <div class="kartu">
             <div class="baris-info">
               <div>
                 <div class="nilai-info">Kamera & Mikrofon</div>
-                <div class="label-info">Terhubung video call dengan operator medis</div>
+                <div class="label-info">Untuk verifikasi kondisi pasien lewat video call operator</div>
               </div>
               <span class="lencana lencana-biru">Diperlukan</span>
             </div>
           </div>
 
           <div class="kartu kartu-lembut">
-            <div class="label-info">Lokasi terdeteksi saat ini</div>
+            <div class="label-info">Titik lokasi terdeteksi</div>
             <div class="nilai-info">Jl. Buah Batu No. 14, Bandung (-6.9408, 107.6256)</div>
           </div>
 
-          <a href="#videocall" class="tombol tombol-biru">Izinkan & Mulai Video Call</a>
-          <a href="#form-awal" class="tombol tombol-sekunder">Ubah Data Awal</a>
+          <a href="#videocall" class="tombol tombol-biru">Izinkan & Hubungi Operator</a>
         </div>
       </section>
 
       <section class="layar" id="videocall">
         <div class="isi-layar">
+          <span class="langkah">Langkah 3 dari 7 · Verifikasi Operator</span>
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Video Call Operator</h2>
-              <p class="subjudul">Terhubung dengan Operator AMBARA</p>
+              <p class="subjudul">Terhubung dengan Operator AMBARA Bandung Raya</p>
             </div>
             <a href="#izin" class="tombol-kembali">Kembali</a>
           </div>
 
           <img src="assets/img/videocall-operator.svg" alt="Video call bersama Operator AMBARA" class="gambar-utama">
 
-          <div class="kartu">
-            <details class="dokumen-lipat">
-              <summary class="kepala-dokumen">
-                <span class="judul-dokumen">
-                  <span class="ikon-dokumen">📄</span>
-                  <span>
-                    <span class="nilai-info">Dokumen Chat Operator · #AMB-1042</span>
-                    <span class="label-info">Klik untuk melihat catatan & instruksi ▾</span>
-                  </span>
+          <details class="dokumen-lipat">
+            <summary class="kepala-dokumen">
+              <span class="judul-dokumen">
+                <span class="ikon-dokumen">DOC</span>
+                <span>
+                  <span class="nilai-info">Catatan Operator · #AMB-1042</span>
+                  <span class="label-info">Klik untuk membuka ringkasan arahan</span>
                 </span>
-                <span class="lencana lencana-biru">Catatan</span>
-              </summary>
-              <div class="isi-dokumen">
-                <div class="obrolan">
-                  <div class="pesan pesan-operator">Halo Ibu Siti, saya Rina dari AMBARA Bandung Raya. Apakah pasien masih sadar?</div>
-                  <div class="pesan pesan-pengguna">Masih sadar, tetapi napasnya terlihat sesak.</div>
-                  <div class="pesan pesan-operator">Baik, longgarkan pakaiannya. Kami segera kirim ambulans PMI Kota Bandung menuju RSHS.</div>
-                </div>
+              </span>
+              <span class="lencana lencana-biru">Lihat Detail</span>
+            </summary>
+            <div class="isi-dokumen">
+              <div class="obrolan">
+                <div class="pesan pesan-operator">Halo Ibu Siti, saya Rina dari AMBARA. Apakah pasien masih sadar?</div>
+                <div class="pesan pesan-pengguna">Masih sadar, tetapi napasnya terlihat sesak.</div>
+                <div class="pesan pesan-operator">Baik, longgarkan pakaiannya. Kami segera kirim ambulans PMI Kota Bandung menuju RSHS.</div>
               </div>
-            </details>
-          </div>
+            </div>
+          </details>
 
           <a href="#cari" class="tombol tombol-merah">Cari Ambulans Terdekat</a>
         </div>
@@ -152,19 +151,20 @@
 
       <section class="layar" id="cari">
         <div class="isi-layar">
+          <span class="langkah">Langkah 4 dari 7 · Pencarian Unit</span>
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Mencari Ambulans</h2>
-              <p class="subjudul">Menghubungkan penyedia ambulans gratis terdekat</p>
+              <h2 class="judul">Ambulans Terdekat Ditemukan</h2>
+              <p class="subjudul">Unit PMI Kota Bandung siap diberangkatkan ke lokasi Anda</p>
             </div>
             <a href="#beranda" class="tombol-kembali">Batal</a>
           </div>
 
           <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-merah">+</div>
-            <div class="judul">Unit AMB-04 Ditemukan</div>
-            <p class="subjudul">PMI Kota Bandung · 1,2 km dari Jl. Buah Batu No. 14</p>
-            <span class="lencana lencana-hijau">Siap Berangkat</span>
+            <div class="ikon-bulat ikon-merah">AMB</div>
+            <div class="judul">Unit AMB-04 · PMI Kota Bandung</div>
+            <p class="subjudul">Berjarak 1,2 km dari Jl. Buah Batu No. 14</p>
+            <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Siap Berangkat</span>
           </div>
 
           <div class="dua-kolom">
@@ -184,21 +184,22 @@
               <span class="nilai-info">Irfan & Ns. Nazwa</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Plat Nomor</span>
+              <span class="label-info">Nomor Kendaraan</span>
               <span class="nilai-info">D 1194 PMI</span>
             </div>
           </div>
 
-          <a href="#lacak" class="tombol tombol-biru">Lihat Pelacakan Ambulans</a>
+          <a href="#lacak" class="tombol tombol-biru">Pantau Perjalanan Ambulans</a>
         </div>
       </section>
 
       <section class="layar" id="lacak">
         <div class="isi-layar">
+          <span class="langkah">Langkah 5 dari 7 · Pelacakan</span>
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Lacak Ambulans</h2>
-              <p class="subjudul">Unit AMB-04 sedang menuju lokasi Anda</p>
+              <h2 class="judul">Ambulans Menuju Lokasi</h2>
+              <p class="subjudul">Unit AMB-04 sedang dalam perjalanan menuju titik Anda</p>
             </div>
             <a href="#cari" class="tombol-kembali">Kembali</a>
           </div>
@@ -220,18 +221,19 @@
             <div class="baris-info">
               <div>
                 <div class="nilai-info">Irfan · AMB-04 (PMI Kota Bandung)</div>
-                <div class="label-info">D 1194 PMI · Ns. Nazwa (Medis)</div>
+                <div class="label-info">D 1194 PMI · Pendamping Ns. Nazwa</div>
               </div>
-              <span class="lencana lencana-merah">Dalam Perjalanan</span>
+              <span class="lencana lencana-merah"><span class="titik titik-merah"></span>Dalam Perjalanan</span>
             </div>
           </div>
 
-          <a href="#tiba" class="tombol tombol-hijau">Simulasi Ambulans Tiba</a>
+          <a href="#tiba" class="tombol tombol-hijau">Konfirmasi Ambulans Tiba</a>
         </div>
       </section>
 
       <section class="layar" id="tiba">
         <div class="isi-layar">
+          <span class="langkah">Langkah 6 dari 7 · Penjemputan</span>
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Ambulans Telah Tiba</h2>
@@ -241,33 +243,32 @@
 
           <img src="assets/img/peta-tiba.svg" alt="Ambulans telah tiba di lokasi" class="gambar-utama">
 
-          <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-hijau">✓</div>
-            <div class="nilai-info">Unit AMB-04 Sudah Tiba</div>
-            <p class="subjudul">Silakan temui petugas medis untuk penanganan awal pasien.</p>
-          </div>
-
           <div class="kartu">
+            <div class="baris-info">
+              <span class="label-info">Unit di Lokasi</span>
+              <span class="nilai-info">AMB-04 · D 1194 PMI</span>
+            </div>
             <div class="baris-info">
               <span class="label-info">Rumah Sakit Tujuan</span>
               <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
             </div>
             <div class="baris-info">
               <span class="label-info">Status Penanganan</span>
-              <span class="lencana lencana-hijau">Pasien Siap Dibawa</span>
+              <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Pasien Siap Dibawa</span>
             </div>
           </div>
 
-          <a href="#data-pasien" class="tombol tombol-biru">Isi Data Pasien</a>
+          <a href="#data-pasien" class="tombol tombol-biru">Lanjut Data Pasien</a>
         </div>
       </section>
 
       <section class="layar" id="data-pasien">
         <div class="isi-layar">
+          <span class="langkah">Langkah 7 dari 7 · Data Pasien</span>
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Data Pasien</h2>
-              <p class="subjudul">Lengkapi data untuk pendaftaran IGD rumah sakit</p>
+              <h2 class="judul">Identitas Pasien & Tujuan RS</h2>
+              <p class="subjudul">Membantu IGD rumah sakit menyiapkan penanganan sebelum tiba</p>
             </div>
             <a href="#tiba" class="tombol-kembali">Kembali</a>
           </div>
@@ -283,21 +284,25 @@
               </div>
 
               <div class="kotak-kenal">
-                <div class="bidang">
-                  <label class="label-input" for="nama-pasien">Nama Lengkap Pasien</label>
-                  <input id="nama-pasien" class="input" type="text" value="Ahmad Hidayat" placeholder="Nama pasien">
+                <div class="baris-form">
+                  <div class="bidang">
+                    <label class="label-input" for="nama-pasien">Nama Lengkap Pasien</label>
+                    <input id="nama-pasien" class="input" type="text" value="Ahmad Hidayat" placeholder="Nama pasien">
+                  </div>
+                  <div class="bidang">
+                    <label class="label-input" for="usia-pasien">Usia (Tahun)</label>
+                    <input id="usia-pasien" class="input" type="number" value="58" placeholder="Usia">
+                  </div>
                 </div>
-                <div class="bidang">
-                  <label class="label-input" for="usia-pasien">Usia Pasien (Tahun)</label>
-                  <input id="usia-pasien" class="input" type="number" value="58" placeholder="Usia">
-                </div>
-                <div class="bidang">
-                  <label class="label-input" for="rumah-pasien">Alamat Rumah Pasien</label>
-                  <input id="rumah-pasien" class="input" type="text" value="Jl. Buah Batu No. 14, Bandung" placeholder="Alamat rumah">
-                </div>
-                <div class="bidang">
-                  <label class="label-input" for="keluarga-pasien">Nomor Keluarga Terdekat</label>
-                  <input id="keluarga-pasien" class="input" type="tel" value="0812-3456-7890" placeholder="08xx-xxxx-xxxx">
+                <div class="baris-form">
+                  <div class="bidang">
+                    <label class="label-input" for="rumah-pasien">Alamat Rumah</label>
+                    <input id="rumah-pasien" class="input" type="text" value="Jl. Buah Batu No. 14, Bandung" placeholder="Alamat rumah">
+                  </div>
+                  <div class="bidang">
+                    <label class="label-input" for="keluarga-pasien">Nomor Keluarga Terdekat</label>
+                    <input id="keluarga-pasien" class="input" type="tel" value="0812-3456-7890" placeholder="08xx-xxxx-xxxx">
+                  </div>
                 </div>
                 <div class="bidang">
                   <span class="label-input">Riwayat Medis Singkat</span>
@@ -316,8 +321,8 @@
 
               <div class="kotak-tidak-kenal">
                 <div class="kartu kartu-lembut">
-                  <div class="nilai-info">Input Data Pasien Dinonaktifkan</div>
-                  <p class="label-info">Karena Anda tidak mengenal pasien, data identitas akan diisi oleh petugas medis di belakang mobil ambulans. Anda tetap dapat memilih rumah sakit tujuan di bawah.</p>
+                  <div class="nilai-info">Input Identitas Dinonaktifkan</div>
+                  <p class="label-info">Data identitas pasien akan diisi oleh petugas medis di kabin belakang ambulans. Anda tetap dapat memilih rumah sakit rujukan di bawah.</p>
                 </div>
               </div>
             </div>
@@ -342,14 +347,14 @@
         <div class="isi-layar">
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Beri Penilaian</h2>
-              <p class="subjudul">Masukan Anda membantu layanan AMBARA Bandung Raya</p>
+              <h2 class="judul">Penilaian Layanan</h2>
+              <p class="subjudul">Masukan Anda membantu meningkatkan kualitas AMBARA</p>
             </div>
             <a href="#data-pasien" class="tombol-kembali">Kembali</a>
           </div>
 
           <div class="kartu kartu-pusat">
-            <div class="nilai-info">Seberapa puas Anda dengan layanan AMB-04?</div>
+            <div class="nilai-info">Bagaimana pelayanan tim AMB-04 hari ini?</div>
             <div class="bintang-grup">
               <input type="radio" id="bintang-5" name="bintang" class="cek-bintang" checked>
               <label for="bintang-5" class="bintang">★</label>
@@ -362,13 +367,13 @@
               <input type="radio" id="bintang-1" name="bintang" class="cek-bintang">
               <label for="bintang-1" class="bintang">★</label>
             </div>
-            <span class="label-info">Ketuk bintang untuk memilih nilai</span>
+            <span class="label-info">Pilih jumlah bintang di atas</span>
           </div>
 
           <div class="kartu">
             <div class="bidang">
               <label class="label-input" for="ulasan">Catatan Tambahan (Opsional)</label>
-              <textarea id="ulasan" class="area-teks" placeholder="Tulis pesan untuk supir dan petugas medis...">Ambulans PMI datang sangat cepat dan petugas sangat sigap.</textarea>
+              <textarea id="ulasan" class="area-teks" placeholder="Tulis saran untuk supir dan petugas medis...">Ambulans PMI datang cepat dan petugas sangat sigap.</textarea>
             </div>
           </div>
 
@@ -379,9 +384,9 @@
       <section class="layar" id="selesai">
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-hijau">✓</div>
-            <h2 class="judul">Terima Kasih!</h2>
-            <p class="subjudul">Pasien sedang dibawa ke RSUP Dr. Hasan Sadikin (RSHS).</p>
+            <div class="ikon-bulat ikon-hijau">OK</div>
+            <h2 class="judul">Layanan Selesai</h2>
+            <p class="subjudul">Pasien sedang ditangani di RSUP Dr. Hasan Sadikin (RSHS).</p>
           </div>
 
           <div class="kartu">
@@ -394,12 +399,12 @@
               <span class="nilai-info">AMB-04 (Irfan & Ns. Nazwa)</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Tujuan</span>
+              <span class="label-info">Rumah Sakit Tujuan</span>
               <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
             </div>
             <div class="baris-info">
               <span class="label-info">Status</span>
-              <span class="lencana lencana-hijau">Selesai</span>
+              <span class="lencana lencana-hijau">Tercatat</span>
             </div>
           </div>
 
@@ -410,51 +415,42 @@
       <section class="layar layar-awal" id="beranda">
         <div class="isi-layar">
           <div class="pusat-sos">
-            <span class="lencana lencana-hijau">● Layanan Siaga Bandung Raya 24 Jam</span>
+            <h1 class="judul">Butuh Ambulans Darurat?</h1>
             <div class="lingkar-darurat">
               <a href="#form-awal" class="tombol-darurat">
                 <span class="teks-darurat">SOS</span>
                 <span class="sub-darurat">Panggil Ambulans</span>
               </a>
             </div>
-            <p class="subjudul">Tekan tombol merah untuk memanggil ambulans gratis terdekat di wilayah Bandung Raya.</p>
+            <p class="subjudul">Layanan ambulans gratis terintegrasi untuk wilayah Bandung Raya.</p>
           </div>
 
           <div class="dua-kolom">
             <div class="kotak-info">
               <div class="nilai-info">Jl. Buah Batu No. 14</div>
-              <div class="keterangan-kecil">Lokasi Anda</div>
+              <div class="keterangan-kecil">Lokasi Terdeteksi</div>
             </div>
             <div class="kotak-info">
-              <div class="nilai-info">± 4 Menit</div>
-              <div class="keterangan-kecil">Rata-rata Tiba</div>
+              <div class="nilai-info">4 Menit</div>
+              <div class="keterangan-kecil">Estimasi Unit Terdekat</div>
             </div>
           </div>
 
           <div class="kartu kartu-lembut">
             <div class="baris-info">
               <div>
-                <div class="nilai-info">Integrasi Ambulans Gratis</div>
-                <div class="label-info">PMI Kota Bandung & mitra resmi</div>
+                <div class="nilai-info">PMI Kota Bandung & Mitra Resmi</div>
+                <div class="label-info">Tanpa biaya, terhubung langsung ke IGD rumah sakit</div>
               </div>
-              <span class="lencana lencana-merah">AMBARA 119</span>
+              <span class="lencana lencana-merah">Darurat 119</span>
             </div>
           </div>
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu utama">
-          <a href="index.html" class="tab tab-aktif">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="akun.html" class="tab">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Akun</span>
-          </a>
+          <a href="index.html" class="tab tab-aktif">Beranda</a>
+          <a href="riwayat.html" class="tab">Riwayat</a>
+          <a href="akun.html" class="tab">Akun</a>
         </nav>
       </section>
     </main>

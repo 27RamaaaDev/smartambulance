@@ -17,50 +17,75 @@
         <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
           <div class="nama-merek">AMBARA</div>
-          <div class="sub-merek">Admin Command Center</div>
+          <div class="sub-merek">Command Center</div>
         </div>
       </div>
 
       <nav class="menu-samping" aria-label="Navigasi dasbor">
+        <div class="label-menu">Menu Utama</div>
         <a href="backoffice.html" class="tautan-menu">Ringkasan</a>
         <a href="backoffice-panggilan.html" class="tautan-menu tautan-aktif">Panggilan Masuk</a>
         <a href="backoffice-armada.html" class="tautan-menu">Armada Ambulans</a>
-        <a href="backoffice-riwayat.html" class="tautan-menu">Riwayat & Rating</a>
+        <a href="backoffice-riwayat.html" class="tautan-menu">Riwayat Layanan</a>
       </nav>
 
       <div class="bawah-samping">
+        <div class="label-menu">Portal Lain</div>
         <a href="index.html" class="tautan-menu">Aplikasi Warga</a>
         <a href="driver.html" class="tautan-menu">Aplikasi Supir</a>
         <a href="perawat.html" class="tautan-menu">Aplikasi Petugas Medis</a>
         <a href="rs-login.html" class="tautan-menu">Backoffice Rumah Sakit</a>
-        <a href="backoffice-login.html" class="tautan-menu">Keluar</a>
+        <a href="backoffice-login.html" class="tautan-menu tautan-keluar">Keluar</a>
       </div>
     </aside>
 
     <div class="area-dasbor">
       <header class="kepala-dasbor">
         <div class="kiri-dasbor">
-          <label for="buka-menu" class="tombol-menu" aria-label="Buka menu">☰</label>
+          <label for="buka-menu" class="tombol-menu">Menu</label>
           <h1 class="judul-dasbor">Panggilan Masuk</h1>
         </div>
-        <span class="status-sistem">● Sistem Aktif</span>
+        <span class="status-sistem"><span class="titik titik-hijau"></span>Sistem Aktif</span>
       </header>
 
       <main class="konten-dasbor" id="tutup">
         <div class="kartu">
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Alur Aksi Operator</h2>
-              <p class="subjudul">1. Telepon Pelapor untuk verifikasi → 2. Tugaskan Unit Siaga & prioritas → 3. Pantau hingga IGD RS</p>
+              <h2 class="judul">Alur Penanganan Operator</h2>
+              <p class="subjudul">Tiga langkah standar dalam menindaklanjuti setiap panggilan darurat</p>
             </div>
             <a href="backoffice.html" class="tombol-kembali">Ringkasan</a>
+          </div>
+          <div class="alur-aksi">
+            <div class="langkah-aksi">
+              <span class="nomor-aksi">1</span>
+              <div>
+                <div class="nilai-info">Telepon Pelapor</div>
+                <div class="label-info">Verifikasi kondisi korban & patokan lokasi.</div>
+              </div>
+            </div>
+            <div class="langkah-aksi">
+              <span class="nomor-aksi">2</span>
+              <div>
+                <div class="nilai-info">Tugaskan Unit Siaga</div>
+                <div class="label-info">Pilih armada yang bebas tugas (anti tugas ganda).</div>
+              </div>
+            </div>
+            <div class="langkah-aksi">
+              <span class="nomor-aksi">3</span>
+              <div>
+                <div class="nilai-info">Koordinasi IGD RS</div>
+                <div class="label-info">Kirim rujukan dan pantau sampai serah terima.</div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="kartu">
           <div>
             <h2 class="judul">Daftar Laporan Darurat</h2>
-            <p class="subjudul">Hubungi pelapor melalui tombol Telepon atau atur penugasan di tombol Kelola Tugas</p>
+            <p class="subjudul">Gunakan tombol Telepon untuk simulasi hubungi pelapor atau Kelola Tugas untuk atur unit</p>
           </div>
 
           <div class="tabel-bungkus">
@@ -86,7 +111,7 @@
                   <td><span class="lencana lencana-merah">Menuju Lokasi</span></td>
                   <td>
                     <div class="aksi-baris">
-                      <a href="#telepon-1042" class="tombol tombol-kecil tombol-hijau">☎ Telepon</a>
+                      <a href="#telepon-1042" class="tombol tombol-kecil tombol-hijau">Telepon</a>
                       <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola Tugas</a>
                     </div>
                   </td>
@@ -100,7 +125,7 @@
                   <td><span class="lencana lencana-oranye">Menuju RS</span></td>
                   <td>
                     <div class="aksi-baris">
-                      <a href="#telepon-1041" class="tombol tombol-kecil tombol-hijau">☎ Telepon</a>
+                      <a href="#telepon-1041" class="tombol tombol-kecil tombol-hijau">Telepon</a>
                       <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Kelola Tugas</a>
                     </div>
                   </td>
@@ -114,7 +139,7 @@
                   <td><span class="lencana lencana-biru">Menunggu Unit</span></td>
                   <td>
                     <div class="aksi-baris">
-                      <a href="#telepon-1040" class="tombol tombol-kecil tombol-hijau">☎ Telepon</a>
+                      <a href="#telepon-1040" class="tombol tombol-kecil tombol-hijau">Telepon</a>
                       <a href="backoffice-kelola.html" class="tombol tombol-kecil tombol-biru">Tugaskan Unit</a>
                     </div>
                   </td>
@@ -127,16 +152,16 @@
         <div class="kartu">
           <div>
             <h2 class="judul">Dokumen Chat & Keterangan</h2>
-            <p class="subjudul">Klik dokumen untuk melihat keterangan lengkap panggilan</p>
+            <p class="subjudul">Klik salah satu dokumen untuk membaca rincian laporan dan percakapan</p>
           </div>
 
           <details class="dokumen-lipat">
             <summary class="kepala-dokumen">
               <span class="judul-dokumen">
-                <span class="ikon-dokumen">📄</span>
+                <span class="ikon-dokumen">DOC</span>
                 <span>
-                  <span class="nilai-info">Dokumen Chat #AMB-1042 · Siti Rahma</span>
-                  <span class="label-info">Sesak Napas · Klik untuk detail ▾</span>
+                  <span class="nilai-info">Laporan #AMB-1042 · Siti Rahma</span>
+                  <span class="label-info">Sesak Napas · Klik untuk membuka detail</span>
                 </span>
               </span>
               <span class="lencana lencana-merah">Menuju Lokasi</span>
@@ -164,10 +189,10 @@
           <details class="dokumen-lipat">
             <summary class="kepala-dokumen">
               <span class="judul-dokumen">
-                <span class="ikon-dokumen">📄</span>
+                <span class="ikon-dokumen">DOC</span>
                 <span>
-                  <span class="nilai-info">Dokumen Chat #AMB-1041 · Hendra Wijaya</span>
-                  <span class="label-info">Kecelakaan · Klik untuk detail ▾</span>
+                  <span class="nilai-info">Laporan #AMB-1041 · Hendra Wijaya</span>
+                  <span class="label-info">Kecelakaan · Klik untuk membuka detail</span>
                 </span>
               </span>
               <span class="lencana lencana-oranye">Menuju RS</span>
@@ -195,10 +220,10 @@
           <details class="dokumen-lipat">
             <summary class="kepala-dokumen">
               <span class="judul-dokumen">
-                <span class="ikon-dokumen">📄</span>
+                <span class="ikon-dokumen">DOC</span>
                 <span>
-                  <span class="nilai-info">Dokumen Chat #AMB-1040 · Rina Marlina</span>
-                  <span class="label-info">Nyeri Dada · Klik untuk detail ▾</span>
+                  <span class="nilai-info">Laporan #AMB-1040 · Rina Marlina</span>
+                  <span class="label-info">Nyeri Dada · Klik untuk membuka detail</span>
                 </span>
               </span>
               <span class="lencana lencana-biru">Menunggu Unit</span>
@@ -229,11 +254,11 @@
 
   <div class="jendela-telepon" id="telepon-1042">
     <div class="kotak-telepon">
-      <span class="lencana lencana-hijau">● Tersambung · 00:18</span>
-      <div class="ikon-bulat ikon-hijau">☎</div>
+      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tersambung · 00:18</span>
+      <div class="ikon-bulat ikon-hijau">SR</div>
       <div>
         <h2 class="judul">Siti Rahma</h2>
-        <p class="subjudul">0812-3456-7890 · #AMB-1042</p>
+        <p class="subjudul">0812-3456-7890 · Laporan #AMB-1042</p>
       </div>
       <div class="kartu-gelap">
         <div class="label-info">Lokasi: Jl. Buah Batu No. 14 · Sesak Napas</div>
@@ -246,17 +271,17 @@
         <label for="spk-1042" class="pilihan">Speaker</label>
       </div>
       <a href="backoffice-kelola.html" class="tombol tombol-biru">Kelola Penugasan</a>
-      <a href="#tutup" class="tombol tombol-merah">Tutup Telepon</a>
+      <a href="#tutup" class="tombol tombol-merah">Akhiri Panggilan</a>
     </div>
   </div>
 
   <div class="jendela-telepon" id="telepon-1041">
     <div class="kotak-telepon">
-      <span class="lencana lencana-hijau">● Tersambung · 00:12</span>
-      <div class="ikon-bulat ikon-hijau">☎</div>
+      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tersambung · 00:12</span>
+      <div class="ikon-bulat ikon-hijau">HW</div>
       <div>
         <h2 class="judul">Hendra Wijaya</h2>
-        <p class="subjudul">0813-4455-6677 · #AMB-1041</p>
+        <p class="subjudul">0813-4455-6677 · Laporan #AMB-1041</p>
       </div>
       <div class="kartu-gelap">
         <div class="label-info">Lokasi: Jl. Soekarno-Hatta No. 88 · Kecelakaan</div>
@@ -269,17 +294,17 @@
         <label for="spk-1041" class="pilihan">Speaker</label>
       </div>
       <a href="backoffice-kelola.html" class="tombol tombol-biru">Kelola Penugasan</a>
-      <a href="#tutup" class="tombol tombol-merah">Tutup Telepon</a>
+      <a href="#tutup" class="tombol tombol-merah">Akhiri Panggilan</a>
     </div>
   </div>
 
   <div class="jendela-telepon" id="telepon-1040">
     <div class="kotak-telepon">
-      <span class="lencana lencana-hijau">● Tersambung · 00:09</span>
-      <div class="ikon-bulat ikon-hijau">☎</div>
+      <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tersambung · 00:09</span>
+      <div class="ikon-bulat ikon-hijau">RM</div>
       <div>
         <h2 class="judul">Rina Marlina</h2>
-        <p class="subjudul">0815-7788-9911 · #AMB-1040</p>
+        <p class="subjudul">0815-7788-9911 · Laporan #AMB-1040</p>
       </div>
       <div class="kartu-gelap">
         <div class="label-info">Lokasi: Jl. Cihampelas Blok C · Nyeri Dada</div>
@@ -292,7 +317,7 @@
         <label for="spk-1040" class="pilihan">Speaker</label>
       </div>
       <a href="backoffice-kelola.html" class="tombol tombol-biru">Tugaskan Unit Sekarang</a>
-      <a href="#tutup" class="tombol tombol-merah">Tutup Telepon</a>
+      <a href="#tutup" class="tombol tombol-merah">Akhiri Panggilan</a>
     </div>
   </div>
 </body>

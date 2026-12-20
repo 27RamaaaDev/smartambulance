@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMBARA</title>
+  <title>AMBARA — Mode Supir Ambulans</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,20 +12,21 @@
       <a href="#beranda" class="merek">
         <img src="assets/img/logo-ambulans.svg" alt="Logo AMBARA" class="logo-kecil">
         <div>
-          <div class="nama-merek">Supir AMB-04 · AMBARA</div>
-          <div class="sub-merek">D 1194 PMI · Irfan (PMI Kota Bandung)</div>
+          <div class="nama-merek">Supir AMB-04</div>
+          <div class="sub-merek">Irfan · D 1194 PMI · PMI Kota Bandung</div>
         </div>
       </a>
+      <span class="lencana lencana-biru">Mode Navigasi</span>
     </header>
 
     <main class="isi-utama">
       <section class="layar" id="istirahat">
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-oranye">⏸</div>
+            <div class="ikon-bulat ikon-oranye">OFF</div>
             <h2 class="judul">Mode Istirahat</h2>
-            <p class="subjudul">Anda tidak menerima panggilan darurat sementara waktu.</p>
-            <span class="lencana lencana-oranye">Tidak Aktif</span>
+            <p class="subjudul">Unit sementara tidak menerima penugasan darurat baru.</p>
+            <span class="lencana lencana-oranye"><span class="titik titik-oranye"></span>Tidak Aktif</span>
           </div>
 
           <a href="#beranda" class="tombol tombol-hijau">Aktifkan Status Siaga</a>
@@ -36,32 +37,24 @@
               <div class="keterangan-kecil">Tugas Hari Ini</div>
             </div>
             <div class="kotak-info">
-              <div class="angka-besar">4,9 ★</div>
-              <div class="keterangan-kecil">Penilaian Supir</div>
+              <div class="angka-besar">4,9 / 5</div>
+              <div class="keterangan-kecil">Rating Layanan</div>
             </div>
           </div>
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu supir">
-          <a href="driver.html" class="tab tab-aktif">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="driver-riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="driver-profil.html" class="tab">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Profil</span>
-          </a>
+          <a href="driver.html" class="tab tab-aktif">Beranda</a>
+          <a href="driver-riwayat.html" class="tab">Riwayat</a>
+          <a href="driver-profil.html" class="tab">Profil</a>
         </nav>
       </section>
 
       <section class="layar" id="tugas-masuk">
         <div class="isi-layar">
+          <span class="langkah">Penugasan Baru · #AMB-1042</span>
           <div class="kartu kartu-pusat">
-            <span class="lencana lencana-merah">Panggilan Darurat Masuk</span>
+            <span class="lencana lencana-merah"><span class="titik titik-merah"></span>Panggilan Darurat Masuk</span>
             <h2 class="judul">Sesak Napas</h2>
             <p class="subjudul">Jl. Buah Batu No. 14, Bandung</p>
           </div>
@@ -80,16 +73,16 @@
           <div class="kartu">
             <div class="baris-info">
               <span class="label-info">Pelapor</span>
-              <span class="nilai-info">Siti Rahma</span>
+              <span class="nilai-info">Siti Rahma (0812-3456-7890)</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">Request RS</span>
+              <span class="label-info">Request Rumah Sakit</span>
               <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
             </div>
           </div>
 
           <div class="kartu kartu-lembut">
-            <div class="label-info">Supir tidak dapat menolak tugas, kecuali terjadi kendala darurat seperti kerusakan unit yang wajib disertai bukti foto.</div>
+            <div class="label-info">Supir wajib menerima penugasan. Pengalihan hanya diizinkan jika terjadi kendala unit disertai bukti foto.</div>
           </div>
 
           <a href="#menuju-lokasi" class="tombol tombol-hijau">Terima Tugas</a>
@@ -99,47 +92,45 @@
 
       <section class="layar" id="menuju-lokasi">
         <div class="isi-layar">
+          <span class="langkah">Tahap 1 dari 3 · Menuju Lokasi</span>
           <div class="kepala-layar">
             <div>
-              <h2 class="judul">Menuju Lokasi</h2>
-              <p class="subjudul">Ikuti rute tercepat menuju pasien</p>
+              <h2 class="judul">Menuju Lokasi Pelapor</h2>
+              <p class="subjudul">Jl. Buah Batu No. 14, Bandung</p>
             </div>
-            <span class="lencana lencana-merah">Tugas Terkunci</span>
+            <span class="lencana lencana-merah"><span class="titik titik-merah"></span>Tugas Terkunci</span>
           </div>
 
           <div class="kartu kartu-lembut">
-            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak terjadi tugas ganda.</div>
+            <div class="label-info">Status unit otomatis terkunci selama bertugas sehingga tidak menerima panggilan ganda.</div>
           </div>
 
           <img src="assets/img/peta-rute.svg" alt="Rute menuju lokasi pasien" class="gambar-utama">
 
           <div class="kartu">
             <div class="baris-info">
-              <span class="label-info">Alamat Tujuan</span>
-              <span class="nilai-info">Jl. Buah Batu No. 14, Bandung</span>
-            </div>
-            <div class="baris-info">
               <span class="label-info">Pelapor</span>
               <span class="nilai-info">Siti Rahma (0812-3456-7890)</span>
             </div>
+            <div class="baris-info">
+              <span class="label-info">Kondisi Awal</span>
+              <span class="nilai-info">Sesak Napas · Pasien Sadar</span>
+            </div>
           </div>
 
-          <a href="#di-lokasi" class="tombol tombol-biru">Sudah Tiba di Lokasi</a>
+          <a href="#di-lokasi" class="tombol tombol-biru">Konfirmasi Tiba di Lokasi</a>
         </div>
       </section>
 
       <section class="layar" id="di-lokasi">
         <div class="isi-layar">
+          <span class="langkah">Tahap 2 dari 3 · Penjemputan</span>
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Tiba di Lokasi</h2>
-              <p class="subjudul">Koordinasi dengan petugas medis sebelum berangkat</p>
+              <p class="subjudul">Pastikan pasien dan kabin aman sebelum berangkat</p>
             </div>
-            <span class="lencana lencana-hijau">Tugas Terkunci</span>
-          </div>
-
-          <div class="kartu kartu-lembut">
-            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak terjadi tugas ganda.</div>
+            <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Tugas Terkunci</span>
           </div>
 
           <img src="assets/img/peta-tiba.svg" alt="Ambulans tiba di lokasi pasien" class="gambar-utama">
@@ -158,22 +149,19 @@
             </div>
           </div>
 
-          <a href="#menuju-rs" class="tombol tombol-hijau">Bawa Pasien ke RS</a>
+          <a href="#menuju-rs" class="tombol tombol-hijau">Berangkat Menuju RS</a>
         </div>
       </section>
 
       <section class="layar" id="menuju-rs">
         <div class="isi-layar">
+          <span class="langkah">Tahap 3 dari 3 · Pengantaran IGD</span>
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Menuju Rumah Sakit</h2>
-              <p class="subjudul">Mengantar pasien ke IGD RSUP Dr. Hasan Sadikin</p>
+              <p class="subjudul">Tujuan: IGD RSUP Dr. Hasan Sadikin (RSHS)</p>
             </div>
-            <span class="lencana lencana-oranye">Tugas Terkunci</span>
-          </div>
-
-          <div class="kartu kartu-lembut">
-            <div class="label-info">Status otomatis ditugaskan — panggilan baru dialihkan ke unit lain agar tidak terjadi tugas ganda.</div>
+            <span class="lencana lencana-oranye"><span class="titik titik-oranye"></span>Tugas Terkunci</span>
           </div>
 
           <img src="assets/img/peta-rute.svg" alt="Rute menuju rumah sakit" class="gambar-utama">
@@ -195,19 +183,19 @@
               <span class="nilai-info">Ahmad Hidayat (58 thn)</span>
             </div>
             <div class="baris-info">
-              <span class="label-info">IGD Tujuan</span>
-              <span class="nilai-info">RSUP Dr. Hasan Sadikin (RSHS)</span>
+              <span class="label-info">Petugas Kabin</span>
+              <span class="nilai-info">Ns. Nazwa (Data IoT Aktif)</span>
             </div>
           </div>
 
-          <a href="#selesai" class="tombol tombol-biru">Pasien Tiba di IGD</a>
+          <a href="#selesai" class="tombol tombol-biru">Konfirmasi Tiba di IGD</a>
         </div>
       </section>
 
       <section class="layar" id="selesai">
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
-            <div class="ikon-bulat ikon-hijau">✓</div>
+            <div class="ikon-bulat ikon-hijau">OK</div>
             <h2 class="judul">Tugas Selesai</h2>
             <p class="subjudul">Pasien telah diserahkan ke tim IGD RSUP Dr. Hasan Sadikin.</p>
           </div>
@@ -227,7 +215,7 @@
             </div>
           </div>
 
-          <a href="#beranda" class="tombol tombol-hijau">Kembali Siaga</a>
+          <a href="#beranda" class="tombol tombol-hijau">Kembali Status Siaga</a>
         </div>
       </section>
 
@@ -236,7 +224,7 @@
           <div class="kepala-layar">
             <div>
               <h2 class="judul">Laporan Kendala Unit</h2>
-              <p class="subjudul">Pengalihan tugas hanya diizinkan dengan bukti foto</p>
+              <p class="subjudul">Wajib menyertakan alasan khusus dan foto bukti kondisi kendaraan</p>
             </div>
             <a href="#tugas-masuk" class="tombol-kembali">Batal</a>
           </div>
@@ -246,7 +234,7 @@
               <div class="bidang">
                 <label class="label-input" for="alasan-kendala">Alasan Kondisi Khusus</label>
                 <select id="alasan-kendala" class="input" required>
-                  <option value="">-- Pilih kendala unit --</option>
+                  <option value="">Pilih kendala unit</option>
                   <option>Kerusakan Mesin / Mogok</option>
                   <option>Ban Bocor / Pecah</option>
                   <option>Kecelakaan di Jalan</option>
@@ -257,18 +245,17 @@
               <div class="bidang">
                 <label class="label-input" for="foto-kendala">Unggah Bukti Foto Kendala</label>
                 <input id="foto-kendala" class="input" type="file" accept="image/*" required>
-                <span class="label-info">Wajib melampirkan foto kerusakan atau kondisi unit.</span>
+                <span class="label-info">Foto wajib dilampirkan agar Command Center dapat mengalihkan tugas.</span>
               </div>
 
               <div class="bidang">
                 <label class="label-input" for="ket-kendala">Keterangan Singkat</label>
-                <textarea id="ket-kendala" class="area-teks" placeholder="Jelaskan lokasi unit dan kendala yang terjadi..." required></textarea>
+                <textarea id="ket-kendala" class="area-teks" placeholder="Tuliskan lokasi unit dan kendala yang dialami..." required></textarea>
               </div>
             </div>
 
             <button type="submit" class="tombol tombol-merah">Kirim Bukti & Alihkan Tugas</button>
           </form>
-          <a href="#tugas-masuk" class="tombol tombol-sekunder">Kembali ke Tugas</a>
         </div>
       </section>
 
@@ -276,8 +263,8 @@
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
             <div class="ikon-bulat ikon-oranye">!</div>
-            <h2 class="judul">Kendala & Bukti Terkirim</h2>
-            <p class="subjudul">Command Center AMBARA telah menerima bukti foto dan mengalihkan tugas ke unit siaga terdekat.</p>
+            <h2 class="judul">Laporan Kendala Terkirim</h2>
+            <p class="subjudul">Command Center AMBARA telah mengalihkan tugas #AMB-1042 ke unit siaga terdekat.</p>
           </div>
 
           <div class="kartu">
@@ -302,9 +289,9 @@
       <section class="layar layar-awal" id="beranda">
         <div class="isi-layar">
           <div class="kartu kartu-pusat">
-            <span class="lencana lencana-hijau">● Status: Siaga</span>
-            <h2 class="judul">Siap Menerima Tugas</h2>
-            <p class="subjudul">Posko PMI Kota Bandung · Radius 5 km</p>
+            <span class="lencana lencana-hijau"><span class="titik titik-hijau"></span>Status: Siaga</span>
+            <h1 class="judul">Siap Menerima Penugasan</h1>
+            <p class="subjudul">Posko PMI Kota Bandung · Radius Layanan 5 km</p>
             <a href="#istirahat" class="tombol tombol-sekunder tombol-kecil">Ubah ke Istirahat</a>
           </div>
 
@@ -314,7 +301,7 @@
               <div class="keterangan-kecil">Tugas Hari Ini</div>
             </div>
             <div class="kotak-info">
-              <div class="angka-besar">4,9 ★</div>
+              <div class="angka-besar">4,9 / 5</div>
               <div class="keterangan-kecil">Rating Layanan</div>
             </div>
           </div>
@@ -333,28 +320,13 @@
             </div>
           </div>
 
-          <a href="#tugas-masuk" class="tombol tombol-merah">Simulasi Tugas Masuk</a>
-
-          <div class="tautan-baris">
-            <a href="index.html" class="tautan-kecil">Aplikasi Warga</a>
-            <a href="perawat.html" class="tautan-kecil">Mode Petugas Medis</a>
-            <a href="backoffice-login.html" class="tautan-kecil">Command Center</a>
-          </div>
+          <a href="#tugas-masuk" class="tombol tombol-merah">Buka Simulasi Tugas Masuk</a>
         </div>
 
         <nav class="bilah-bawah" aria-label="Menu supir">
-          <a href="driver.html" class="tab tab-aktif">
-            <span class="ikon-tab">⌂</span>
-            <span class="teks-tab">Beranda</span>
-          </a>
-          <a href="driver-riwayat.html" class="tab">
-            <span class="ikon-tab">◷</span>
-            <span class="teks-tab">Riwayat</span>
-          </a>
-          <a href="driver-profil.html" class="tab">
-            <span class="ikon-tab">☺</span>
-            <span class="teks-tab">Profil</span>
-          </a>
+          <a href="driver.html" class="tab tab-aktif">Beranda</a>
+          <a href="driver-riwayat.html" class="tab">Riwayat</a>
+          <a href="driver-profil.html" class="tab">Profil</a>
         </nav>
       </section>
     </main>
